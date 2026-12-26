@@ -1,0 +1,61 @@
+/// Centralized Postgres table names for SOMNIVA's Supabase backend.
+///
+/// Mirrors the schema created in
+/// `supabase/migrations/20261226000001_initial_schema.sql`.
+abstract final class SupabaseTables {
+  // Private user & account tables
+  static const String profiles = 'profiles';
+  static const String userPreferences = 'user_preferences';
+  static const String sleepDiaries = 'sleep_diaries';
+  static const String therapyProgress = 'therapy_progress';
+  static const String routineProgress = 'routine_progress';
+  static const String dietProgress = 'diet_progress';
+  static const String subscriptions = 'subscriptions';
+  static const String paymentEvents = 'payment_events';
+  static const String aiConversations = 'ai_conversations';
+  static const String notifications = 'notifications';
+  static const String userFeedback = 'user_feedback';
+
+  // Public published educational content tables
+  static const String traditions = 'traditions';
+  static const String techniques = 'techniques';
+  static const String techniqueTranslations = 'technique_translations';
+  static const String evidenceSources = 'evidence_sources';
+  static const String therapyDays = 'therapy_days';
+  static const String lessons = 'lessons';
+  static const String hypnosisVideos = 'hypnosis_videos';
+  static const String audioTracks = 'audio_tracks';
+  static const String dietPlans = 'diet_plans';
+  static const String mealOptions = 'meal_options';
+  static const String dailyRoutines = 'daily_routines';
+
+  // Admin-only editorial review table
+  static const String contentReviews = 'content_reviews';
+
+  /// All 23 backend tables for schema validation and diagnostics.
+  static const List<String> all = [
+    profiles,
+    userPreferences,
+    traditions,
+    techniques,
+    techniqueTranslations,
+    evidenceSources,
+    therapyDays,
+    lessons,
+    hypnosisVideos,
+    audioTracks,
+    dietPlans,
+    mealOptions,
+    dailyRoutines,
+    sleepDiaries,
+    therapyProgress,
+    routineProgress,
+    dietProgress,
+    subscriptions,
+    paymentEvents,
+    aiConversations,
+    notifications,
+    userFeedback,
+    contentReviews,
+  ];
+}

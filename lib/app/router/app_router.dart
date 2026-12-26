@@ -1,0 +1,349 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/motion/app_motion.dart';
+import '../../features/ai_coach/presentation/ai_coach_screen.dart';
+import '../../features/audio/presentation/audio_screen.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/sign_up_screen.dart';
+import '../../features/course/presentation/course_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
+import '../../features/lessons/presentation/lessons_screen.dart';
+import '../../features/nutrition/presentation/nutrition_screen.dart';
+import '../../features/onboarding/presentation/dietary_preference_screen.dart';
+import '../../features/onboarding/presentation/language_selection_screen.dart';
+import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
+import '../../features/onboarding/presentation/preferred_bedtime_screen.dart';
+import '../../features/onboarding/presentation/preferred_wake_time_screen.dart';
+import '../../features/onboarding/presentation/profile_setup_screen.dart';
+import '../../features/onboarding/presentation/relaxation_preferences_screen.dart';
+import '../../features/onboarding/presentation/sleep_goals_screen.dart';
+import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/onboarding/presentation/welcome_screen.dart';
+import '../../features/progress/presentation/progress_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/sleep_diary/presentation/sleep_diary_screen.dart';
+import '../../features/subscriptions/presentation/subscriptions_screen.dart';
+import '../../features/traditions/presentation/traditions_screen.dart';
+import '../../features/video/presentation/video_screen.dart';
+import '../../shared/widgets/somniva_error_view.dart';
+import '../shell/somniva_shell.dart';
+import 'app_routes.dart';
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Allows tests to start directly at a specific route while defaulting the
+/// production app to [AppRoutes.splash].
+final appInitialLocationProvider = Provider<String>((ref) => AppRoutes.splash);
+
+Page<void> _buildAdaptivePage({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: AppMotion.duration(context),
+    reverseTransitionDuration: AppMotion.duration(context, AppMotion.fast),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      if (AppMotion.isReducedMotion(context)) {
+        return child;
+      }
+      return FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: AppMotion.easeCalm),
+        child: child,
+      );
+    },
+  );
+}
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final initialLocation = ref.watch(appInitialLocationProvider);
+
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: initialLocation,
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return SomnivaShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.course,
+                name: 'course',
+                builder: (context, state) => const CourseScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.audio,
+                name: 'audio',
+                builder: (context, state) => const AudioScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.aiCoach,
+                name: 'aiCoach',
+                builder: (context, state) => const AiCoachScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.settings,
+                name: 'settings',
+                builder: (context, state) => const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      // Onboarding Flow
+      GoRoute(
+        path: AppRoutes.splash,
+        name: 'splash',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SplashScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        name: 'welcome',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const WelcomeScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        redirect: (context, state) => AppRoutes.welcome,
+      ),
+      GoRoute(
+        path: AppRoutes.languageSelection,
+        name: 'languageSelection',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const LanguageSelectionScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingIntro,
+        name: 'onboardingIntro',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const OnboardingIntroScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.sleepGoals,
+        name: 'sleepGoals',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SleepGoalsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.preferredBedtime,
+        name: 'preferredBedtime',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const PreferredBedtimeScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.preferredWakeTime,
+        name: 'preferredWakeTime',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const PreferredWakeTimeScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.dietaryPreference,
+        name: 'dietaryPreference',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const DietaryPreferenceScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.relaxationPreferences,
+        name: 'relaxationPreferences',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const RelaxationPreferencesScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.profileSetup,
+        name: 'profileSetup',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const ProfileSetupScreen(),
+        ),
+      ),
+      // Auth Flow
+      GoRoute(
+        path: AppRoutes.auth,
+        redirect: (context, state) => AppRoutes.login,
+      ),
+      GoRoute(
+        path: AppRoutes.signUp,
+        name: 'signUp',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SignUpScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        name: 'login',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const LoginScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        name: 'forgotPassword',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const ForgotPasswordScreen(),
+        ),
+      ),
+      // Feature Placeholders
+      GoRoute(
+        path: AppRoutes.traditions,
+        name: 'traditions',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const TraditionsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.lessons,
+        name: 'lessons',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const LessonsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.sleepDiary,
+        name: 'sleepDiary',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SleepDiaryScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.video,
+        name: 'video',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const VideoScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.nutrition,
+        name: 'nutrition',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const NutritionScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.progress,
+        name: 'progress',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const ProgressScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptions,
+        name: 'subscriptions',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SubscriptionsScreen(),
+        ),
+      ),
+    ],
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: const Text('Page Not Found')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: SomnivaErrorView(
+            title: 'Route Not Found',
+            message: 'Could not open ${state.uri.path}.',
+            retryLabel: 'Go Home',
+            onRetry: () => context.go(AppRoutes.home),
+          ),
+        ),
+      ),
+    ),
+  );
+});

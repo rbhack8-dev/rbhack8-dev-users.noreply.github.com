@@ -1,0 +1,336 @@
+import 'package:flutter/material.dart';
+
+/// Supported app locales for SOMNIVA.
+abstract final class AppLocales {
+  static const Locale english = Locale('en');
+  static const Locale hindi = Locale('hi');
+  static const List<Locale> supported = [english, hindi];
+}
+
+/// Centralized English and Hindi strings for SOMNIVA Phase 3.
+class AppStrings {
+  const AppStrings._(this.isHindi);
+
+  factory AppStrings.of(Locale locale) =>
+      AppStrings._(locale.languageCode == 'hi');
+
+  final bool isHindi;
+
+  String get appName => 'SOMNIVA';
+  String get tagline =>
+      isHindi ? 'पुनर्स्थापनात्मक नींद कल्याण' : 'Restorative Sleep Wellness';
+
+  // Common actions
+  String get continueLabel => isHindi ? 'आगे बढ़ें' : 'Continue';
+  String get skip => isHindi ? 'छोड़ें' : 'Skip';
+  String get back => isHindi ? 'पीछे' : 'Back';
+  String get save => isHindi ? 'सहेजें' : 'Save';
+  String get getStarted => isHindi ? 'शुरू करें' : 'Get Started';
+  String get done => isHindi ? 'पूर्ण' : 'Done';
+  String get cancel => isHindi ? 'रद्द करें' : 'Cancel';
+
+  // Welcome
+  String get welcomeTitle =>
+      isHindi ? 'शांत रातों में आपका स्वागत है' : 'Welcome to Deeper Rest';
+  String get welcomeSubtitle => isHindi
+      ? 'अपनी नींद, दिनचर्या और मन की शांति के लिए एक शांत, व्यक्तिगत स्थान।'
+      : 'A serene, personalized sanctuary for restorative sleep, calm evenings, and gentle consistency.';
+  String get alreadyHaveAccount => isHindi
+      ? 'पहले से खाता है? लॉग इन करें'
+      : 'Already have an account? Log In';
+
+  // Language Selection
+  String get languageTitle =>
+      isHindi ? 'अपनी भाषा चुनें' : 'Choose Your Language';
+  String get languageSubtitle => isHindi
+      ? 'आप इसे बाद में सेटिंग्स में कभी भी बदल सकते हैं।'
+      : 'You can change this anytime later in Settings.';
+  String get englishLabel => 'English';
+  String get englishNativeHint => 'International English';
+  String get hindiLabel => 'हिन्दी (Hindi)';
+  String get hindiNativeHint => 'देवनागरी लिपि';
+
+  // Onboarding Intro
+  String get introTitle =>
+      isHindi ? 'SOMNIVA कैसे मदद करता है' : 'How SOMNIVA Supports You';
+  String get introStep1Title =>
+      isHindi ? 'व्यक्तिगत नींद लक्ष्य' : 'Personalized Sleep Goals';
+  String get introStep1Body => isHindi
+      ? 'अपनी आदर्श नींद की दिनचर्या और समय निर्धारित करें।'
+      : 'Shape gentle bedtime and wake-up rhythms around your real life.';
+  String get introStep2Title =>
+      isHindi ? 'शांत रात्रि सामग्री' : 'Calming Evening Rituals';
+  String get introStep2Body => isHindi
+      ? 'ऑडियो, श्वास अभ्यास और पारंपरिक ज्ञान से मन शांत करें।'
+      : 'Explore soundscapes, breathwork, and restorative traditions.';
+  String get introStep3Title =>
+      isHindi ? 'सुरक्षित और निजी' : 'Private & Secure';
+  String get introStep3Body => isHindi
+      ? 'आपका खाता और डेटा Supabase प्रमाणीकरण द्वारा सुरक्षित हैं।'
+      : 'Your account and sessions are protected by Supabase Authentication.';
+
+  // Sleep Goals
+  String get goalsTitle => isHindi
+      ? 'आपके नींद-कल्याण लक्ष्य क्या हैं?'
+      : 'What are your sleep goals?';
+  String get goalsSubtitle => isHindi
+      ? 'एक या अधिक विकल्प चुनें।'
+      : 'Select one or more goals that matter most right now.';
+  List<(String, String)> get sleepGoalOptions => isHindi
+      ? const [
+          ('fall_asleep_faster', 'जल्दी नींद आना'),
+          ('stay_asleep', 'रात भर गहरी नींद'),
+          ('consistent_schedule', 'नियमित नींद समय'),
+          ('reduce_stress', 'तनाव और चिंता कम करना'),
+          ('morning_energy', 'सुबह ताज़गी महसूस करना'),
+          ('mindful_routine', 'शाम की शांत दिनचर्या'),
+        ]
+      : const [
+          ('fall_asleep_faster', 'Fall asleep faster'),
+          ('stay_asleep', 'Sleep more deeply through the night'),
+          ('consistent_schedule', 'Build a consistent schedule'),
+          ('reduce_stress', 'Calm evening stress'),
+          ('morning_energy', 'Wake up refreshed'),
+          ('mindful_routine', 'Create a mindful wind-down'),
+        ];
+
+  // Bedtime / Wake-up
+  String get bedtimeTitle =>
+      isHindi ? 'आपका पसंदीदा सोने का समय' : 'Preferred Bedtime';
+  String get bedtimeSubtitle => isHindi
+      ? 'हम आपकी शाम की याद दिलाने और दिनचर्या इसके अनुसार बनाएंगे।'
+      : 'Choose the time you ideally like to begin winding down for sleep.';
+  String get wakeTimeTitle =>
+      isHindi ? 'आपका पसंदीदा जागने का समय' : 'Preferred Wake-up Time';
+  String get wakeTimeSubtitle => isHindi
+      ? 'नियमित जागने का समय आपकी सर्कैडियन लय को संतुलित रखता है।'
+      : 'A steady wake-up time anchors your natural circadian rhythm.';
+  String get changeTime => isHindi ? 'समय बदलें' : 'Change Time';
+  String get estimatedSleep =>
+      isHindi ? 'अनुमानित नींद अवधि' : 'Estimated sleep window';
+
+  // Dietary Preference
+  String get dietTitle => isHindi ? 'आहार प्राथमिकता' : 'Dietary Preference';
+  String get dietSubtitle => isHindi
+      ? 'भविष्य के नींद-सहायक पोषण सुझावों को अनुकूलित करने के लिए।'
+      : 'Helps tailor future sleep-supportive nutrition guidance.';
+  List<(String, String)> get dietaryOptions => isHindi
+      ? const [
+          ('vegetarian', 'शाकाहारी (Vegetarian)'),
+          ('vegan', 'वीगन (Vegan)'),
+          ('eggetarian', 'अंडाहारी (Eggetarian)'),
+          ('non_vegetarian', 'मांसाहारी (Non-Vegetarian)'),
+          ('sattvic', 'सात्विक (Sattvic)'),
+          ('no_preference', 'कोई विशेष प्राथमिकता नहीं'),
+        ]
+      : const [
+          ('vegetarian', 'Vegetarian'),
+          ('vegan', 'Vegan'),
+          ('eggetarian', 'Eggetarian'),
+          ('non_vegetarian', 'Non-Vegetarian'),
+          ('sattvic', 'Sattvic'),
+          ('no_preference', 'No preference'),
+        ];
+
+  // Relaxation Preferences
+  String get relaxationTitle =>
+      isHindi ? 'विश्राम सामग्री प्राथमिकताएँ' : 'Relaxation Preferences';
+  String get relaxationSubtitle => isHindi
+      ? 'चुनें कि आप शाम को कैसे आराम करना पसंद करते हैं।'
+      : 'Select the calming formats you enjoy most before bed.';
+  List<(String, String)> get relaxationOptions => isHindi
+      ? const [
+          ('guided_meditation', 'निर्देशित ध्यान'),
+          ('breathwork', 'प्राणायाम और श्वास अभ्यास'),
+          ('sleep_stories', 'नींद की कहानियाँ'),
+          ('nature_sounds', 'प्रकृति की ध्वनियाँ'),
+          ('instrumental_music', 'शांत संगीत'),
+          ('gentle_yoga', 'हल्का योग / स्ट्रेचिंग'),
+        ]
+      : const [
+          ('guided_meditation', 'Guided meditation'),
+          ('breathwork', 'Breathwork & pranayama'),
+          ('sleep_stories', 'Sleep stories'),
+          ('nature_sounds', 'Nature soundscapes'),
+          ('instrumental_music', 'Calm instrumental music'),
+          ('gentle_yoga', 'Gentle yoga & stretching'),
+        ];
+
+  // Auth Screens
+  String get signUpTitle => isHindi ? 'अपना खाता बनाएँ' : 'Create Account';
+  String get signUpSubtitle => isHindi
+      ? 'अपनी शांत नींद की यात्रा सुरक्षित रूप से सहेजें।'
+      : 'Save your sleep preferences securely with Supabase Auth.';
+  String get loginTitle => isHindi ? 'वापस स्वागत है' : 'Welcome Back';
+  String get loginSubtitle => isHindi
+      ? 'अपने SOMNIVA खाते में लॉग इन करें।'
+      : 'Sign in to continue your restorative sleep journey.';
+  String get forgotPasswordTitle =>
+      isHindi ? 'पासवर्ड रीसेट करें' : 'Reset Password';
+  String get forgotPasswordSubtitle => isHindi
+      ? 'अपना पंजीकृत ईमेल दर्ज करें और हम आपको रीसेट लिंक भेजेंगे।'
+      : 'Enter your registered email and we will send a reset link.';
+  String get emailLabel => isHindi ? 'ईमेल पता' : 'Email address';
+  String get emailHint => 'you@example.com';
+  String get passwordLabel => isHindi ? 'पासवर्ड' : 'Password';
+  String get confirmPasswordLabel =>
+      isHindi ? 'पासवर्ड की पुष्टि करें' : 'Confirm password';
+  String get passwordHint => isHindi
+      ? 'कम से कम 8 अक्षर, बड़ा/छोटा अक्षर और अंक'
+      : 'Min 8 chars, upper, lower & number';
+  String get createAccountBtn => isHindi ? 'खाता बनाएँ' : 'Create Account';
+  String get loginBtn => isHindi ? 'लॉग इन करें' : 'Log In';
+  String get logoutBtn => isHindi ? 'लॉग आउट' : 'Log Out';
+  String get sendResetLinkBtn =>
+      isHindi ? 'रीसेट लिंक भेजें' : 'Send Reset Link';
+  String get forgotPasswordLink =>
+      isHindi ? 'पासवर्ड भूल गए?' : 'Forgot password?';
+  String get switchToLogin => isHindi
+      ? 'पहले से खाता है? लॉग इन करें'
+      : 'Already have an account? Log In';
+  String get switchToSignUp =>
+      isHindi ? 'नया खाता चाहिए? साइन अप करें' : 'New to SOMNIVA? Sign Up';
+  String get googleSignInBtn =>
+      isHindi ? 'Google से जारी रखें' : 'Continue with Google';
+  String get continueGuestHint =>
+      isHindi ? 'अतिथि के रूप में देखें' : 'Preview app without signing in';
+  String get orDivider => isHindi ? 'या' : 'OR';
+  String get checkEmailTitle =>
+      isHindi ? 'अपना ईमेल जाँचें' : 'Check Your Email';
+  String get resetSentMessage => isHindi
+      ? 'यदि यह ईमेल पंजीकृत है, तो पासवर्ड रीसेट लिंक भेज दिया गया है।'
+      : 'If an account exists for that email, a password reset link has been sent.';
+  String get verificationSentMessage => isHindi
+      ? 'खाता बन गया! कृपया सत्यापन के लिए अपना ईमेल जाँचें।'
+      : 'Account created! Please check your email to confirm your address before signing in.';
+
+  // Profile Setup
+  String get profileSetupTitle =>
+      isHindi ? 'प्रोफ़ाइल सेटअप' : 'Set Up Your Profile';
+  String get profileSetupSubtitle => isHindi
+      ? 'हम आपको क्या कहकर बुलाएँ?'
+      : 'Tell us how you would like SOMNIVA to greet you.';
+  String get displayNameLabel => isHindi ? 'पूरा नाम / उपनाम' : 'Display name';
+  String get displayNameHint => isHindi ? 'आपका नाम' : 'Enter your name';
+  String get ageGroupLabel =>
+      isHindi ? 'आयु वर्ग (वैकल्पिक)' : 'Age range (optional)';
+  String get finishSetupBtn => isHindi ? 'सेटअप पूरा करें' : 'Complete Setup';
+
+  // Config / Errors
+  String get supabaseNotConfiguredTitle =>
+      isHindi ? 'Supabase कॉन्फ़िगर नहीं है' : 'Supabase Not Configured';
+  String get supabaseNotConfiguredBody => isHindi
+      ? 'प्रमाणीकरण का उपयोग करने के लिए SUPABASE_URL और SUPABASE_PUBLISHABLE_KEY के साथ ऐप चलाएँ। (विवरण के लिए SUPABASE_SETUP.md देखें।)'
+      : 'Run the app with SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY via --dart-define to enable live authentication. See SUPABASE_SETUP.md for setup steps.';
+  String get invalidEmail => isHindi
+      ? 'कृपया एक मान्य ईमेल पता दर्ज करें।'
+      : 'Please enter a valid email address.';
+  String get emptyPassword =>
+      isHindi ? 'कृपया अपना पासवर्ड दर्ज करें।' : 'Please enter your password.';
+  String get passwordTooShort => isHindi
+      ? 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।'
+      : 'Password must be at least 8 characters long.';
+  String get passwordNeedsUpper => isHindi
+      ? 'कम से कम एक बड़ा अक्षर (A-Z) जोड़ें।'
+      : 'Include at least one uppercase letter (A-Z).';
+  String get passwordNeedsLower => isHindi
+      ? 'कम से कम एक छोटा अक्षर (a-z) जोड़ें।'
+      : 'Include at least one lowercase letter (a-z).';
+  String get passwordNeedsDigit => isHindi
+      ? 'कम से कम एक अंक (0-9) जोड़ें।'
+      : 'Include at least one number (0-9).';
+  String get passwordsDoNotMatch =>
+      isHindi ? 'दोनों पासवर्ड मेल नहीं खाते।' : 'Passwords do not match.';
+  String get nameRequired =>
+      isHindi ? 'कृपया अपना नाम दर्ज करें।' : 'Please enter your name.';
+  String get signedOutMessage => isHindi
+      ? 'आप सफलतापूर्वक लॉग आउट हो गए हैं।'
+      : 'You have been signed out.';
+  String get selectAtLeastOne => isHindi
+      ? 'कृपया आगे बढ़ने से पहले कम से कम एक विकल्प चुनें।'
+      : 'Please select at least one option to continue.';
+
+  // Phase 5 Bottom Navigation
+  String get navHome => isHindi ? 'होम' : 'Home';
+  String get navJourney => isHindi ? 'यात्रा' : 'Journey';
+  String get navSounds => isHindi ? 'ध्वनियाँ' : 'Sounds';
+  String get navAiCoach => isHindi ? 'AI कोच' : 'AI Coach';
+  String get navProfile => isHindi ? 'प्रोफ़ाइल' : 'Profile';
+
+  // Phase 5 Home Dashboard
+  String get greetingMorning => isHindi ? 'शुभ प्रभात' : 'Good morning';
+  String get greetingAfternoon => isHindi ? 'शुभ दोपहर' : 'Good afternoon';
+  String get greetingEvening => isHindi ? 'शुभ संध्या' : 'Good evening';
+  String get greetingGuestSubtitle => isHindi
+      ? 'आपकी नींद यात्रा का शांत डैशबोर्ड।'
+      : 'Your calm sanctuary for restorative sleep.';
+  String get dashboardLoading =>
+      isHindi ? 'आपका डैशबोर्ड लोड हो रहा है…' : 'Loading your sanctuary…';
+  String get dashboardErrorTitle =>
+      isHindi ? 'डैशबोर्ड लोड नहीं हो सका' : 'Could Not Load Dashboard';
+  String get dashboardErrorMessage => isHindi
+      ? 'कृपया अपना इंटरनेट कनेक्शन जाँचें और पुनः प्रयास करें।'
+      : 'Please check your connection and try again.';
+  String get dashboardUnconfiguredTitle =>
+      isHindi ? 'बैकएंड कॉन्फ़िगर नहीं है' : 'Backend Not Configured';
+  String get dashboardUnconfiguredMessage => isHindi
+      ? 'लाइव सामग्री देखने के लिए Supabase env वेरिएबल के साथ ऐप चलाएँ।'
+      : 'Run with SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to load live content.';
+  String get dashboardEmptyTitle =>
+      isHindi ? 'अभी कोई प्रकाशित सामग्री नहीं' : 'No Published Content Yet';
+  String get dashboardEmptyMessage => isHindi
+      ? 'जैसे ही सामग्री प्रकाशित होगी, वह यहाँ दिखाई देगी।'
+      : 'Published lessons, sounds, and routines will appear here automatically.';
+  String get sampleBadge => isHindi ? 'नमूना' : 'SAMPLE';
+  String get todayLessonHeading =>
+      isHindi ? 'आज का 90-दिवसीय पाठ' : "Today's 90-Day Lesson";
+  String courseDayLabel(int day, int total) =>
+      isHindi ? 'दिन $day / $total' : 'Day $day of $total';
+  String get overallProgressLabel =>
+      isHindi ? 'कुल पाठ्यक्रम प्रगति' : 'Overall course progress';
+  String get continueLearningBtn =>
+      isHindi ? 'सीखना जारी रखें' : 'Continue Learning';
+  String get dailyTechniqueHeading =>
+      isHindi ? 'दैनिक विश्राम तकनीक' : 'Daily Relaxation Technique';
+  String get exploreTechniqueBtn => isHindi ? 'अभ्यास देखें' : 'Explore';
+  String get todayVideoHeading =>
+      isHindi ? 'आज का निर्देशित वीडियो' : "Today's Guided Video";
+  String get watchVideoBtn => isHindi ? 'वीडियो देखें' : 'Open Video';
+  String get recommendedSoundsHeading =>
+      isHindi ? 'अनुशंसित नींद ध्वनियाँ' : 'Recommended Sleep Sounds';
+  String get viewAllLabel => isHindi ? 'सभी देखें' : 'View all';
+  String get dailyNutritionHeading =>
+      isHindi ? 'दैनिक पोषण सारांश' : 'Daily Nutrition Summary';
+  String get viewNutritionBtn => isHindi ? 'योजना देखें' : 'View Plan';
+  String get dailyRoutineHeading =>
+      isHindi ? 'दैनिक दिनचर्या चेकलिस्ट' : 'Daily Routine Checklist';
+  String get signInToSaveRoutine => isHindi
+      ? 'अपनी दिनचर्या प्रगति सहेजने के लिए लॉग इन करें।'
+      : 'Sign in to save your daily routine progress.';
+  String get routineSaveError => isHindi
+      ? 'प्रगति सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।'
+      : 'Could not save progress. Please try again.';
+  String get sleepDiaryShortcutTitle => isHindi ? 'नींद डायरी' : 'Sleep Diary';
+  String get sleepDiaryShortcutSubtitle => isHindi
+      ? 'आज की नींद और मूड दर्ज करें'
+      : 'Log tonight and morning reflections';
+  String get aiCoachShortcutTitle =>
+      isHindi ? 'AI स्लीप कोच' : 'AI Sleep Coach';
+  String get aiCoachShortcutSubtitle => isHindi
+      ? 'शांत और व्यक्तिगत मार्गदर्शन पाएं'
+      : 'Ask calm, personalized sleep questions';
+  String get weeklyProgressHeading =>
+      isHindi ? 'साप्ताहिक प्रगति सारांश' : 'Weekly Progress Summary';
+  String get entriesLoggedLabel =>
+      isHindi ? 'पिछले 7 दिनों की डायरी' : 'Diary entries (7d)';
+  String get avgQualityLabel =>
+      isHindi ? 'औसत नींद गुणवत्ता' : 'Avg sleep quality';
+  String get routinesDoneLabel => isHindi ? 'आज की दिनचर्या' : 'Routines today';
+  String get signInForProgressHint => isHindi
+      ? 'व्यक्तिगत साप्ताहिक आँकड़े देखने के लिए लॉग इन करें।'
+      : 'Sign in to track your personal weekly stats.';
+  String get viewProgressBtn => isHindi ? 'प्रगति देखें' : 'View Progress';
+  String minutesShort(int mins) => isHindi ? '$mins मि.' : '$mins min';
+  String get noContentSection =>
+      isHindi ? 'अभी उपलब्ध नहीं है।' : 'Nothing published here yet.';
+}
