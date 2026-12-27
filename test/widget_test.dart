@@ -62,7 +62,7 @@ void main() {
 
     await tester.tap(find.text('Sounds'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Audio'), findsWidgets);
+    expect(find.text('Sleep Sounds'), findsWidgets);
 
     await tester.tap(find.text('AI Coach'));
     await tester.pump(const Duration(milliseconds: 300));

@@ -458,4 +458,36 @@ class AppStrings {
       isHindi ? 'पाठ स्थिति सहेजी गई।' : 'Lesson resume position saved.';
   String get techniqueNotFoundTitle =>
       isHindi ? 'तकनीक नहीं मिली' : 'Technique Not Found';
+
+  // Phase 8: Sleep Sound Library & Audio Player
+  String get soundLibraryTitle =>
+      isHindi ? 'नींद ध्वनि पुस्तकालय' : 'Sleep Sounds';
+  String get allCategoriesLabel => isHindi ? 'सभी' : 'All';
+  String get playlistsHeading => isHindi ? 'प्लेलिस्ट' : 'Playlists';
+  String get newPlaylistBtn => isHindi ? 'नई प्लेलिस्ट' : 'New Playlist';
+  String get playlistNameLabel => isHindi ? 'प्लेलिस्ट नाम' : 'Playlist name';
+  String get recentlyPlayedHeading =>
+      isHindi ? 'हाल ही में चलाए गए' : 'Recently Played';
+  String get favouritesHeading => isHindi ? 'पसंदीदा ध्वनियाँ' : 'Favourites';
+  String get sleepTimerLabel => isHindi ? 'स्लीप टाइमर' : 'Sleep Timer';
+  String get timerOffLabel => isHindi ? 'बंद' : 'Off';
+  String get fadeOutActiveLabel =>
+      isHindi ? 'फ़ेड-आउट सक्रिय है…' : 'Fading out gently…';
+  String get repeatLabel => isHindi ? 'दोहराएँ' : 'Repeat';
+  String get licenseLabel => isHindi ? 'लाइसेंस' : 'License';
+  String get assetPendingLabel => isHindi
+      ? 'ऑडियो फ़ाइल प्रतीक्षारत (केवल मेटाडेटा)'
+      : 'Audio asset pending licensed upload';
+  String get fullLengthBadge => isHindi ? '60+ मिनट' : '60+ min';
+  String get offlineAvailableLabel =>
+      isHindi ? 'ऑफ़लाइन उपलब्ध' : 'Offline available';
+  String get offlineSubscriberOnly => isHindi
+      ? 'ऑफ़लाइन डाउनलोड केवल सक्रिय सदस्यों के लिए उपलब्ध है।'
+      : 'Offline downloads require an active subscription.';
+  String get soundsEmptyTitle =>
+      isHindi ? 'इस श्रेणी में कोई ध्वनि नहीं' : 'No Sounds in This Category';
+  String get soundsEmptyMessage => isHindi
+      ? 'लाइसेंस प्राप्त ऑडियो प्रकाशित होते ही यहाँ दिखाई देगा।'
+      : 'Licensed sleep soundscapes will appear here once published.';
+  String get createLabel => isHindi ? 'बनाएँ' : 'Create';
 }
