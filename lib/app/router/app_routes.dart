@@ -31,6 +31,8 @@ abstract final class AppRoutes {
   static const String lessons = '/lessons';
   static const String audio = '/audio';
   static const String video = '/video';
+  static const String videoPlayer = '/video/:videoId';
+  static String videoPlayerPath(String id) => '/video/$id';
   static const String nutrition = '/nutrition';
   static const String sleepDiary = '/sleep-diary';
   static const String progress = '/progress';

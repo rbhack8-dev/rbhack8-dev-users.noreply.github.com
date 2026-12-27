@@ -490,4 +490,60 @@ class AppStrings {
       ? 'लाइसेंस प्राप्त ऑडियो प्रकाशित होते ही यहाँ दिखाई देगा।'
       : 'Licensed sleep soundscapes will appear here once published.';
   String get createLabel => isHindi ? 'बनाएँ' : 'Create';
+
+  // Phase 9: Guided Relaxation & Hypnosis-Style Video System
+  String get guidedVideosTitle =>
+      isHindi ? 'निर्देशित वीडियो विश्राम' : 'Guided Videos';
+  String get videoWellnessDisclaimer => isHindi
+      ? 'महत्वपूर्ण सूचना: निर्देशित विश्राम और हिप्नोसिस-शैली सत्र केवल वेलनेस सामग्री हैं, चिकित्सकीय उपचार नहीं।'
+      : 'Wellness notice: Guided relaxation and hypnosis-style sessions are wellness content, not medical treatment.';
+  String get videoTargetDurationLabel =>
+      isHindi ? 'लक्ष्य अवधि: 5–6 मिनट' : 'Target duration: 5–6 min';
+  String get allStylesLabel => isHindi ? 'सभी शैलियाँ' : 'All Styles';
+  String get nonHypnosisFilterLabel =>
+      isHindi ? 'नॉन-हिप्नोसिस' : 'Non-Hypnosis';
+  String get hypnosisStyleFilterLabel =>
+      isHindi ? 'हिप्नोसिस-शैली' : 'Hypnosis-Style';
+  String get videosEmptyTitle => isHindi
+      ? 'इस फ़िल्टर में कोई वीडियो नहीं'
+      : 'No Videos Match This Filter';
+  String get videosEmptyMessage => isHindi
+      ? 'लाइसेंस प्राप्त वीडियो प्रकाशित होते ही यहाँ दिखाई देंगे।'
+      : 'Published guided videos will appear here once uploaded.';
+  String get videoPendingUploadLabel => isHindi
+      ? 'वीडियो फ़ाइल अपलोड प्रतीक्षारत (केवल मेटाडेटा)'
+      : 'Video file pending licensed upload (metadata only)';
+  String get videoPremiumLockedTitle =>
+      isHindi ? 'प्रीमियम वीडियो' : 'Premium Video';
+  String get videoPremiumLockedMessage => isHindi
+      ? 'इस निर्देशित सत्र को देखने के लिए सक्रिय सदस्यता आवश्यक है।'
+      : 'An active subscription is required to stream this guided video.';
+  String get unlockPremiumBtn =>
+      isHindi ? 'प्रीमियम अनलॉक करें' : 'Unlock Premium';
+  String get captionsLabel => isHindi ? 'कैप्शन (CC)' : 'Captions (CC)';
+  String get transcriptHeading => isHindi ? 'ट्रांसक्रिप्ट' : 'Transcript';
+  String get fullScreenLabel => isHindi ? 'फ़ुल स्क्रीन' : 'Full Screen';
+  String get exitFullScreenLabel =>
+      isHindi ? 'फ़ुल स्क्रीन से बाहर निकलें' : 'Exit Full Screen';
+  String get resumeFromLabel => isHindi ? 'जारी रखें' : 'Resume from';
+  String get markVideoCompleteBtn =>
+      isHindi ? 'सत्र पूर्ण चिह्नित करें' : 'Mark Session Completed';
+  String get videoCompletedLabel => isHindi ? 'पूर्ण' : 'Completed';
+  String get videoSyncedWithCourse => isHindi
+      ? 'कोर्स प्रगति सिंक्रनाइज़ हो गई।'
+      : 'Course progress synchronized.';
+  String get videoLanguageEnglish => 'English';
+  String get videoLanguageHindi => 'हिन्दी';
+  String get signInToSaveVideoProgress => isHindi
+      ? 'वीडियो प्रगति सहेजने और कोर्स सिंक करने के लिए साइन इन करें।'
+      : 'Sign in to save playback progress and sync course completion.';
+  String get videoLoadErrorMessage => isHindi
+      ? 'वीडियो लोड नहीं हो सका। कृपया पुनः प्रयास करें।'
+      : 'Could not load video library. Please try again.';
+  String get videoDayLabel => isHindi ? 'दिन' : 'Day';
+  String get videoAllDaysLabel => isHindi ? 'सभी दिन' : 'All Days';
+  String get videoPlayerTitle => isHindi ? 'वीडियो सत्र' : 'Guided Session';
+  String get videoCompletedBadge => isHindi ? 'पूर्ण' : 'Done';
+  String get videoBackToLibrary =>
+      isHindi ? 'वीडियो पुस्तकालय पर लौटें' : 'Back to Guided Videos';
 }

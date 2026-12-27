@@ -31,6 +31,7 @@ import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/sleep_diary/presentation/sleep_diary_screen.dart';
 import '../../features/subscriptions/presentation/subscriptions_screen.dart';
 import '../../features/traditions/presentation/traditions_screen.dart';
+import '../../features/video/presentation/video_player_screen.dart';
 import '../../features/video/presentation/video_screen.dart';
 import '../../shared/widgets/somniva_error_view.dart';
 import '../shell/somniva_shell.dart';
@@ -348,6 +349,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const VideoScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.videoPlayer,
+        name: 'videoPlayer',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: VideoPlayerDetailScreen(
+            videoId: state.pathParameters['videoId'] ?? '',
+          ),
         ),
       ),
       GoRoute(
