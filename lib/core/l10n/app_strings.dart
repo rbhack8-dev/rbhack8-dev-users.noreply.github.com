@@ -394,4 +394,68 @@ class AppStrings {
       isHindi ? 'पाठ नहीं मिला' : 'Lesson Not Found';
   String get traditionNotFoundTitle =>
       isHindi ? 'अनुभाग नहीं मिला' : 'Section Not Found';
+
+  // Phase 7: Daily Lesson & Traditional Technique Module
+  String get techniqueDetailTitle =>
+      isHindi ? 'तकनीक विवरण' : 'Technique Details';
+  String get originalNameLabel =>
+      isHindi ? 'मूल नाम (सत्यापित होने पर)' : 'Original Name';
+  String get culturalOriginLabel =>
+      isHindi ? 'सांस्कृतिक उत्पत्ति' : 'Cultural Origin';
+  String get historicalBackgroundLabel =>
+      isHindi ? 'ऐतिहासिक पृष्ठभूमि' : 'Historical Background';
+  String get traditionalPurposeLabel =>
+      isHindi ? 'पारंपरिक उद्देश्य' : 'Traditional Purpose';
+  String get modernInterpretationLabel =>
+      isHindi ? 'आधुनिक दृष्टिकोण' : 'Modern Interpretation';
+  String get scientificReferencesLabel =>
+      isHindi ? 'वैज्ञानिक संदर्भ' : 'Scientific References';
+  String get wellnessBenefitsLabel =>
+      isHindi ? 'संभावित कल्याण लाभ' : 'Potential Wellness Benefits';
+  String get recommendedDurationLabel =>
+      isHindi ? 'अनुशंसित अवधि' : 'Recommended Duration';
+  String get practiceStepsLabel => isHindi
+      ? 'चरण-दर-चरण अभ्यास निर्देश'
+      : 'Step-by-Step Practice Instructions';
+  String get safetyPrecautionsLabel =>
+      isHindi ? 'सुरक्षा सावधानियाँ' : 'Safety Precautions';
+  String get contraindicationsLabel =>
+      isHindi ? 'कब अभ्यास न करें' : 'Contraindications';
+  String get beginnerModificationsLabel =>
+      isHindi ? 'शुरुआती के लिए सरल विकल्प' : 'Beginner Modifications';
+  String get relatedAudioLabel => isHindi ? 'संबंधित ऑडियो' : 'Related Audio';
+  String get relatedVideoLabel => isHindi ? 'संबंधित वीडियो' : 'Related Video';
+  String get englishTranslationLabel =>
+      isHindi ? 'अंग्रेज़ी अनुवाद' : 'English Translation';
+  String get hindiTranslationLabel =>
+      isHindi ? 'हिन्दी अनुवाद' : 'Hindi Translation';
+  String get viewFullTechniqueBtn =>
+      isHindi ? 'तकनीक का पूरा विवरण देखें' : 'View Full Technique';
+  String get favouriteLabel => isHindi ? 'पसंदीदा' : 'Favourite';
+  String get bookmarkLabel => isHindi ? 'बुकमार्क' : 'Bookmark';
+  String get reportInaccurateBtn =>
+      isHindi ? 'अशुद्ध सामग्री की रिपोर्ट करें' : 'Report Inaccurate Content';
+  String get reportDialogTitle =>
+      isHindi ? 'सामग्री सुधार रिपोर्ट' : 'Report Inaccurate Content';
+  String get reportDialogHint => isHindi
+      ? 'कृपया बताएं कि कौन सी जानकारी समीक्षा चाहती है।'
+      : 'Describe what needs review or correction.';
+  String get submitReportBtn => isHindi ? 'रिपोर्ट भेजें' : 'Submit Report';
+  String get reportSubmittedMessage => isHindi
+      ? 'धन्यवाद! आपकी रिपोर्ट समीक्षा हेतु सहेज ली गई है।'
+      : 'Thank you. Your report has been saved for editorial review.';
+  String get signInToSaveAction => isHindi
+      ? 'इस क्रिया के लिए कृपया लॉग इन करें।'
+      : 'Please sign in to save favourites, bookmarks, or reports.';
+  String get lessonPlayerTitle =>
+      isHindi ? 'दैनिक पाठ अभ्यास टाइमर' : 'Daily Lesson Player';
+  String get resumeLessonLabel =>
+      isHindi ? 'पिछले स्थान से जारी रखें' : 'Resume Lesson';
+  String get playLabel => isHindi ? 'शुरू करें' : 'Play';
+  String get pauseLabel => isHindi ? 'रोकें' : 'Pause';
+  String get saveProgressBtn => isHindi ? 'प्रगति सहेजें' : 'Save Progress';
+  String get progressSavedMessage =>
+      isHindi ? 'पाठ स्थिति सहेजी गई।' : 'Lesson resume position saved.';
+  String get techniqueNotFoundTitle =>
+      isHindi ? 'तकनीक नहीं मिली' : 'Technique Not Found';
 }

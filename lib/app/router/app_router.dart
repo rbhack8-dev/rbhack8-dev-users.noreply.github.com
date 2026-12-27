@@ -14,6 +14,7 @@ import '../../features/course/presentation/lesson_detail_screen.dart';
 import '../../features/course/presentation/tradition_detail_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/lessons/presentation/lessons_screen.dart';
+import '../../features/lessons/presentation/technique_detail_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
 import '../../features/onboarding/presentation/dietary_preference_screen.dart';
 import '../../features/onboarding/presentation/language_selection_screen.dart';
@@ -315,6 +316,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const LessonsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.techniqueDetail,
+        name: 'techniqueDetail',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: TechniqueDetailScreen(
+            techniqueId: state.pathParameters['techniqueId'] ?? '',
+          ),
         ),
       ),
       GoRoute(

@@ -19,6 +19,8 @@ abstract final class AppRoutes {
   static const String forgotPassword = '/auth/forgot-password';
 
   static const String traditions = '/traditions';
+  static const String techniqueDetail = '/techniques/:techniqueId';
+  static String techniqueDetailPath(String id) => '/techniques/$id';
   static const String course = '/course';
   static const String traditionDetail = '/course/tradition/:traditionId';
   static const String lessonDetail = '/course/lesson/:lessonId';

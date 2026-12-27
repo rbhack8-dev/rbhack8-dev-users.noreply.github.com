@@ -12,6 +12,11 @@ import '../../../shared/widgets/somniva_card.dart';
 import '../../../shared/widgets/somniva_empty_state.dart';
 import '../../../shared/widgets/somniva_error_view.dart';
 import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../lessons/data/lesson_technique_repository.dart';
+import '../../lessons/data/technique_models.dart';
+import '../../lessons/presentation/lesson_technique_controller.dart';
+import '../../lessons/presentation/widgets/daily_lesson_player.dart';
+import '../../lessons/presentation/widgets/inaccurate_content_dialog.dart';
 import '../data/course_models.dart';
 import 'course_controller.dart';
 import 'widgets/course_badges.dart';
@@ -75,6 +80,74 @@ class LessonDetailScreen extends ConsumerWidget {
             final nextLesson = idx + 1 < ordered.length
                 ? ordered[idx + 1]
                 : null;
+            final savedArgs = (
+              itemType: 'lesson',
+              itemId: lesson.id,
+              therapyDayId: lesson.therapyDayId,
+            );
+            final savedState =
+                ref.watch(savedItemKeyProvider(savedArgs)).value ??
+                const SavedItemState();
+
+            Future<void> toggleSave(UserSavedKind kind, bool nextValue) async {
+              if (!overview.isAuthenticated) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(strings.signInToSaveAction)),
+                );
+                return;
+              }
+              try {
+                await ref
+                    .read(lessonTechniqueRepositoryProvider)
+                    .setSavedItem(
+                      itemType: 'lesson',
+                      itemId: lesson.id,
+                      kind: kind,
+                      saved: nextValue,
+                    );
+                ref.invalidate(savedItemKeyProvider(savedArgs));
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(strings.courseSaveError)),
+                  );
+                }
+              }
+            }
+
+            Future<void> reportContent() async {
+              if (!overview.isAuthenticated) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(strings.signInToSaveAction)),
+                );
+                return;
+              }
+              final msg = await showInaccurateContentDialog(
+                context,
+                strings: strings,
+              );
+              if (msg == null || !context.mounted) return;
+              try {
+                await ref
+                    .read(lessonTechniqueRepositoryProvider)
+                    .reportInaccurateContent(
+                      entityType: 'lesson',
+                      entityId: lesson.id,
+                      message: msg,
+                    );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(strings.reportSubmittedMessage)),
+                  );
+                }
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(strings.courseSaveError)),
+                  );
+                }
+              }
+            }
 
             if (accessState == LessonAccessState.locked) {
               return Center(
@@ -131,6 +204,95 @@ class LessonDetailScreen extends ConsumerWidget {
                       lesson.localizedContent(strings.isHindi),
                       style: textTheme.bodyLarge,
                     ),
+                    const SizedBox(height: AppSpacing.md),
+
+                    // Favourite & Bookmark actions
+                    Row(
+                      children: [
+                        Expanded(
+                          child: SomnivaButton(
+                            label: strings.favouriteLabel,
+                            variant: savedState.isFavourite
+                                ? SomnivaButtonVariant.gold
+                                : SomnivaButtonVariant.secondary,
+                            icon: savedState.isFavourite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            onPressed: () => toggleSave(
+                              UserSavedKind.favourite,
+                              !savedState.isFavourite,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: SomnivaButton(
+                            label: strings.bookmarkLabel,
+                            variant: savedState.isBookmarked
+                                ? SomnivaButtonVariant.primary
+                                : SomnivaButtonVariant.secondary,
+                            icon: savedState.isBookmarked
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_border_rounded,
+                            onPressed: () => toggleSave(
+                              UserSavedKind.bookmark,
+                              !savedState.isBookmarked,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+
+                    // Daily Lesson Player with Resume Position
+                    DailyLessonPlayer(
+                      durationMinutes: lesson.durationMinutes ?? 5,
+                      initialPositionSeconds: savedState.resumePositionSeconds,
+                      strings: strings,
+                      onSavePosition: (seconds) async {
+                        if (!overview.isAuthenticated) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(strings.signInToSaveAction)),
+                          );
+                          return;
+                        }
+                        try {
+                          await ref
+                              .read(lessonTechniqueRepositoryProvider)
+                              .saveResumePosition(
+                                therapyDayId: lesson.therapyDayId,
+                                lessonId: lesson.id,
+                                positionSeconds: seconds,
+                              );
+                          ref.invalidate(savedItemKeyProvider(savedArgs));
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(strings.progressSavedMessage),
+                              ),
+                            );
+                          }
+                        } catch (_) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(strings.courseSaveError)),
+                            );
+                          }
+                        }
+                      },
+                    ),
+                    if (lesson.techniqueId != null) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      SomnivaButton(
+                        label: strings.viewFullTechniqueBtn,
+                        variant: SomnivaButtonVariant.secondary,
+                        icon: Icons.self_improvement_rounded,
+                        fullWidth: true,
+                        onPressed: () => context.push(
+                          AppRoutes.techniqueDetailPath(lesson.techniqueId!),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.lg),
 
                     if (lesson
@@ -294,6 +456,14 @@ class LessonDetailScreen extends ConsumerWidget {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SomnivaButton(
+                      label: strings.reportInaccurateBtn,
+                      variant: SomnivaButtonVariant.ghost,
+                      icon: Icons.flag_outlined,
+                      fullWidth: true,
+                      onPressed: reportContent,
                     ),
                     const SizedBox(height: AppSpacing.xl),
                   ],

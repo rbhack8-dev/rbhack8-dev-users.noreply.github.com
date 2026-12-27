@@ -15,6 +15,7 @@ abstract final class SupabaseTables {
   static const String aiConversations = 'ai_conversations';
   static const String notifications = 'notifications';
   static const String userFeedback = 'user_feedback';
+  static const String userSavedItems = 'user_saved_items';
 
   // Public published educational content tables
   static const String traditions = 'traditions';
@@ -56,6 +57,7 @@ abstract final class SupabaseTables {
     aiConversations,
     notifications,
     userFeedback,
+    userSavedItems,
     contentReviews,
   ];
 }
