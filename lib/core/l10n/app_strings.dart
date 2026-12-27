@@ -333,4 +333,65 @@ class AppStrings {
   String minutesShort(int mins) => isHindi ? '$mins मि.' : '$mins min';
   String get noContentSection =>
       isHindi ? 'अभी उपलब्ध नहीं है।' : 'Nothing published here yet.';
+
+  // Phase 6: 90-Day Sleep Wellness Course Framework
+  String get courseTitle =>
+      isHindi ? '90-दिवसीय नींद पाठ्यक्रम' : '90-Day Sleep Course';
+  String get courseSubtitle => isHindi
+      ? 'छह वैश्विक परंपराओं और आधुनिक कल्याण अभ्यासों की शांत यात्रा।'
+      : 'Six programme sections pairing cultural traditions with modern sleep wellness.';
+  String get resumeCourseBtn =>
+      isHindi ? 'पाठ्यक्रम जारी रखें' : 'Resume Course';
+  String get courseCompletedTitle =>
+      isHindi ? 'पाठ्यक्रम पूर्ण हुआ' : 'Course Completed';
+  String get courseCompletedSubtitle => isHindi
+      ? 'आपने 90-दिवसीय यात्रा के सभी प्रकाशित पाठ पूरे कर लिए हैं।'
+      : 'You have completed every published lesson in your 90-day journey.';
+  String get viewCompletionBtn =>
+      isHindi ? 'पूर्णता सारांश देखें' : 'View Completion Summary';
+  String dayRangeLabel(int start, int end) =>
+      isHindi ? 'दिन $start–$end' : 'Days $start–$end';
+  String dayNumberLabel(int day) => isHindi ? 'दिन $day' : 'Day $day';
+  String lessonsCompletedLabel(int done, int total) =>
+      isHindi ? '$done / $total पाठ पूर्ण' : '$done / $total lessons done';
+  String get culturalHistoryTitle =>
+      isHindi ? 'सांस्कृतिक इतिहास' : 'Cultural History';
+  String get modernAdaptationTitle =>
+      isHindi ? 'आधुनिक कल्याण रूपांतरण' : 'Modern Adaptation';
+  String get safetyInfoTitle =>
+      isHindi ? 'सुरक्षा जानकारी' : 'Safety Information';
+  String get referencesTitle => isHindi ? 'संदर्भ' : 'References';
+  String evidenceGradeLabel(String grade) =>
+      isHindi ? 'प्रमाण ग्रेड $grade' : 'Evidence Grade $grade';
+  String get lessonLockedLabel => isHindi ? 'लॉक किया गया' : 'Locked';
+  String get lessonUnlockedLabel => isHindi ? 'उपलब्ध' : 'Unlocked';
+  String get lessonCompletedLabel => isHindi ? 'पूर्ण' : 'Completed';
+  String get lessonLockedMessage => isHindi
+      ? 'इस पाठ को अनलॉक करने के लिए पिछला पाठ पूरा करें।'
+      : 'Complete the previous lesson to unlock this one.';
+  String get markCompleteBtn =>
+      isHindi ? 'पाठ पूर्ण चिह्नित करें' : 'Mark Lesson Complete';
+  String get signInToTrackCourse => isHindi
+      ? 'पाठ प्रगति सहेजने के लिए लॉग इन करें।'
+      : 'Sign in to save your lesson progress.';
+  String get courseSaveError => isHindi
+      ? 'प्रगति सहेजी नहीं जा सकी। पुनः प्रयास करें।'
+      : 'Could not save lesson progress. Please try again.';
+  String get previousLessonBtn => isHindi ? 'पिछला पाठ' : 'Previous';
+  String get nextLessonBtn => isHindi ? 'अगला पाठ' : 'Next';
+  String get dailyLessonsHeading => isHindi ? 'दैनिक पाठ' : 'Daily Lessons';
+  String get backToCourseBtn =>
+      isHindi ? 'पाठ्यक्रम पर लौटें' : 'Back to Course';
+  String get returnHomeBtn => isHindi ? 'होम पर जाएं' : 'Return Home';
+  String get courseEmptyTitle =>
+      isHindi ? 'अभी कोई पाठ्यक्रम उपलब्ध नहीं' : 'No Course Published Yet';
+  String get courseEmptyMessage => isHindi
+      ? 'प्रशासक द्वारा प्रकाशित होते ही पाठ यहाँ दिखाई देंगे।'
+      : 'Published programme sections and lessons will appear here automatically.';
+  String get courseLoadErrorTitle =>
+      isHindi ? 'पाठ्यक्रम लोड नहीं हो सका' : 'Could Not Load Course';
+  String get lessonNotFoundTitle =>
+      isHindi ? 'पाठ नहीं मिला' : 'Lesson Not Found';
+  String get traditionNotFoundTitle =>
+      isHindi ? 'अनुभाग नहीं मिला' : 'Section Not Found';
 }

@@ -20,6 +20,12 @@ abstract final class AppRoutes {
 
   static const String traditions = '/traditions';
   static const String course = '/course';
+  static const String traditionDetail = '/course/tradition/:traditionId';
+  static const String lessonDetail = '/course/lesson/:lessonId';
+  static const String courseCompleted = '/course/completed';
+
+  static String traditionDetailPath(String id) => '/course/tradition/$id';
+  static String lessonDetailPath(String id) => '/course/lesson/$id';
   static const String lessons = '/lessons';
   static const String audio = '/audio';
   static const String video = '/video';

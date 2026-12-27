@@ -58,10 +58,7 @@ void main() {
 
     await tester.tap(find.text('Journey'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(
-      find.text('Structured sleep wellness course overview will live here.'),
-      findsOneWidget,
-    );
+    expect(find.text('90-Day Sleep Course'), findsWidgets);
 
     await tester.tap(find.text('Sounds'));
     await tester.pump(const Duration(milliseconds: 300));

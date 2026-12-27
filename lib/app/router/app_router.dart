@@ -8,7 +8,10 @@ import '../../features/audio/presentation/audio_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
+import '../../features/course/presentation/course_completion_screen.dart';
 import '../../features/course/presentation/course_screen.dart';
+import '../../features/course/presentation/lesson_detail_screen.dart';
+import '../../features/course/presentation/tradition_detail_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
@@ -257,6 +260,40 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const ForgotPasswordScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.traditionDetail,
+        name: 'traditionDetail',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: TraditionDetailScreen(
+            traditionId: state.pathParameters['traditionId'] ?? '',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.lessonDetail,
+        name: 'lessonDetail',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: LessonDetailScreen(
+            lessonId: state.pathParameters['lessonId'] ?? '',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.courseCompleted,
+        name: 'courseCompleted',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const CourseCompletionScreen(),
         ),
       ),
       // Feature Placeholders
