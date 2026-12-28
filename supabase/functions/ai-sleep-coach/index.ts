@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 const MAX_REQUESTS_PER_HOUR = 20;
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 type GuardrailOutcome =
   | "allowed"
@@ -358,12 +358,18 @@ Deno.serve(async (req: Request) => {
     kbContext ? `Approved SOMNIVA Knowledge Base:\n${kbContext}` : "",
   ].filter(Boolean).join("\n\n");
 
+  const controller = new AbortController();
+  const abortTimeout = setTimeout(() => controller.abort(), 15000);
   try {
     const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": geminiApiKey,
+        },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: userMessage }] }],
@@ -371,8 +377,10 @@ Deno.serve(async (req: Request) => {
         }),
       },
     );
+    clearTimeout(abortTimeout);
 
     if (!geminiRes.ok) {
+      console.error("Gemini API error status:", geminiRes.status);
       await supabase.from("ai_audit_logs").insert({
         user_id: user.id,
         topic_category: check.category,
@@ -381,7 +389,7 @@ Deno.serve(async (req: Request) => {
       });
       return new Response(
         JSON.stringify({
-          error: "AI coach service is temporarily unavailable.",
+          error: `AI coach service is temporarily unavailable (HTTP ${geminiRes.status}).`,
           outcome: "provider_error",
           threadId,
         }),
@@ -431,6 +439,7 @@ Deno.serve(async (req: Request) => {
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch {
+    clearTimeout(abortTimeout);
     await supabase.from("ai_audit_logs").insert({
       user_id: user.id,
       topic_category: check.category,
