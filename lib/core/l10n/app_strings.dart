@@ -546,4 +546,63 @@ class AppStrings {
   String get videoCompletedBadge => isHindi ? 'पूर्ण' : 'Done';
   String get videoBackToLibrary =>
       isHindi ? 'वीडियो पुस्तकालय पर लौटें' : 'Back to Guided Videos';
+
+  // Phase 10: 90-Day Nutrition & Meal Planning System
+  String get nutritionTitle =>
+      isHindi ? '90-दिवसीय पोषण योजना' : '90-Day Nutrition';
+  String get nutritionDisclaimer => isHindi
+      ? 'सामान्य वेलनेस मार्गदर्शन: सभी भोजन सुझाव योग्य आहार विशेषज्ञ की समीक्षा के बाद ही प्रकाशित होते हैं। कोई प्रतिबंधात्मक आहार, दवा या सप्लीमेंट नहीं।'
+      : 'General wellness guidance: All meal guidance requires qualified dietitian review before publication. No restrictive diets, medicines, or supplements.';
+  String get mealCalendarHeading =>
+      isHindi ? '90-दिवसीय भोजन कैलेंडर' : '90-Day Meal Calendar';
+  String get openFullCalendarBtn =>
+      isHindi ? 'सभी 90 दिन देखें' : 'View All 90 Days';
+  String get dietPreferencesBtn =>
+      isHindi ? 'आहार प्राथमिकताएँ' : 'Diet Preferences';
+  String get dietPreferencesTitle =>
+      isHindi ? 'आहार और भोजन प्राथमिकताएँ' : 'Diet & Meal Preferences';
+  String get cuisineHeading => isHindi ? 'व्यंजन शैली' : 'Cuisine Style';
+  String get allergiesHeading => isHindi ? 'एलर्जी' : 'Allergies';
+  String get intolerancesHeading =>
+      isHindi ? 'खाद्य असहिष्णुता' : 'Food Intolerances';
+  String get avoidFoodsHeading =>
+      isHindi ? 'बचने योग्य भोजन' : 'Foods to Avoid';
+  String get budgetHeading => isHindi ? 'बजट प्राथमिकता' : 'Budget Preference';
+  String get maxCookingTimeHeading =>
+      isHindi ? 'अधिकतम पकाने का समय' : 'Max Cooking Time';
+  String get mealRemindersHeading =>
+      isHindi ? 'भोजन रिमाइंडर' : 'Meal Reminders';
+  String get mealRemindersNote => isHindi
+      ? 'भोजन रिमाइंडर समय आपके खाते में सहेजे जाते हैं।'
+      : 'Meal reminder times are saved to your account preferences.';
+  String get ingredientsHeading => isHindi ? 'सामग्री' : 'Ingredients';
+  String get preparationStepsHeading =>
+      isHindi ? 'बनाने की विधि' : 'Preparation Instructions';
+  String get allergenWarningsHeading =>
+      isHindi ? 'एलर्जी चेतावनी' : 'Allergen Warnings';
+  String get substitutionsHeading =>
+      isHindi ? 'वैकल्पिक भोजन' : 'Meal Substitutions';
+  String get dietitianReviewPending =>
+      isHindi ? 'आहार विशेषज्ञ समीक्षा लंबित' : 'Pending dietitian review';
+  String get dietitianReviewedBadge =>
+      isHindi ? 'आहार विशेषज्ञ द्वारा समीक्षित' : 'Dietitian reviewed';
+  String get noMatchingMeals => isHindi
+      ? 'आपकी वर्तमान प्राथमिकताओं के अनुसार इस समय के लिए कोई भोजन नहीं मिला।'
+      : 'No meals match your current filters for this slot.';
+  String get showAllMealsBtn =>
+      isHindi ? 'सभी विकल्प दिखाएँ' : 'Show All Options';
+  String get signInToSaveNutrition => isHindi
+      ? 'प्राथमिकताएँ और भोजन प्रगति सहेजने के लिए साइन इन करें।'
+      : 'Sign in to save diet preferences and meal completion.';
+  String get savePreferencesBtn =>
+      isHindi ? 'प्राथमिकताएँ सहेजें' : 'Save Preferences';
+  String get nutritionPrefsSaved =>
+      isHindi ? 'आहार प्राथमिकताएँ सहेजी गईं।' : 'Diet preferences saved.';
+  String get commaSeparatedHint => isHindi
+      ? 'कॉमा से अलग लिखें (जैसे: peanuts, dairy)'
+      : 'Comma-separated (e.g. peanuts, dairy)';
+  String get conflictWarningPrefix => isHindi
+      ? 'आपकी प्राथमिकता से टकराव:'
+      : 'Matches your sensitivity/avoid list:';
+  String get minutesUnit => isHindi ? 'मिनट' : 'min';
 }

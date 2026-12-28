@@ -8,9 +8,9 @@ import 'package:somniva_app/features/profile/data/profile_repository.dart';
 
 void main() {
   group('SupabaseTables', () {
-    test('defines all 28 unique backend tables (Phases 4, 7, 8 & 9)', () {
-      expect(SupabaseTables.all.length, 28);
-      expect(SupabaseTables.all.toSet().length, 28);
+    test('defines all 29 unique backend tables (Phases 4, 7, 8, 9 & 10)', () {
+      expect(SupabaseTables.all.length, 29);
+      expect(SupabaseTables.all.toSet().length, 29);
       expect(
         SupabaseTables.all,
         containsAll([
@@ -41,6 +41,7 @@ void main() {
           'audio_playlist_items',
           'audio_recently_played',
           'video_progress',
+          'meal_completions',
           'content_reviews',
         ]),
       );
