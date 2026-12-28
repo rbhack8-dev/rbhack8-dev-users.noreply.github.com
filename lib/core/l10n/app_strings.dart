@@ -605,4 +605,71 @@ class AppStrings {
       ? 'आपकी प्राथमिकता से टकराव:'
       : 'Matches your sensitivity/avoid list:';
   String get minutesUnit => isHindi ? 'मिनट' : 'min';
+
+  // Phase 11: Sleep Diary & Progress Tracking
+  String get sleepDiaryTitle => isHindi ? 'स्लीप डायरी' : 'Sleep Diary';
+  String get progressDashboardTitle =>
+      isHindi ? 'प्रगति डैशबोर्ड' : 'Progress Dashboard';
+  String get sleepEstimateDisclaimer => isHindi
+      ? 'सभी नींद अनुमान स्व-रिपोर्ट या गणना किए गए हैं। SOMNIVA नींद संबंधी विकारों का निदान नहीं करता।'
+      : 'All sleep estimates are self-reported or calculated estimates. SOMNIVA does not diagnose sleep disorders.';
+  String get bedtimeLabel => isHindi ? 'सोने का समय' : 'Bedtime';
+  String get wakeTimeLabel => isHindi ? 'जागने का समय' : 'Wake-Up Time';
+  String get estimatedDurationLabel =>
+      isHindi ? 'अनुमानित नींद अवधि' : 'Estimated Sleep Duration';
+  String get calculatedTag =>
+      isHindi ? 'गणना किया गया अनुमान' : 'Calculated estimate';
+  String get selfReportedTag =>
+      isHindi ? 'स्व-रिपोर्ट किया गया' : 'Self-reported';
+  String get sleepQualityLabel =>
+      isHindi ? 'नींद गुणवत्ता (1–5)' : 'Sleep Quality (1–5)';
+  String get morningEnergyLabel =>
+      isHindi ? 'सुबह की ऊर्जा (1–5)' : 'Morning Energy (1–5)';
+  String get nightAwakeningsLabel =>
+      isHindi ? 'रात में जागने की संख्या' : 'Night Awakenings';
+  String get relaxationDoneLabel => isHindi
+      ? 'दैनिक विश्राम अभ्यास पूर्ण'
+      : 'Daily relaxation practice completed';
+  String get routineDoneLabel =>
+      isHindi ? 'दैनिक दिनचर्या पूर्ण' : 'Daily routine completed';
+  String get courseDoneLabel =>
+      isHindi ? 'दैनिक कोर्स पाठ पूर्ण' : 'Daily course lesson completed';
+  String get notesOptionalLabel =>
+      isHindi ? 'टिप्पणी (वैकल्पिक)' : 'Notes (optional)';
+  String get saveDiaryEntryBtn => isHindi ? 'डायरी सहेजें' : 'Save Diary Entry';
+  String get deleteEntryBtn => isHindi ? 'प्रविष्टि हटाएँ' : 'Delete Entry';
+  String get diarySavedMessage =>
+      isHindi ? 'स्लीप डायरी सहेजी गई।' : 'Sleep diary entry saved.';
+  String get diaryDeletedMessage =>
+      isHindi ? 'प्रविष्टि हटाई गई।' : 'Diary entry deleted.';
+  String get signInForDiaryMessage => isHindi
+      ? 'अपनी निजी स्लीप डायरी और प्रगति देखने व सहेजने के लिए साइन इन करें।'
+      : 'Sign in to privately save and view your sleep diary and progress.';
+  String get diaryCalendarHeading =>
+      isHindi ? 'कैलेंडर दृश्य' : 'Calendar View';
+  String get viewReportsChartsBtn =>
+      isHindi ? 'रिपोर्ट और चार्ट देखें' : 'View Reports & Charts';
+  String get weeklyReportTab => isHindi ? 'साप्ताहिक' : 'Weekly';
+  String get monthlyReportTab => isHindi ? 'मासिक' : 'Monthly';
+  String get programmeReportTab => isHindi ? '90-दिन रिपोर्ट' : '90-Day Report';
+  String get loggedDaysLabel => isHindi ? 'दर्ज दिन' : 'Logged Days';
+  String get missingDaysLabel => isHindi ? 'छूटे दिन' : 'Missing Days';
+  String get avgDurationLabel => isHindi ? 'औसत अवधि' : 'Avg Duration';
+  String get avgSleepQualityLabel => isHindi ? 'औसत गुणवत्ता' : 'Avg Quality';
+  String get avgEnergyLabel => isHindi ? 'औसत ऊर्जा' : 'Avg Energy';
+  String get routineConsistencyLabel =>
+      isHindi ? 'दिनचर्या नियमितता' : 'Routine Consistency';
+  String get courseCompletion90Label =>
+      isHindi ? '90-दिवसीय कोर्स पूर्णता' : '90-Day Course Completion';
+  String get personalFavouritesLabel =>
+      isHindi ? 'व्यक्तिगत पसंदीदा' : 'Personal Favourites';
+  String get endOfProgrammeHeading =>
+      isHindi ? 'कार्यक्रम के अंत की रिपोर्ट' : 'End-of-Programme Summary';
+  String get durationTrendHeading =>
+      isHindi ? 'नींद अवधि रुझान (घंटे)' : 'Estimated Duration Trend (hrs)';
+  String get qualityTrendHeading =>
+      isHindi ? 'गुणवत्ता और ऊर्जा (1–5)' : 'Quality & Morning Energy (1–5)';
+  String get noChartDataMessage => isHindi
+      ? 'चार्ट देखने के लिए कम से कम 1 प्रविष्टि सहेजें।'
+      : 'Log at least 1 self-reported entry to view trend charts.';
 }
