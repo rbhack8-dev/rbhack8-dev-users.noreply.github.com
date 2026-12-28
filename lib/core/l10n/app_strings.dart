@@ -672,4 +672,31 @@ class AppStrings {
   String get noChartDataMessage => isHindi
       ? 'चार्ट देखने के लिए कम से कम 1 प्रविष्टि सहेजें।'
       : 'Log at least 1 self-reported entry to view trend charts.';
+
+  // Phase 12: Secure Gemini AI Sleep Coach
+  String get aiCoachTitle => isHindi ? 'AI स्लीप कोच' : 'AI Sleep Coach';
+  String get aiSafetyNotice => isHindi
+      ? 'सुरक्षा सूचना: यह AI कोच केवल नींद शिक्षा, विश्राम, SOMNIVA कोर्स और स्वीकृत पोषण पर मदद करता है। यह निदान या चिकित्सा सलाह नहीं देता।'
+      : 'Safety notice: This AI coach only answers sleep education, relaxation, SOMNIVA course, and approved nutrition questions. It does not diagnose or give medical advice.';
+  String get aiInputHint => isHindi
+      ? 'नींद, विश्राम या अपने कोर्स के बारे में पूछें…'
+      : 'Ask about sleep, relaxation, or your course…';
+  String get aiTypingLabel => isHindi
+      ? 'SOMNIVA कोच उत्तर तैयार कर रहा है…'
+      : 'SOMNIVA Coach is typing…';
+  String get aiSuggestedHeading =>
+      isHindi ? 'सुझाए गए प्रश्न' : 'Suggested Sleep Questions';
+  String get aiNewChatBtn => isHindi ? 'नई चैट' : 'New Chat';
+  String get aiSignInPrompt => isHindi
+      ? 'सुरक्षित AI स्लीप कोच से चैट करने के लिए कृपया साइन इन करें।'
+      : 'Please sign in to chat with the secure AI Sleep Coach.';
+  String get aiServerKeyMissingBanner => isHindi
+      ? 'सर्वर पर Gemini API कुंजी अभी सेट नहीं है। सुरक्षित स्थानीय मार्गदर्शन सक्रिय है।'
+      : 'Server Gemini API key is not configured yet. Safe fallback guidance is active.';
+  String get aiSendError => isHindi
+      ? 'संदेश भेजा नहीं जा सका। कृपया पुनः प्रयास करें।'
+      : 'Could not send message. Please try again.';
+  String get aiRefusalBadge => isHindi
+      ? 'सुरक्षा नीति के अनुसार उत्तर सीमित'
+      : 'Safety & Topic Guardrail';
 }

@@ -21,6 +21,8 @@ abstract final class SupabaseTables {
   static const String audioRecentlyPlayed = 'audio_recently_played';
   static const String videoProgress = 'video_progress';
   static const String mealCompletions = 'meal_completions';
+  static const String aiRateLimits = 'ai_rate_limits';
+  static const String aiAuditLogs = 'ai_audit_logs';
 
   // Public published educational content tables
   static const String traditions = 'traditions';
@@ -68,6 +70,8 @@ abstract final class SupabaseTables {
     audioRecentlyPlayed,
     videoProgress,
     mealCompletions,
+    aiRateLimits,
+    aiAuditLogs,
     contentReviews,
   ];
 }
