@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/supabase_config.dart';
+import '../../../core/storage/preferences_provider.dart';
 import '../data/auth_repository.dart';
 
 /// Provider supplying the initialized [SupabaseClient] when configured.
@@ -90,6 +91,9 @@ class AuthController extends Notifier<AuthSessionState> {
   Future<SignUpOutcome?> signUp({
     required String email,
     required String password,
+    String? dateOfBirthIso,
+    String? fullName,
+    Map<String, dynamic>? onboardingAnswers,
   }) async {
     final repo = ref.read(authRepositoryProvider);
     state = state.copyWith(isLoading: true, clearError: true, clearInfo: true);
@@ -97,6 +101,9 @@ class AuthController extends Notifier<AuthSessionState> {
       final outcome = await repo.signUpWithEmail(
         email: email,
         password: password,
+        dateOfBirthIso: dateOfBirthIso,
+        fullName: fullName,
+        onboardingAnswers: onboardingAnswers,
       );
       state = state.copyWith(
         isLoading: false,
@@ -190,6 +197,9 @@ class AuthController extends Notifier<AuthSessionState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       await repo.signOut();
+      // Clear local cached user/onboarding state so previous user data never flashes.
+      final prefs = ref.read(sharedPreferencesProvider);
+      await prefs?.clear();
       state = state.copyWith(isLoading: false, clearUser: true);
     } on AuthException catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.message);

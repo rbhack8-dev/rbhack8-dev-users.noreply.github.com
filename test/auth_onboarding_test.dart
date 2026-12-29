@@ -50,6 +50,9 @@ class _TestAuthRepository implements AuthRepository {
   Future<SignUpOutcome> signUpWithEmail({
     required String email,
     required String password,
+    String? dateOfBirthIso,
+    String? fullName,
+    Map<String, dynamic>? onboardingAnswers,
   }) async {
     if (!configured) throw const SupabaseNotConfiguredException();
     final created = AuthUserSummary(id: 'usr_test_1', email: email.trim());
@@ -166,6 +169,7 @@ void main() {
             appInitialLocationProvider.overrideWithValue(
               AppRoutes.languageSelection,
             ),
+            enforceAuthGuardProvider.overrideWithValue(false),
           ],
           child: const SomnivaApp(),
         ),
@@ -303,6 +307,15 @@ void main() {
       await tester.enterText(fields.at(2), 'CalmNight1');
       await tester.pump();
 
+      // Select an 18+ Date of Birth and confirm age checkbox.
+      await tester.tap(find.text('Select Date of Birth (18+ required)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(CheckboxListTile));
+      await tester.pump();
+
       final createBtn = find.widgetWithText(SomnivaButton, 'Create Account');
       await tester.ensureVisible(createBtn);
       await tester.tap(createBtn);
@@ -373,12 +386,13 @@ void main() {
 
       expect(repo.currentUser?.email, 'member@somniva.app');
 
-      // Navigate to Profile (Settings) and tap Log Out.
+      // Navigate to Profile tab and tap Logout.
       await tester.tap(find.text('Profile'));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Log Out'), findsOneWidget);
-
-      await tester.tap(find.text('Log Out'));
+      final logoutBtn = find.text('Logout');
+      expect(logoutBtn, findsOneWidget);
+      await tester.ensureVisible(logoutBtn);
+      await tester.tap(logoutBtn);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 

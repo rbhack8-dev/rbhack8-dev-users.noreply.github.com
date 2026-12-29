@@ -1,8 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/supabase_config.dart';
 import '../../../core/supabase/supabase_tables.dart';
+import '../../../core/validation/auth_validators.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../onboarding/data/onboarding_preferences.dart';
@@ -11,33 +14,133 @@ import '../../onboarding/data/onboarding_preferences.dart';
 class UserProfileRecord {
   const UserProfileRecord({
     required this.id,
+    this.uniqueId = '',
+    this.avatarUrl,
+    this.fullName = '',
     this.displayName = '',
+    this.dateOfBirth,
+    this.address = '',
+    this.mobileNumber = '',
+    this.role = 'user',
     this.ageGroup,
     this.locale = 'en',
     this.timezone = 'UTC',
     this.onboardingCompleted = false,
+    this.languageCode = 'en',
+    this.sleepGoals = const [],
+    this.bedtimeMinutes = 1350,
+    this.wakeTimeMinutes = 390,
+    this.dietaryPreference,
+    this.relaxationPreferences = const [],
+    this.onboardingAnswers = const {},
   });
 
   final String id;
+  final String uniqueId;
+  final String? avatarUrl;
+  final String fullName;
   final String displayName;
+  final DateTime? dateOfBirth;
+  final String address;
+  final String mobileNumber;
+  final String role;
   final String? ageGroup;
   final String locale;
   final String timezone;
   final bool onboardingCompleted;
+  final String languageCode;
+  final List<String> sleepGoals;
+  final int bedtimeMinutes;
+  final int wakeTimeMinutes;
+  final String? dietaryPreference;
+  final List<String> relaxationPreferences;
+  final Map<String, dynamic> onboardingAnswers;
+
+  /// Returns true when all mandatory profile fields are completed & verified 18+.
+  bool get isComplete {
+    final hasName = fullName.trim().length >= 2;
+    final hasAdultDob =
+        dateOfBirth != null && AuthValidators.calculateAge(dateOfBirth!) >= 18;
+    final hasAddress = address.trim().length >= 4;
+    final hasMobile = mobileNumber.trim().length >= 7;
+    return hasName && hasAdultDob && hasAddress && hasMobile;
+  }
+
+  UserProfileRecord copyWith({
+    String? uniqueId,
+    String? avatarUrl,
+    String? fullName,
+    String? displayName,
+    DateTime? dateOfBirth,
+    String? address,
+    String? mobileNumber,
+    String? role,
+  }) {
+    return UserProfileRecord(
+      id: id,
+      uniqueId: uniqueId ?? this.uniqueId,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
+      fullName: fullName ?? this.fullName,
+      displayName: displayName ?? this.displayName,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      address: address ?? this.address,
+      mobileNumber: mobileNumber ?? this.mobileNumber,
+      role: role ?? this.role,
+      ageGroup: ageGroup,
+      locale: locale,
+      timezone: timezone,
+      onboardingCompleted: onboardingCompleted,
+      languageCode: languageCode,
+      sleepGoals: sleepGoals,
+      bedtimeMinutes: bedtimeMinutes,
+      wakeTimeMinutes: wakeTimeMinutes,
+      dietaryPreference: dietaryPreference,
+      relaxationPreferences: relaxationPreferences,
+      onboardingAnswers: onboardingAnswers,
+    );
+  }
 
   factory UserProfileRecord.fromMap(Map<String, dynamic> map) {
+    final rawDob = map['date_of_birth'] as String?;
+    final fullName = (map['full_name'] as String?) ?? '';
+    final displayName = (map['display_name'] as String?) ?? '';
+    final rawGoals = map['sleep_goals'];
+    final rawRelax = map['relaxation_preferences'];
+    final rawAnswers = map['onboarding_answers'];
     return UserProfileRecord(
       id: map['id'] as String,
-      displayName: (map['display_name'] as String?) ?? '',
+      uniqueId: (map['unique_id'] as String?) ?? '',
+      avatarUrl: map['avatar_url'] as String?,
+      fullName: fullName.isNotEmpty ? fullName : displayName,
+      displayName: displayName.isNotEmpty ? displayName : fullName,
+      dateOfBirth: rawDob != null && rawDob.isNotEmpty
+          ? DateTime.tryParse(rawDob)
+          : null,
+      address: (map['address'] as String?) ?? '',
+      mobileNumber: (map['mobile_number'] as String?) ?? '',
+      role: (map['role'] as String?) ?? 'user',
       ageGroup: map['age_group'] as String?,
       locale: (map['locale'] as String?) ?? 'en',
       timezone: (map['timezone'] as String?) ?? 'UTC',
       onboardingCompleted: (map['onboarding_completed'] as bool?) ?? false,
+      languageCode: (map['language_code'] as String?) ?? 'en',
+      sleepGoals: rawGoals is List
+          ? rawGoals.map((e) => e.toString()).toList()
+          : const [],
+      bedtimeMinutes: (map['bedtime_minutes'] as num?)?.toInt() ?? 1350,
+      wakeTimeMinutes: (map['wake_time_minutes'] as num?)?.toInt() ?? 390,
+      dietaryPreference: map['dietary_preference'] as String?,
+      relaxationPreferences: rawRelax is List
+          ? rawRelax.map((e) => e.toString()).toList()
+          : const [],
+      onboardingAnswers: rawAnswers is Map
+          ? Map<String, dynamic>.from(rawAnswers)
+          : const {},
     );
   }
 }
 
-/// Contract for private user profile & preference persistence in Supabase.
+/// Contract for private user profile, avatar & preference persistence in Supabase.
 abstract class ProfileRepository {
   Future<UserProfileRecord?> fetchMyProfile();
 
@@ -47,6 +150,21 @@ abstract class ProfileRepository {
     String? locale,
     bool? onboardingCompleted,
   });
+
+  Future<UserProfileRecord> saveMyFullProfile({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required String address,
+    required String mobileNumber,
+    String? avatarUrl,
+  });
+
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileExtension,
+  });
+
+  Future<void> deleteMyAccount();
 
   Future<void> upsertMyPreferences(OnboardingPreferences prefs);
 }
@@ -73,15 +191,20 @@ class SupabaseProfileRepository implements ProfileRepository {
     return userId;
   }
 
+  static const String _profileSelectColumns =
+      'id, unique_id, avatar_url, full_name, display_name, date_of_birth, '
+      'address, mobile_number, role, age_group, locale, timezone, '
+      'onboarding_completed, language_code, sleep_goals, bedtime_minutes, '
+      'wake_time_minutes, dietary_preference, relaxation_preferences, '
+      'onboarding_answers';
+
   @override
   Future<UserProfileRecord?> fetchMyProfile() async {
     final active = _requireClient();
     final userId = _requireUserId(active);
     final row = await active
         .from(SupabaseTables.profiles)
-        .select(
-          'id, display_name, age_group, locale, timezone, onboarding_completed',
-        )
+        .select(_profileSelectColumns)
         .eq('id', userId)
         .maybeSingle();
     if (row == null) return null;
@@ -100,10 +223,87 @@ class SupabaseProfileRepository implements ProfileRepository {
     await active.from(SupabaseTables.profiles).upsert({
       'id': userId,
       'display_name': displayName.trim(),
+      'full_name': displayName.trim(),
       'age_group': ageGroup,
       'locale': ?locale,
       'onboarding_completed': ?onboardingCompleted,
     });
+  }
+
+  @override
+  Future<UserProfileRecord> saveMyFullProfile({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required String address,
+    required String mobileNumber,
+    String? avatarUrl,
+  }) async {
+    final dobError = AuthValidators.validateAdultDob(dateOfBirth);
+    if (dobError != null) {
+      throw AuthException(dobError);
+    }
+    final active = _requireClient();
+    final userId = _requireUserId(active);
+    final trimmedName = fullName.trim();
+    final payload = <String, dynamic>{
+      'id': userId,
+      'full_name': trimmedName,
+      'display_name': trimmedName,
+      'date_of_birth': AuthValidators.formatIsoDate(dateOfBirth),
+      'address': address.trim(),
+      'mobile_number': mobileNumber.trim(),
+      if (avatarUrl != null && avatarUrl.isNotEmpty) 'avatar_url': avatarUrl,
+    };
+
+    final row = await active
+        .from(SupabaseTables.profiles)
+        .upsert(payload)
+        .select(_profileSelectColumns)
+        .single();
+    return UserProfileRecord.fromMap(row);
+  }
+
+  @override
+  Future<void> deleteMyAccount() async {
+    final active = _requireClient();
+    _requireUserId(active);
+    await active.rpc('delete_own_account');
+  }
+
+  @override
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    final active = _requireClient();
+    final userId = _requireUserId(active);
+    final safeExt = fileExtension.toLowerCase().replaceAll('.', '').trim();
+    final ext = safeExt.isEmpty ? 'jpg' : safeExt;
+    final path = '$userId/avatar.$ext';
+    final contentType = switch (ext) {
+      'png' => 'image/png',
+      'webp' => 'image/webp',
+      _ => 'image/jpeg',
+    };
+
+    await active.storage
+        .from('avatars')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(upsert: true, contentType: contentType),
+        );
+
+    final publicUrl = active.storage.from('avatars').getPublicUrl(path);
+    final versionedUrl =
+        '$publicUrl?v=${DateTime.now().millisecondsSinceEpoch}';
+
+    await active
+        .from(SupabaseTables.profiles)
+        .update({'avatar_url': versionedUrl})
+        .eq('id', userId);
+
+    return versionedUrl;
   }
 
   @override

@@ -11,7 +11,6 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../auth/presentation/auth_controller.dart';
-import 'onboarding_controller.dart';
 
 /// 1. Splash screen that checks persisted onboarding & auth session state
 /// before routing to the appropriate destination.
@@ -39,9 +38,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   void _routeNext() {
     if (!mounted) return;
     final authState = ref.read(authControllerProvider);
-    final onboarding = ref.read(onboardingControllerProvider);
 
-    if (authState.isAuthenticated || onboarding.completed) {
+    if (authState.isAuthenticated) {
       context.go(AppRoutes.home);
     } else {
       context.go(AppRoutes.welcome);

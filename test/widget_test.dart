@@ -19,6 +19,7 @@ void main() {
       ProviderScope(
         overrides: [
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
+          enforceAuthGuardProvider.overrideWithValue(false),
         ],
         child: const SomnivaApp(),
       ),
@@ -50,6 +51,7 @@ void main() {
       ProviderScope(
         overrides: [
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
+          enforceAuthGuardProvider.overrideWithValue(false),
         ],
         child: const SomnivaApp(),
       ),
@@ -70,7 +72,7 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Dark Mode'), findsOneWidget);
+    expect(find.text('Full Name *'), findsOneWidget);
   });
 
   testWidgets('Theme toggle in Settings switches dark and light modes', (
@@ -83,15 +85,13 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appInitialLocationProvider.overrideWithValue(AppRoutes.home),
+          appInitialLocationProvider.overrideWithValue(AppRoutes.settings),
+          enforceAuthGuardProvider.overrideWithValue(false),
         ],
         child: const SomnivaApp(),
       ),
     );
     await tester.pump();
-
-    await tester.tap(find.text('Profile'));
-    await tester.pump(const Duration(milliseconds: 300));
 
     var materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.themeMode, ThemeMode.dark);
@@ -114,6 +114,7 @@ void main() {
       ProviderScope(
         overrides: [
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
+          enforceAuthGuardProvider.overrideWithValue(false),
         ],
         child: const SomnivaApp(),
       ),

@@ -12,7 +12,7 @@ import '../../../core/validation/auth_validators.dart';
 import '../../../shared/widgets/somniva_button.dart';
 import '../../../shared/widgets/somniva_card.dart';
 import '../../../shared/widgets/somniva_text_field.dart';
-import '../../onboarding/presentation/onboarding_controller.dart';
+import '../../profile/presentation/profile_controller.dart';
 import 'auth_controller.dart';
 
 /// 11. Login screen backed by real Supabase Auth (no fake auth).
@@ -66,8 +66,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (!mounted || !ok) return;
 
-    final onboardingDone = ref.read(onboardingControllerProvider).completed;
-    context.go(onboardingDone ? AppRoutes.home : AppRoutes.profileSetup);
+    await ref.read(profileControllerProvider.notifier).load();
+    if (!mounted) return;
+    context.go(AppRoutes.home);
   }
 
   @override

@@ -138,6 +138,7 @@ Future<void> _pumpHome(
         sharedPreferencesProvider.overrideWithValue(prefs),
         homeDashboardRepositoryProvider.overrideWithValue(repo),
         appInitialLocationProvider.overrideWithValue(AppRoutes.home),
+        enforceAuthGuardProvider.overrideWithValue(false),
       ],
       child: const SomnivaApp(),
     ),

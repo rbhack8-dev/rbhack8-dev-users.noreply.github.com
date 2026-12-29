@@ -55,4 +55,36 @@ abstract final class AuthValidators {
     }
     return null;
   }
+
+  /// Calculates exact completed age in years from [dateOfBirth].
+  static int calculateAge(DateTime dateOfBirth, {DateTime? now}) {
+    final today = now ?? DateTime.now();
+    var age = today.year - dateOfBirth.year;
+    final hasNotHadBirthdayYet =
+        today.month < dateOfBirth.month ||
+        (today.month == dateOfBirth.month && today.day < dateOfBirth.day);
+    if (hasNotHadBirthdayYet) {
+      age--;
+    }
+    return age;
+  }
+
+  /// Strictly enforces the 18+ age requirement.
+  static String? validateAdultDob(DateTime? dob, {DateTime? now}) {
+    if (dob == null) {
+      return 'Please select your Date of Birth.';
+    }
+    if (calculateAge(dob, now: now) < 18) {
+      return 'SOMNIVA is strictly for users aged 18 and above.';
+    }
+    return null;
+  }
+
+  /// Formats a [DateTime] as ISO `YYYY-MM-DD` for Postgres `DATE`.
+  static String formatIsoDate(DateTime date) {
+    final y = date.year.toString().padLeft(4, '0');
+    final m = date.month.toString().padLeft(2, '0');
+    final d = date.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
 }

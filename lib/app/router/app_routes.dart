@@ -40,5 +40,6 @@ abstract final class AppRoutes {
   static const String subscriptions = '/subscriptions';
   static const String notifications = '/notifications';
   static const String admin = '/admin';
+  static const String profile = '/profile';
   static const String settings = '/settings';
 }

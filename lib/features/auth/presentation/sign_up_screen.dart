@@ -31,10 +31,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   bool _verificationSent = false;
+  bool _confirmedAdult = false;
+  DateTime? _dateOfBirth;
 
   String? _emailError;
   String? _passwordError;
   String? _confirmError;
+  String? _dobError;
+  String? _ageConfirmError;
 
   @override
   void dispose() {
@@ -42,6 +46,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     _passwordController.dispose();
     _confirmController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickDateOfBirth() async {
+    final now = DateTime.now();
+    final initial = _dateOfBirth ?? DateTime(now.year - 25, now.month, now.day);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(1900, 1, 1),
+      lastDate: now,
+      helpText: 'Select Date of Birth (18+ required)',
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _dateOfBirth = picked;
+        _dobError = AuthValidators.validateAdultDob(picked);
+      });
+    }
   }
 
   Future<void> _submit() async {
@@ -59,21 +81,47 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       _passwordController.text,
       strings,
     );
+    final dobErr = AuthValidators.validateAdultDob(_dateOfBirth);
+    final ageConfirmErr = _confirmedAdult
+        ? null
+        : 'Please confirm that you are at least 18 years old.';
 
     setState(() {
       _emailError = emailErr;
       _passwordError = passErr;
       _confirmError = confirmErr;
+      _dobError = dobErr;
+      _ageConfirmError = ageConfirmErr;
     });
-    if (emailErr != null || passErr != null || confirmErr != null) {
+    if (emailErr != null ||
+        passErr != null ||
+        confirmErr != null ||
+        dobErr != null ||
+        ageConfirmErr != null) {
       return;
     }
+
+    final onboarding = ref.read(onboardingControllerProvider);
+    final locale = ref.read(appLocaleProvider);
+    final onboardingAnswers = <String, dynamic>{
+      'language_code': locale.languageCode,
+      'sleep_goals': onboarding.sleepGoals,
+      'bedtime_minutes': onboarding.bedtimeMinutes,
+      'wake_time_minutes': onboarding.wakeTimeMinutes,
+      if (onboarding.dietaryPreference != null)
+        'dietary_preference': onboarding.dietaryPreference,
+      'relaxation_preferences': onboarding.relaxationPreferences,
+      if (onboarding.ageGroup != null) 'age_group': onboarding.ageGroup,
+    };
 
     final outcome = await ref
         .read(authControllerProvider.notifier)
         .signUp(
           email: _emailController.text,
           password: _passwordController.text,
+          dateOfBirthIso: AuthValidators.formatIsoDate(_dateOfBirth!),
+          fullName: onboarding.displayName,
+          onboardingAnswers: onboardingAnswers,
         );
 
     if (!mounted || outcome == null) return;
@@ -81,14 +129,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     if (outcome.requiresEmailVerification) {
       setState(() => _verificationSent = true);
     } else {
-      context.push(AppRoutes.profileSetup);
-    }
-  }
-
-  Future<void> _previewWithoutSignIn() async {
-    await ref.read(onboardingControllerProvider.notifier).completeOnboarding();
-    if (mounted) {
-      context.push(AppRoutes.profileSetup);
+      context.go(AppRoutes.home);
     }
   }
 
@@ -249,6 +290,44 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       }
                     },
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                  OutlinedButton.icon(
+                    onPressed: _pickDateOfBirth,
+                    icon: const Icon(Icons.cake_outlined),
+                    label: Text(
+                      _dateOfBirth == null
+                          ? 'Select Date of Birth (18+ required)'
+                          : 'DOB: ${AuthValidators.formatIsoDate(_dateOfBirth!)} (Age ${AuthValidators.calculateAge(_dateOfBirth!)})',
+                    ),
+                  ),
+                  if (_dobError != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      _dobError!,
+                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacing.sm),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _confirmedAdult,
+                    onChanged: (value) {
+                      setState(() {
+                        _confirmedAdult = value ?? false;
+                        if (_confirmedAdult) _ageConfirmError = null;
+                      });
+                    },
+                    title: Text(
+                      'I confirm that I am at least 18 years old.',
+                      style: textTheme.bodyMedium,
+                    ),
+                  ),
+                  if (_ageConfirmError != null)
+                    Text(
+                      _ageConfirmError!,
+                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
+                    ),
                   if (authState.errorMessage != null) ...[
                     const SizedBox(height: AppSpacing.md),
                     Semantics(
@@ -294,10 +373,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   variant: SomnivaButtonVariant.ghost,
                   fullWidth: true,
                   onPressed: () => context.pushReplacement(AppRoutes.login),
-                ),
-                TextButton(
-                  onPressed: _previewWithoutSignIn,
-                  child: Text(strings.continueGuestHint),
                 ),
               ],
             ),

@@ -217,6 +217,7 @@ Future<void> _pumpAt(
         sharedPreferencesProvider.overrideWithValue(prefs),
         courseRepositoryProvider.overrideWithValue(repo),
         appInitialLocationProvider.overrideWithValue(route),
+        enforceAuthGuardProvider.overrideWithValue(false),
       ],
       child: const SomnivaApp(),
     ),

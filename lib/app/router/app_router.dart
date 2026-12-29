@@ -6,6 +6,7 @@ import '../../core/motion/app_motion.dart';
 import '../../features/admin/presentation/admin_screen.dart';
 import '../../features/ai_coach/presentation/ai_coach_screen.dart';
 import '../../features/audio/presentation/audio_screen.dart';
+import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
@@ -18,6 +19,7 @@ import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/lessons/presentation/technique_detail_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/onboarding/presentation/dietary_preference_screen.dart';
 import '../../features/onboarding/presentation/language_selection_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
@@ -41,9 +43,36 @@ import 'app_routes.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
+/// Public routes reachable without an authenticated Supabase session.
+const Set<String> _publicAuthRoutes = {
+  AppRoutes.splash,
+  AppRoutes.welcome,
+  AppRoutes.onboarding,
+  AppRoutes.languageSelection,
+  AppRoutes.onboardingIntro,
+  AppRoutes.sleepGoals,
+  AppRoutes.preferredBedtime,
+  AppRoutes.preferredWakeTime,
+  AppRoutes.dietaryPreference,
+  AppRoutes.relaxationPreferences,
+  AppRoutes.profileSetup,
+  AppRoutes.auth,
+  AppRoutes.login,
+  AppRoutes.signUp,
+  AppRoutes.forgotPassword,
+};
+
 /// Allows tests to start directly at a specific route while defaulting the
 /// production app to [AppRoutes.splash].
 final appInitialLocationProvider = Provider<String>((ref) => AppRoutes.splash);
+
+/// Allows widget tests to bypass the strict production auth redirect only when
+/// explicitly overridden inside test harnesses.
+final enforceAuthGuardProvider = Provider<bool>((ref) => true);
+
+class _AuthRefreshNotifier extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}
 
 Page<void> _buildAdaptivePage({
   required BuildContext context,
@@ -69,10 +98,30 @@ Page<void> _buildAdaptivePage({
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final initialLocation = ref.watch(appInitialLocationProvider);
+  final enforceAuth = ref.watch(enforceAuthGuardProvider);
+  final refreshNotifier = _AuthRefreshNotifier();
+  ref.listen<AuthSessionState>(authControllerProvider, (prev, next) {
+    if (prev?.isAuthenticated != next.isAuthenticated) {
+      refreshNotifier.refresh();
+    }
+  });
+  ref.onDispose(refreshNotifier.dispose);
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: initialLocation,
+    refreshListenable: refreshNotifier,
+    redirect: (context, state) {
+      if (!enforceAuth) return null;
+      final isAuthenticated = ref.read(authControllerProvider).isAuthenticated;
+      final location = state.matchedLocation;
+      final isPublic = _publicAuthRoutes.contains(location);
+
+      if (!isAuthenticated && !isPublic) {
+        return AppRoutes.login;
+      }
+      return null;
+    },
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -118,9 +167,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.settings,
-                name: 'settings',
-                builder: (context, state) => const SettingsScreen(),
+                path: AppRoutes.profile,
+                name: 'profile',
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
@@ -413,6 +462,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const AdminScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        name: 'settings',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SettingsScreen(),
         ),
       ),
     ],

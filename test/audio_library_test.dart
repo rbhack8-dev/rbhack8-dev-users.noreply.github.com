@@ -111,6 +111,7 @@ Future<void> _pumpAudio(
         sharedPreferencesProvider.overrideWithValue(prefs),
         audioRepositoryProvider.overrideWithValue(repo),
         appInitialLocationProvider.overrideWithValue(AppRoutes.audio),
+        enforceAuthGuardProvider.overrideWithValue(false),
       ],
       child: const SomnivaApp(),
     ),

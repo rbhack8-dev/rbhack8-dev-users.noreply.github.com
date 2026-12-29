@@ -47,6 +47,9 @@ abstract class AuthRepository {
   Future<SignUpOutcome> signUpWithEmail({
     required String email,
     required String password,
+    String? dateOfBirthIso,
+    String? fullName,
+    Map<String, dynamic>? onboardingAnswers,
   });
 
   Future<AuthUserSummary> signInWithEmail({
@@ -119,11 +122,25 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<SignUpOutcome> signUpWithEmail({
     required String email,
     required String password,
+    String? dateOfBirthIso,
+    String? fullName,
+    Map<String, dynamic>? onboardingAnswers,
   }) async {
     final active = _requireClient();
+    final metadata = <String, dynamic>{
+      if (dateOfBirthIso != null && dateOfBirthIso.isNotEmpty)
+        'date_of_birth': dateOfBirthIso,
+      if (fullName != null && fullName.trim().isNotEmpty) ...{
+        'full_name': fullName.trim(),
+        'display_name': fullName.trim(),
+      },
+      if (onboardingAnswers != null && onboardingAnswers.isNotEmpty)
+        'onboarding_answers': onboardingAnswers,
+    };
     final response = await active.auth.signUp(
       email: email.trim(),
       password: password,
+      data: metadata.isEmpty ? null : metadata,
       emailRedirectTo: SupabaseConfig.authRedirectUrl,
     );
     return SignUpOutcome(

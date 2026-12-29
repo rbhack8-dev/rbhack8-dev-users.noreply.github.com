@@ -10,8 +10,7 @@ class AuthScreen extends StatelessWidget {
     return const FeaturePlaceholderScreen(
       title: 'Authentication',
       icon: Icons.lock_outline_rounded,
-      description:
-          'Sign-in and account creation screens backed by Supabase will be added in a later phase.',
+      description: 'Sign-in and account creation screens backed by Supabase will be added in a later phase.',
     );
   }
 }

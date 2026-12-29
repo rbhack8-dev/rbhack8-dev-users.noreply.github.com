@@ -193,6 +193,7 @@ Future<void> _pumpRoute(
         if (courseRepo != null)
           courseRepositoryProvider.overrideWithValue(courseRepo),
         appInitialLocationProvider.overrideWithValue(route),
+        enforceAuthGuardProvider.overrideWithValue(false),
       ],
       child: const SomnivaApp(),
     ),
