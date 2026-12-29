@@ -699,4 +699,34 @@ class AppStrings {
   String get aiRefusalBadge => isHindi
       ? 'सुरक्षा नीति के अनुसार उत्तर सीमित'
       : 'Safety & Topic Guardrail';
+
+  // Phase 13: Subscription & Payment System
+  String get subscriptionsTitle =>
+      isHindi ? 'सदस्यता योजनाएँ' : 'Subscriptions';
+  String get experimentalPricingNotice => isHindi
+      ? 'प्रायोगिक मूल्य प्रस्ताव: ₹499 / ₹999 (90 दिन) अंतिम स्वीकृत मूल्य नहीं हैं। सभी उत्पाद ID सर्वर से कॉन्फ़िगर किए जा सकते हैं।'
+      : 'Experimental pricing proposal: ₹499 / ₹999 per 90 days are proposals, not final approved prices. Product IDs & pricing are server-configurable.';
+  String get currentPlanLabel => isHindi ? 'वर्तमान योजना' : 'Current Plan';
+  String get restorePurchasesBtn =>
+      isHindi ? 'सदस्यता स्थिति सिंक करें' : 'Sync Subscription Status';
+  String get selectPlanBtn => isHindi ? 'योजना चुनें' : 'Select Plan';
+  String get activePlanBadge => isHindi ? 'सक्रिय' : 'Active';
+  String get gracePeriodNotice => isHindi
+      ? 'ग्रेस पीरियड सक्रिय — भुगतान पुनः प्रयास लंबित है।'
+      : 'Grace period active — billing retry in progress.';
+  String get cancelAtPeriodEndNotice => isHindi
+      ? 'अवधि समाप्त होने पर नवीनीकरण रद्द हो जाएगा।'
+      : 'Will not renew at the end of the current period.';
+  String get billingComplianceNotice => isHindi
+      ? 'भुगतान Razorpay के माध्यम से सुरक्षित रूप से सर्वर पर HMAC-SHA256 हस्ताक्षर से सत्यापित किए जाते हैं।'
+      : 'Payments are processed via Razorpay and verified server-side with HMAC-SHA256 signatures. Client-only success flags are never trusted.';
+  String get signInForBilling => isHindi
+      ? 'योजना प्रबंधन और सदस्यता सिंक के लिए कृपया साइन इन करें।'
+      : 'Please sign in to subscribe or sync your Razorpay membership.';
+  String get pricingComparisonTitle =>
+      isHindi ? 'मूल्य प्रस्ताव तुलना' : 'Pricing Proposal Comparison';
+  String get pricingComparisonBody => isHindi
+      ? '₹499/90 दिन (~₹166/माह) पहले के ₹199/माह प्रस्ताव की तुलना में लगभग 16% बचत देता है। पहले का वार्षिक प्रस्ताव ₹1,499/वर्ष (~₹125/माह) था।'
+      : 'Standard ₹499 / 90 days (~₹166/mo) saves ~16% vs the earlier ₹199/mo proposal (₹597/90d). Earlier annual proposal was ₹1,499/yr (~₹125/mo).';
+  String get per90Days => isHindi ? '/ 90 दिन' : '/ 90 days';
 }
