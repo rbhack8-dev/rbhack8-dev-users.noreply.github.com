@@ -24,6 +24,8 @@ abstract final class SupabaseTables {
   static const String aiRateLimits = 'ai_rate_limits';
   static const String aiAuditLogs = 'ai_audit_logs';
   static const String subscriptionPlans = 'subscription_plans';
+  static const String adminRoleMembers = 'admin_role_members';
+  static const String adminAuditEvents = 'admin_audit_events';
 
   // Public published educational content tables
   static const String traditions = 'traditions';
@@ -74,6 +76,8 @@ abstract final class SupabaseTables {
     aiRateLimits,
     aiAuditLogs,
     subscriptionPlans,
+    adminRoleMembers,
+    adminAuditEvents,
     contentReviews,
   ];
 }

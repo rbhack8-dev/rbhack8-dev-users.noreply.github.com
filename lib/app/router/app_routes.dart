@@ -38,5 +38,7 @@ abstract final class AppRoutes {
   static const String progress = '/progress';
   static const String aiCoach = '/ai-coach';
   static const String subscriptions = '/subscriptions';
+  static const String notifications = '/notifications';
+  static const String admin = '/admin';
   static const String settings = '/settings';
 }

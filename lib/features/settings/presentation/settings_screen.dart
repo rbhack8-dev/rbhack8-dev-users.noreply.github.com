@@ -229,6 +229,18 @@ class SettingsScreen extends ConsumerWidget {
                         label: 'Subscriptions',
                         onTap: () => context.push(AppRoutes.subscriptions),
                       ),
+                      const Divider(),
+                      _NavRow(
+                        icon: Icons.notifications_outlined,
+                        label: strings.notificationsTitle,
+                        onTap: () => context.push(AppRoutes.notifications),
+                      ),
+                      const Divider(),
+                      _NavRow(
+                        icon: Icons.admin_panel_settings_outlined,
+                        label: strings.adminDashboardTitle,
+                        onTap: () => context.push(AppRoutes.admin),
+                      ),
                     ],
                   ),
                 ),

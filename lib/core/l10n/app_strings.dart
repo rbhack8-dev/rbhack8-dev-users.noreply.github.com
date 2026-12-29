@@ -729,4 +729,22 @@ class AppStrings {
       ? '₹499/90 दिन (~₹166/माह) पहले के ₹199/माह प्रस्ताव की तुलना में लगभग 16% बचत देता है। पहले का वार्षिक प्रस्ताव ₹1,499/वर्ष (~₹125/माह) था।'
       : 'Standard ₹499 / 90 days (~₹166/mo) saves ~16% vs the earlier ₹199/mo proposal (₹597/90d). Earlier annual proposal was ₹1,499/yr (~₹125/mo).';
   String get per90Days => isHindi ? '/ 90 दिन' : '/ 90 days';
+
+  // Phase 14: Admin Content Management & Notification System
+  String get notificationsTitle =>
+      isHindi ? 'सूचनाएँ और रिमाइंडर' : 'Notifications & Reminders';
+  String get notificationsInboxTab => isHindi ? 'इनबॉक्स' : 'Inbox';
+  String get notificationsScheduleTab => isHindi ? 'शेड्यूल' : 'Schedule';
+  String get adminDashboardTitle =>
+      isHindi ? 'एडमिन डैशबोर्ड' : 'Admin Dashboard';
+  String get adminLoginRequiredTitle =>
+      isHindi ? 'एडमिन लॉगिन आवश्यक' : 'Admin Login Required';
+  String get adminLoginRequiredBody => isHindi
+      ? 'एडमिन सामग्री और सुरक्षा समीक्षा डैशबोर्ड खोलने के लिए अपने स्टाफ खाते से साइन इन करें।'
+      : 'Sign in with an authorized staff account to manage content, reviews, and platform analytics.';
+  String get adminAccessDeniedTitle =>
+      isHindi ? 'पहुँच अस्वीकृत' : 'Access Denied';
+  String get adminAccessDeniedBody => isHindi
+      ? 'इस खाते में कोई सर्वर-स्वीकृत स्टाफ भूमिका नहीं है। भूमिकाएँ केवल बैकएंड पर निर्धारित की जाती हैं।'
+      : 'This account does not have a server-assigned staff role. Admin permissions are enforced exclusively on the backend.';
 }

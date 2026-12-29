@@ -8,9 +8,9 @@ import 'package:somniva_app/features/profile/data/profile_repository.dart';
 
 void main() {
   group('SupabaseTables', () {
-    test('defines all 32 unique backend tables (Phases 4–13)', () {
-      expect(SupabaseTables.all.length, 32);
-      expect(SupabaseTables.all.toSet().length, 32);
+    test('defines all 34 unique backend tables (Phases 4–14)', () {
+      expect(SupabaseTables.all.length, 34);
+      expect(SupabaseTables.all.toSet().length, 34);
       expect(
         SupabaseTables.all,
         containsAll([
@@ -45,6 +45,8 @@ void main() {
           'ai_rate_limits',
           'ai_audit_logs',
           'subscription_plans',
+          'admin_role_members',
+          'admin_audit_events',
           'content_reviews',
         ]),
       );

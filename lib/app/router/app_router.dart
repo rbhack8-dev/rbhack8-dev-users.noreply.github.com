@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/motion/app_motion.dart';
+import '../../features/admin/presentation/admin_screen.dart';
 import '../../features/ai_coach/presentation/ai_coach_screen.dart';
 import '../../features/audio/presentation/audio_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -15,6 +16,7 @@ import '../../features/course/presentation/tradition_detail_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/lessons/presentation/technique_detail_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
 import '../../features/onboarding/presentation/dietary_preference_screen.dart';
 import '../../features/onboarding/presentation/language_selection_screen.dart';
@@ -391,6 +393,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const SubscriptionsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        name: 'notifications',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const NotificationsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.admin,
+        name: 'admin',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const AdminScreen(),
         ),
       ),
     ],
