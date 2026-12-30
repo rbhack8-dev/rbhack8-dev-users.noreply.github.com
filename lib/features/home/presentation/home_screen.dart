@@ -16,6 +16,7 @@ import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../../../shared/widgets/nidraquell_section_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
+import '../../profile/presentation/profile_controller.dart';
 import '../data/home_dashboard_data.dart';
 import 'home_dashboard_controller.dart';
 
@@ -45,15 +46,71 @@ class HomeScreen extends ConsumerWidget {
     return '';
   }
 
+  void _showUpgradePrompt(
+    BuildContext context, {
+    required String featureName,
+    required AppStrings strings,
+  }) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(
+              Icons.lock_outline_rounded,
+              color: Theme.of(ctx).colorScheme.secondary,
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            const Expanded(child: Text('Paid Feature')),
+          ],
+        ),
+        content: Text(
+          '$featureName is included in NidraQuell Standard and Premium plans. '
+          'Upgrade to unlock full access.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Not now'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              context.push(AppRoutes.subscriptions);
+            },
+            child: const Text('View Plans'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(appLocaleProvider);
     final strings = AppStrings.of(locale);
     final authState = ref.watch(authControllerProvider);
+    final profileState = ref.watch(profileControllerProvider);
     final onboarding = ref.watch(onboardingControllerProvider);
     final dashboardAsync = ref.watch(homeDashboardProvider);
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+
+    if (authState.isAuthenticated &&
+        profileState.profile == null &&
+        !profileState.isLoading &&
+        profileState.error == null) {
+      Future.microtask(
+        () => ref.read(profileControllerProvider.notifier).load(),
+      );
+    }
+
+    final subscriptionTier = (profileState.profile?.subscriptionTier ?? 'free')
+        .toLowerCase();
+    final isAdmin = profileState.profile?.isAdmin ?? false;
+    final isFreePlan = !isAdmin && subscriptionTier == 'free';
+    final trialDaysRemaining = profileState.profile?.trialDaysRemaining ?? 7;
+    final isTrialExpired = profileState.profile?.isTrialExpired ?? false;
 
     return Scaffold(
       appBar: AppBar(
@@ -90,7 +147,9 @@ class HomeScreen extends ConsumerWidget {
           loading: () => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
+              child: NidraquellLoadingIndicator(
+                label: strings.dashboardLoading,
+              ),
             ),
           ),
           error: (_, _) => Center(
@@ -128,6 +187,15 @@ class HomeScreen extends ConsumerWidget {
                         greeting: greeting,
                         subtitle: strings.tagline,
                       ),
+                      if (authState.isAuthenticated && isFreePlan) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        _FreeTrialBanner(
+                          daysRemaining: trialDaysRemaining,
+                          isExpired: isTrialExpired,
+                          onUpgrade: () =>
+                              context.push(AppRoutes.subscriptions),
+                        ),
+                      ],
                       const SizedBox(height: AppSpacing.lg),
 
                       if (!data.isConfigured) ...[
@@ -147,62 +215,29 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: AppSpacing.lg),
                       ] else ...[
+                        // FREE TRIAL INCLUDED SECTION
+                        NidraquellSectionHeader(
+                          title: isFreePlan
+                              ? 'Included in 7-Day Free Trial'
+                              : 'Your Daily Wellness Plan',
+                          subtitle: isFreePlan
+                              ? 'Available during your 7-day trial window.'
+                              : null,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+
                         // 2–5. 90-day Lesson, Course Day, Progress, Continue Button
                         _CourseProgressCard(data: data, strings: strings),
-                        const SizedBox(height: AppSpacing.lg),
+                        const SizedBox(height: AppSpacing.md),
 
-                        // 6 & 7. Relaxation Technique + Guided Video
-                        ResponsiveLayout(
-                          compact: (_) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _DailyTechniqueCard(
-                                item: data.dailyTechnique,
-                                strings: strings,
-                              ),
-                              const SizedBox(height: AppSpacing.md),
-                              _TodayVideoCard(
-                                item: data.todayVideo,
-                                strings: strings,
-                              ),
-                            ],
-                          ),
-                          medium: (_) => Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _DailyTechniqueCard(
-                                  item: data.dailyTechnique,
-                                  strings: strings,
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: _TodayVideoCard(
-                                  item: data.todayVideo,
-                                  strings: strings,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-
-                        // 8. Recommended Sleep Sounds
-                        _RecommendedSoundsSection(
-                          sounds: data.recommendedSounds,
+                        // 6. Daily Relaxation Technique (Free/Trial included)
+                        _DailyTechniqueCard(
+                          item: data.dailyTechnique,
                           strings: strings,
                         ),
                         const SizedBox(height: AppSpacing.lg),
 
-                        // 9. Daily Nutrition Summary
-                        _NutritionSummaryCard(
-                          item: data.nutritionSummary,
-                          strings: strings,
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-
-                        // 10. Daily Routine Checklist
+                        // 10. Daily Routine Checklist (Free/Trial included)
                         _DailyRoutineSection(
                           routines: data.dailyRoutines,
                           isAuthenticated: data.isAuthenticated,
@@ -221,54 +256,99 @@ class HomeScreen extends ConsumerWidget {
                             }
                           },
                         ),
+                        const SizedBox(height: AppSpacing.md),
+
+                        // Sleep Diary Shortcut (Free/Trial included)
+                        _ShortcutCard(
+                          icon: Icons.edit_calendar_rounded,
+                          title: strings.sleepDiaryShortcutTitle,
+                          subtitle: strings.sleepDiaryShortcutSubtitle,
+                          onTap: () => context.push(AppRoutes.sleepDiary),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+
+                        // PAID PACKAGES SECTION (Clearly separated from Free/Trial)
+                        NidraquellSectionHeader(
+                          title: isFreePlan
+                              ? 'Paid Packages (Standard & Premium)'
+                              : 'Premium Library & AI Coach',
+                          subtitle: isFreePlan
+                              ? 'Upgrade to unlock full guided videos, sleep sounds, nutrition & AI Coach.'
+                              : null,
+                          trailing: isFreePlan
+                              ? TextButton(
+                                  onPressed: () =>
+                                      context.push(AppRoutes.subscriptions),
+                                  child: const Text('Upgrade'),
+                                )
+                              : null,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+
+                        // 7. Guided Video (Paid Package)
+                        _LockedFeatureOverlay(
+                          isLocked: isFreePlan,
+                          onLockedTap: () => _showUpgradePrompt(
+                            context,
+                            featureName: strings.todayVideoHeading,
+                            strings: strings,
+                          ),
+                          child: _TodayVideoCard(
+                            item: data.todayVideo,
+                            strings: strings,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+
+                        // 8. Recommended Sleep Sounds (Paid Package)
+                        _LockedFeatureOverlay(
+                          isLocked: isFreePlan,
+                          onLockedTap: () => _showUpgradePrompt(
+                            context,
+                            featureName: strings.recommendedSoundsHeading,
+                            strings: strings,
+                          ),
+                          child: _RecommendedSoundsSection(
+                            sounds: data.recommendedSounds,
+                            strings: strings,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+
+                        // 9. Daily Nutrition Summary (Paid Package)
+                        _LockedFeatureOverlay(
+                          isLocked: isFreePlan,
+                          onLockedTap: () => _showUpgradePrompt(
+                            context,
+                            featureName: strings.dailyNutritionHeading,
+                            strings: strings,
+                          ),
+                          child: _NutritionSummaryCard(
+                            item: data.nutritionSummary,
+                            strings: strings,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+
+                        // 12. AI Sleep Coach Shortcut (Paid Package)
+                        _LockedFeatureOverlay(
+                          isLocked: isFreePlan,
+                          onLockedTap: () => _showUpgradePrompt(
+                            context,
+                            featureName: strings.aiCoachShortcutTitle,
+                            strings: strings,
+                          ),
+                          child: _ShortcutCard(
+                            icon: Icons.auto_awesome_rounded,
+                            title: strings.aiCoachShortcutTitle,
+                            subtitle: strings.aiCoachShortcutSubtitle,
+                            onTap: () => context.go(AppRoutes.aiCoach),
+                          ),
+                        ),
                         const SizedBox(height: AppSpacing.lg),
                       ],
 
-                      // 11 & 12. Sleep Diary & AI Sleep Coach Shortcuts (Always available)
-                      ResponsiveLayout(
-                        compact: (_) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _ShortcutCard(
-                              icon: Icons.edit_calendar_rounded,
-                              title: strings.sleepDiaryShortcutTitle,
-                              subtitle: strings.sleepDiaryShortcutSubtitle,
-                              onTap: () => context.push(AppRoutes.sleepDiary),
-                            ),
-                            const SizedBox(height: AppSpacing.sm),
-                            _ShortcutCard(
-                              icon: Icons.auto_awesome_rounded,
-                              title: strings.aiCoachShortcutTitle,
-                              subtitle: strings.aiCoachShortcutSubtitle,
-                              onTap: () => context.go(AppRoutes.aiCoach),
-                            ),
-                          ],
-                        ),
-                        medium: (_) => Row(
-                          children: [
-                            Expanded(
-                              child: _ShortcutCard(
-                                icon: Icons.edit_calendar_rounded,
-                                title: strings.sleepDiaryShortcutTitle,
-                                subtitle: strings.sleepDiaryShortcutSubtitle,
-                                onTap: () => context.push(AppRoutes.sleepDiary),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: _ShortcutCard(
-                                icon: Icons.auto_awesome_rounded,
-                                title: strings.aiCoachShortcutTitle,
-                                subtitle: strings.aiCoachShortcutSubtitle,
-                                onTap: () => context.go(AppRoutes.aiCoach),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-
-                      // 13. Weekly Progress Summary
+                      // 13. Weekly Progress Summary (Always accessible)
                       _WeeklyProgressCard(
                         summary: data.weeklySummary,
                         isAuthenticated: data.isAuthenticated,
@@ -894,6 +974,133 @@ class _WeeklyProgressCard extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _FreeTrialBanner extends StatelessWidget {
+  const _FreeTrialBanner({
+    required this.daysRemaining,
+    required this.isExpired,
+    required this.onUpgrade,
+  });
+
+  final int daysRemaining;
+  final bool isExpired;
+  final VoidCallback onUpgrade;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final accent = isExpired ? scheme.error : scheme.secondary;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: accent.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            isExpired
+                ? Icons.lock_clock_rounded
+                : Icons.hourglass_bottom_rounded,
+            color: accent,
+            size: 20,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              isExpired
+                  ? '7-Day Free Trial ended. Subscribe to continue.'
+                  : '$daysRemaining ${daysRemaining == 1 ? 'day' : 'days'} left in your 7-Day Free Trial',
+              style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          TextButton(onPressed: onUpgrade, child: const Text('Plans')),
+        ],
+      ),
+    );
+  }
+}
+
+class _LockedFeatureOverlay extends StatelessWidget {
+  const _LockedFeatureOverlay({
+    required this.isLocked,
+    required this.onLockedTap,
+    required this.child,
+  });
+
+  final bool isLocked;
+  final VoidCallback onLockedTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isLocked) return child;
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Stack(
+      children: [
+        Opacity(opacity: 0.62, child: IgnorePointer(child: child)),
+        Positioned.fill(
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: AppRadius.card,
+            child: InkWell(
+              borderRadius: AppRadius.card,
+              onTap: onLockedTap,
+              child: Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.xs),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHighest.withValues(
+                        alpha: 0.94,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: scheme.secondary.withValues(alpha: 0.7),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.lock_rounded,
+                          size: 14,
+                          color: scheme.secondary,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          'Locked',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: scheme.secondary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

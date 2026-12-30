@@ -434,10 +434,26 @@ class LessonDetailScreen extends ConsumerWidget {
                             icon: Icons.chevron_right_rounded,
                             onPressed: nextLesson == null
                                 ? null
-                                : () {
-                                    final nextState = overview.accessStateFor(
-                                      nextLesson.id,
-                                    );
+                                : () async {
+                                    // Always persist completion for the current lesson before advancing
+                                    // so tapping "Next" never drops in-flight progress.
+                                    if (overview.isAuthenticated &&
+                                        accessState !=
+                                            LessonAccessState.completed) {
+                                      await ref
+                                          .read(
+                                            courseControllerProvider.notifier,
+                                          )
+                                          .markLessonComplete(lesson);
+                                    }
+                                    if (!context.mounted) return;
+                                    final latestOverview =
+                                        ref
+                                            .read(courseControllerProvider)
+                                            .value ??
+                                        overview;
+                                    final nextState = latestOverview
+                                        .accessStateFor(nextLesson.id);
                                     if (nextState == LessonAccessState.locked) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(

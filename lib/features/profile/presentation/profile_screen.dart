@@ -771,7 +771,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             children: [
                               _SettingsNavRow(
                                 icon: Icons.workspace_premium_outlined,
-                                label: 'Subscriptions',
+                                label:
+                                    profile != null &&
+                                        !profile.hasPaidPlan &&
+                                        !profile.isAdmin
+                                    ? 'Subscriptions (${profile.isTrialExpired ? 'Trial ended' : '${profile.trialDaysRemaining}d trial left'})'
+                                    : 'Subscriptions',
                                 onTap: () =>
                                     context.push(AppRoutes.subscriptions),
                               ),
@@ -784,33 +789,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ),
                               const Divider(),
                               _SettingsNavRow(
-                                icon: Icons.admin_panel_settings_outlined,
-                                label: strings.adminDashboardTitle,
-                                onTap: () => context.push(AppRoutes.admin),
-                              ),
-                              const Divider(),
-                              _SettingsNavRow(
-                                icon: Icons.auto_awesome_rounded,
-                                label: 'Onboarding Welcome',
-                                onTap: () => context.push(AppRoutes.welcome),
-                              ),
-                              const Divider(),
-                              _SettingsNavRow(
                                 icon: Icons.person_outline_rounded,
                                 label: 'Profile Setup',
                                 onTap: () =>
                                     context.push(AppRoutes.profileSetup),
                               ),
-                              const Divider(),
-                              _SettingsNavRow(
-                                icon: Icons.lock_outline_rounded,
-                                label: 'Sign Up',
-                                onTap: () => context.push(AppRoutes.signUp),
-                              ),
                             ],
                           ),
                         ),
                         const SizedBox(height: AppSpacing.lg),
+
+                        // Admin Dashboard (strictly visible to role == 'admin')
+                        if (profile?.isAdmin == true) ...[
+                          NidraquellCard(
+                            padding: EdgeInsets.zero,
+                            child: _SettingsNavRow(
+                              icon: Icons.admin_panel_settings_outlined,
+                              label: strings.adminDashboardTitle,
+                              onTap: () => context.push(AppRoutes.admin),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                        ],
 
                         // 9. Logout Button
                         NidraquellButton(
@@ -844,6 +844,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ? null
                               : _confirmDeleteAccount,
                         ),
+                        const SizedBox(height: AppSpacing.xl),
+
+                        // 10. Footer Credit
+                        Center(
+                          child: Text(
+                            'Designed by Rupesh Bhardwaj',
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                              letterSpacing: 0.4,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
                       ],
                     ),
                   ),

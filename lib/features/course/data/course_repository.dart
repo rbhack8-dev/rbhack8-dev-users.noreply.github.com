@@ -116,14 +116,34 @@ class SupabaseCourseRepository implements CourseRepository {
       throw const AuthException('Sign in to save your course progress.');
     }
 
-    await active.from(SupabaseTables.therapyProgress).upsert({
-      'user_id': user.id,
-      'therapy_day_id': therapyDayId,
-      'lesson_id': lessonId,
-      'status': 'completed',
-      'completion_percent': 100,
-      'completed_at': DateTime.now().toUtc().toIso8601String(),
-    }, onConflict: 'user_id,therapy_day_id,lesson_id');
+    final existing = await active
+        .from(SupabaseTables.therapyProgress)
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('therapy_day_id', therapyDayId)
+        .eq('lesson_id', lessonId)
+        .maybeSingle();
+
+    final nowIso = DateTime.now().toUtc().toIso8601String();
+    if (existing != null && existing['id'] != null) {
+      await active
+          .from(SupabaseTables.therapyProgress)
+          .update({
+            'status': 'completed',
+            'completion_percent': 100,
+            'completed_at': nowIso,
+          })
+          .eq('id', existing['id'] as String);
+    } else {
+      await active.from(SupabaseTables.therapyProgress).insert({
+        'user_id': user.id,
+        'therapy_day_id': therapyDayId,
+        'lesson_id': lessonId,
+        'status': 'completed',
+        'completion_percent': 100,
+        'completed_at': nowIso,
+      });
+    }
   }
 }
 

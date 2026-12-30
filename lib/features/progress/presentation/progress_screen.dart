@@ -67,61 +67,174 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               onRefresh: () =>
                   ref.read(sleepDiaryControllerProvider.notifier).refresh(),
               child: ListView(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xl,
+                ),
                 children: [
-                  // Non-diagnostic disclaimer
+                  // Modern Hero Summary Banner
                   Container(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
-                      color: scheme.surfaceContainerHigh,
-                      borderRadius: AppRadius.button,
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          scheme.surfaceContainerHigh,
+                          scheme.surfaceContainer,
+                        ],
+                      ),
                       border: Border.all(
-                        color: scheme.outlineVariant.withValues(alpha: 0.6),
+                        color: scheme.secondary.withValues(alpha: 0.3),
                       ),
                     ),
-                    child: Row(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.info_outline_rounded,
-                          color: scheme.primary,
-                          size: 20,
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: scheme.secondary.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(
+                                Icons.insights_rounded,
+                                color: scheme.secondary,
+                                size: 22,
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    switch (_window) {
+                                      _ReportWindow.weekly =>
+                                        strings.weeklyReportTab,
+                                      _ReportWindow.monthly =>
+                                        strings.monthlyReportTab,
+                                      _ReportWindow.programme =>
+                                        strings.programmeReportTab,
+                                    },
+                                    style: textTheme.titleMedium?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${report.loggedDays} of ${report.periodDays} days logged',
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              '${(report.loggingConsistency * 100).round()}%',
+                              style: textTheme.headlineSmall?.copyWith(
+                                color: scheme.secondary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: AppSpacing.xs),
-                        Expanded(
-                          child: Text(
-                            strings.sleepEstimateDisclaimer,
-                            style: textTheme.bodySmall,
+                        const SizedBox(height: AppSpacing.md),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: report.loggingConsistency.clamp(0.0, 1.0),
+                            minHeight: 8,
+                            backgroundColor: scheme.outlineVariant.withValues(
+                              alpha: 0.4,
+                            ),
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              scheme.secondary,
+                            ),
                           ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.info_outline_rounded,
+                              color: scheme.onSurfaceVariant,
+                              size: 14,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                strings.sleepEstimateDisclaimer,
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
 
-                  // Report Window Selector
-                  Wrap(
-                    spacing: AppSpacing.xs,
-                    children: [
-                      ChoiceChip(
-                        label: Text(strings.weeklyReportTab),
-                        selected: _window == _ReportWindow.weekly,
-                        onSelected: (_) =>
-                            setState(() => _window = _ReportWindow.weekly),
+                  // Modern Report Window Segmented Bar
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: scheme.outlineVariant.withValues(alpha: 0.4),
                       ),
-                      ChoiceChip(
-                        label: Text(strings.monthlyReportTab),
-                        selected: _window == _ReportWindow.monthly,
-                        onSelected: (_) =>
-                            setState(() => _window = _ReportWindow.monthly),
-                      ),
-                      ChoiceChip(
-                        label: Text(strings.programmeReportTab),
-                        selected: _window == _ReportWindow.programme,
-                        onSelected: (_) =>
-                            setState(() => _window = _ReportWindow.programme),
-                      ),
-                    ],
+                    ),
+                    child: Row(
+                      children: [
+                        for (final entry in [
+                          (_ReportWindow.weekly, strings.weeklyReportTab),
+                          (_ReportWindow.monthly, strings.monthlyReportTab),
+                          (_ReportWindow.programme, strings.programmeReportTab),
+                        ])
+                          Expanded(
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(10),
+                              onTap: () => setState(() => _window = entry.$1),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 180),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 9,
+                                  horizontal: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _window == entry.$1
+                                      ? scheme.secondary
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  entry.$2,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.labelMedium?.copyWith(
+                                    color: _window == entry.$1
+                                        ? scheme.onSecondary
+                                        : scheme.onSurfaceVariant,
+                                    fontWeight: _window == entry.$1
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
 
@@ -130,6 +243,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                     children: [
                       Expanded(
                         child: _MetricCard(
+                          icon: Icons.event_available_rounded,
                           label: strings.loggedDaysLabel,
                           value: '${report.loggedDays}/${report.periodDays}',
                           sub:
@@ -139,6 +253,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: _MetricCard(
+                          icon: Icons.bedtime_rounded,
                           label: strings.avgDurationLabel,
                           value: report.formattedAvgDuration,
                           sub: strings.selfReportedTag,
@@ -151,6 +266,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                     children: [
                       Expanded(
                         child: _MetricCard(
+                          icon: Icons.star_rounded,
                           label: strings.avgSleepQualityLabel,
                           value: report.avgSleepQuality == null
                               ? '—'
@@ -161,6 +277,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: _MetricCard(
+                          icon: Icons.wb_sunny_rounded,
                           label: strings.avgEnergyLabel,
                           value: report.avgMorningEnergy == null
                               ? '—'
@@ -189,14 +306,22 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                             Text(
                               '${snapshot.completedCourseDays}/${snapshot.totalCourseDays}',
                               style: textTheme.titleSmall?.copyWith(
-                                color: scheme.primary,
+                                color: scheme.secondary,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        LinearProgressIndicator(
-                          value: snapshot.courseCompletionFraction,
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: snapshot.courseCompletionFraction,
+                            minHeight: 8,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              scheme.secondary,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.md),
                         Row(
@@ -212,13 +337,18 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                               '${(report.routineConsistency * 100).round()}%',
                               style: textTheme.titleSmall?.copyWith(
                                 color: scheme.primary,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        LinearProgressIndicator(
-                          value: report.routineConsistency,
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: report.routineConsistency,
+                            minHeight: 8,
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.md),
                         Row(
@@ -230,10 +360,21 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Text(
-                              '${snapshot.savedFavouritesCount}',
-                              style: textTheme.titleSmall?.copyWith(
-                                color: scheme.primary,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: scheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                '${snapshot.savedFavouritesCount}',
+                                style: textTheme.labelMedium?.copyWith(
+                                  color: scheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],
@@ -250,15 +391,17 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       children: [
                         Text(
                           strings.durationTrendHeading,
-                          style: textTheme.titleSmall,
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         SizedBox(
-                          height: 180,
+                          height: 190,
                           child: _DurationLineChart(
                             entries: chartEntries,
                             emptyMessage: strings.noChartDataMessage,
-                            color: scheme.primary,
+                            color: scheme.secondary,
                           ),
                         ),
                       ],
@@ -270,13 +413,27 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          strings.qualityTrendHeading,
-                          style: textTheme.titleSmall,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                strings.qualityTrendHeading,
+                                style: textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            _LegendDot(color: scheme.primary, label: 'Quality'),
+                            const SizedBox(width: 8),
+                            _LegendDot(
+                              color: scheme.secondary,
+                              label: 'Energy',
+                            ),
+                          ],
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         SizedBox(
-                          height: 180,
+                          height: 190,
                           child: _QualityBarChart(
                             entries: chartEntries,
                             emptyMessage: strings.noChartDataMessage,
@@ -296,7 +453,9 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                         children: [
                           Text(
                             strings.endOfProgrammeHeading,
-                            style: textTheme.titleMedium,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
@@ -330,13 +489,38 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
   }
 }
 
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 4),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    );
+  }
+}
+
 class _MetricCard extends StatelessWidget {
   const _MetricCard({
+    required this.icon,
     required this.label,
     required this.value,
     required this.sub,
   });
 
+  final IconData icon;
   final String label;
   final String value;
   final String sub;
@@ -345,19 +529,35 @@ class _MetricCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    return NidraquellCard(
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: scheme.outlineVariant.withValues(alpha: 0.45),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: textTheme.labelSmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+          Row(
+            children: [
+              Icon(icon, size: 16, color: scheme.secondary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           Text(
             value,
             style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
@@ -367,7 +567,7 @@ class _MetricCard extends StatelessWidget {
             sub,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: textTheme.labelSmall?.copyWith(color: scheme.primary),
+            style: textTheme.labelSmall?.copyWith(color: scheme.secondary),
           ),
         ],
       ),
@@ -417,6 +617,10 @@ class _DurationLineChart extends StatelessWidget {
             color: color,
             barWidth: 3,
             dotData: const FlDotData(show: true),
+            belowBarData: BarAreaData(
+              show: true,
+              color: color.withValues(alpha: 0.14),
+            ),
           ),
         ],
       ),
@@ -448,8 +652,18 @@ class _QualityBarChart extends StatelessWidget {
           BarChartGroupData(
             x: i,
             barRods: [
-              BarChartRodData(toY: q, color: qualityColor, width: 6),
-              BarChartRodData(toY: e, color: energyColor, width: 6),
+              BarChartRodData(
+                toY: q,
+                color: qualityColor,
+                width: 8,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              BarChartRodData(
+                toY: e,
+                color: energyColor,
+                width: 8,
+                borderRadius: BorderRadius.circular(4),
+              ),
             ],
           ),
         );

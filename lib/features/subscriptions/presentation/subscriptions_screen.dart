@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -11,6 +13,7 @@ import '../../../shared/widgets/nidraquell_button.dart';
 import '../../../shared/widgets/nidraquell_card.dart';
 import '../../../shared/widgets/nidraquell_error_view.dart';
 import '../../../shared/widgets/nidraquell_loading_indicator.dart';
+import '../../profile/presentation/profile_controller.dart';
 import '../data/subscription_models.dart';
 import 'subscription_controller.dart';
 
@@ -85,6 +88,12 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
             signature: signature,
           );
       _showMessage(result.message);
+      if (result.verified) {
+        await ref
+            .read(profileControllerProvider.notifier)
+            .completeSubscriptionStep(tier: planCode.dbValue, status: 'active');
+        if (mounted) context.go(AppRoutes.home);
+      }
     } catch (_) {
       _showMessage('Server verification failed. Entitlement was not granted.');
     } finally {
@@ -108,6 +117,18 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
         _pendingPlanCode = null;
         _pendingSubscriptionId = null;
       });
+    }
+  }
+
+  Future<void> _continueWithFreePlan() async {
+    setState(() => _isBusy = true);
+    try {
+      await ref
+          .read(profileControllerProvider.notifier)
+          .completeSubscriptionStep(tier: 'free', status: 'active');
+      if (mounted) context.go(AppRoutes.home);
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
     }
   }
 
@@ -157,7 +178,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
       _razorpay!.open({
         'key': session.keyId,
         'subscription_id': session.subscriptionId,
-        'name': 'NIDRAQUELL',
+        'name': 'NidraQuell',
         'description': plan.localizedName(isHindi: strings.isHindi),
         'currency': session.currency,
         'prefill': {
@@ -177,6 +198,9 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
     final strings = AppStrings.of(ref.watch(appLocaleProvider));
     final isHindi = strings.isHindi;
     final subAsync = ref.watch(subscriptionControllerProvider);
+    final profile = ref.watch(profileControllerProvider).profile;
+    final isTrialExpired = profile?.isTrialExpired ?? false;
+    final trialDaysLeft = profile?.trialDaysRemaining ?? 7;
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -261,6 +285,21 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                             ),
                           ],
                         ),
+                        if (activeTier == SubscriptionTier.free &&
+                            !(profile?.isAdmin ?? false)) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            isTrialExpired
+                                ? 'Your 7-day free trial has ended. Subscribe to continue using NidraQuell (your account and data are safely preserved).'
+                                : '$trialDaysLeft of 7 free trial days remaining. A paid plan is required after Day 7.',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: isTrialExpired
+                                  ? scheme.error
+                                  : scheme.secondary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                         if (current.isInGracePeriod) ...[
                           const SizedBox(height: 6),
                           Text(
@@ -304,7 +343,9 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                                   ),
                                 ),
                                 Text(
-                                  plan.billingPeriodDays > 0
+                                  plan.planCode == SubscriptionTier.free
+                                      ? '${plan.formattedPrice} • 7-Day Trial'
+                                      : plan.billingPeriodDays > 0
                                       ? '${plan.formattedPrice} ${strings.per90Days}'
                                       : plan.formattedPrice,
                                   style: textTheme.titleMedium?.copyWith(
@@ -412,6 +453,35 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  const SizedBox(height: AppSpacing.md),
+
+                  // Skip button only while within the 7-day free trial window
+                  if (!isTrialExpired)
+                    NidraquellButton(
+                      label: 'Skip (Continue with 7-Day Free Trial)',
+                      variant: NidraquellButtonVariant.secondary,
+                      fullWidth: true,
+                      isLoading: _isBusy,
+                      onPressed: _isBusy ? null : _continueWithFreePlan,
+                    )
+                  else
+                    Container(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      decoration: BoxDecoration(
+                        color: scheme.errorContainer.withValues(alpha: 0.4),
+                        borderRadius: AppRadius.button,
+                        border: Border.all(
+                          color: scheme.error.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      child: Text(
+                        'Your 7-day free trial has expired. Please choose a Standard or Premium plan above to continue. Your profile, diary, and progress data remain safely saved.',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurface,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                 ],
               ),
             );

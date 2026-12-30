@@ -234,6 +234,31 @@ class ProfileController extends Notifier<ProfileState> {
     }
   }
 
+  Future<bool> completeSubscriptionStep({
+    String tier = 'free',
+    String status = 'active',
+  }) async {
+    try {
+      await _repo.updateMyProfileFields({
+        'subscription_tier': tier,
+        'subscription_status': status,
+        'subscription_step_completed': true,
+      });
+      state = state.copyWith(
+        profile: state.profile?.copyWith(
+          subscriptionTier: tier,
+          subscriptionStatus: status,
+          subscriptionStepCompleted: true,
+        ),
+        clearError: true,
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return false;
+    }
+  }
+
   Future<bool> deleteAccount() async {
     state = state.copyWith(
       isDeleting: true,

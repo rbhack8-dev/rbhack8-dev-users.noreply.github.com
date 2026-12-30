@@ -244,13 +244,32 @@ class SupabaseLessonTechniqueRepository implements LessonTechniqueRepository {
     final userId = _requireUserId(active);
     final safeSeconds = positionSeconds < 0 ? 0 : positionSeconds;
 
-    await active.from(SupabaseTables.therapyProgress).upsert({
-      'user_id': userId,
-      'therapy_day_id': therapyDayId,
-      'lesson_id': lessonId,
-      'status': 'in_progress',
-      'last_position_seconds': safeSeconds,
-    }, onConflict: 'user_id,therapy_day_id,lesson_id');
+    final existing = await active
+        .from(SupabaseTables.therapyProgress)
+        .select('id, status')
+        .eq('user_id', userId)
+        .eq('therapy_day_id', therapyDayId)
+        .eq('lesson_id', lessonId)
+        .maybeSingle();
+
+    if (existing != null && existing['id'] != null) {
+      final currentStatus = existing['status'] as String?;
+      await active
+          .from(SupabaseTables.therapyProgress)
+          .update({
+            if (currentStatus != 'completed') 'status': 'in_progress',
+            'last_position_seconds': safeSeconds,
+          })
+          .eq('id', existing['id'] as String);
+    } else {
+      await active.from(SupabaseTables.therapyProgress).insert({
+        'user_id': userId,
+        'therapy_day_id': therapyDayId,
+        'lesson_id': lessonId,
+        'status': 'in_progress',
+        'last_position_seconds': safeSeconds,
+      });
+    }
   }
 
   @override

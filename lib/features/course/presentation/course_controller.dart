@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/presentation/auth_controller.dart';
+import '../../home/presentation/home_dashboard_controller.dart';
+import '../../sleep_diary/presentation/sleep_diary_controller.dart';
 import '../data/course_models.dart';
 import '../data/course_repository.dart';
 
@@ -42,6 +44,9 @@ class CourseController extends AsyncNotifier<CourseOverviewData> {
             therapyDayId: lesson.therapyDayId,
             lessonId: lesson.id,
           );
+      // Keep Weekly Progress Report and Home Dashboard counts in sync immediately.
+      ref.invalidate(sleepDiaryControllerProvider);
+      ref.invalidate(homeDashboardProvider);
       return true;
     } catch (_) {
       state = AsyncValue.data(current);

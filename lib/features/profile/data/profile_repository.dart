@@ -28,6 +28,8 @@ class UserProfileRecord {
     this.privacyAccepted = false,
     this.subscriptionTier = 'free',
     this.subscriptionStatus = 'active',
+    this.subscriptionStepCompleted = false,
+    this.trialStartedAt,
     this.ageGroup,
     this.locale = 'en',
     this.timezone = 'UTC',
@@ -56,6 +58,8 @@ class UserProfileRecord {
   final bool privacyAccepted;
   final String subscriptionTier;
   final String subscriptionStatus;
+  final bool subscriptionStepCompleted;
+  final DateTime? trialStartedAt;
   final String? ageGroup;
   final String locale;
   final String timezone;
@@ -67,6 +71,38 @@ class UserProfileRecord {
   final String? dietaryPreference;
   final List<String> relaxationPreferences;
   final Map<String, dynamic> onboardingAnswers;
+
+  /// Whether this profile carries administrator privileges.
+  bool get isAdmin => role.toLowerCase() == 'admin';
+
+  /// Whether the user has an active paid subscription (standard or premium).
+  bool get hasPaidPlan =>
+      subscriptionTier.toLowerCase() != 'free' &&
+      (subscriptionStatus.toLowerCase() == 'active' ||
+          subscriptionStatus.toLowerCase() == 'grace_period');
+
+  /// Duration of the free trial window in days.
+  static const int freeTrialDays = 7;
+
+  /// Remaining full days (0..7) in the 7-day free trial.
+  int get trialDaysRemaining {
+    if (isAdmin || hasPaidPlan) return freeTrialDays;
+    final start = trialStartedAt;
+    if (start == null) return freeTrialDays;
+    final expiresAt = start.toUtc().add(const Duration(days: freeTrialDays));
+    final remaining = expiresAt.difference(DateTime.now().toUtc());
+    if (remaining.isNegative || remaining == Duration.zero) return 0;
+    return (remaining.inSeconds / 86400).ceil().clamp(0, freeTrialDays);
+  }
+
+  /// True when a non-admin free-trial user has passed Day 7 without upgrading.
+  bool get isTrialExpired {
+    if (isAdmin || hasPaidPlan) return false;
+    final start = trialStartedAt;
+    if (start == null) return false;
+    final expiresAt = start.toUtc().add(const Duration(days: freeTrialDays));
+    return DateTime.now().toUtc().isAfter(expiresAt);
+  }
 
   /// Returns true when all mandatory profile fields are completed & verified 18+.
   bool get isComplete {
@@ -93,6 +129,8 @@ class UserProfileRecord {
     bool? privacyAccepted,
     String? subscriptionTier,
     String? subscriptionStatus,
+    bool? subscriptionStepCompleted,
+    DateTime? trialStartedAt,
     bool? onboardingCompleted,
     String? languageCode,
     List<String>? sleepGoals,
@@ -118,6 +156,9 @@ class UserProfileRecord {
       privacyAccepted: privacyAccepted ?? this.privacyAccepted,
       subscriptionTier: subscriptionTier ?? this.subscriptionTier,
       subscriptionStatus: subscriptionStatus ?? this.subscriptionStatus,
+      subscriptionStepCompleted:
+          subscriptionStepCompleted ?? this.subscriptionStepCompleted,
+      trialStartedAt: trialStartedAt ?? this.trialStartedAt,
       ageGroup: ageGroup ?? this.ageGroup,
       locale: locale,
       timezone: timezone,
@@ -135,6 +176,7 @@ class UserProfileRecord {
 
   factory UserProfileRecord.fromMap(Map<String, dynamic> map) {
     final rawDob = map['date_of_birth'] as String?;
+    final rawTrialStart = map['trial_started_at'] as String?;
     final fullName = (map['full_name'] as String?) ?? '';
     final displayName = (map['display_name'] as String?) ?? '';
     final rawGoals = map['sleep_goals'];
@@ -158,6 +200,11 @@ class UserProfileRecord {
       privacyAccepted: (map['privacy_accepted'] as bool?) ?? false,
       subscriptionTier: (map['subscription_tier'] as String?) ?? 'free',
       subscriptionStatus: (map['subscription_status'] as String?) ?? 'active',
+      subscriptionStepCompleted:
+          (map['subscription_step_completed'] as bool?) ?? false,
+      trialStartedAt: rawTrialStart != null && rawTrialStart.isNotEmpty
+          ? DateTime.tryParse(rawTrialStart)
+          : null,
       ageGroup: map['age_group'] as String?,
       locale: (map['locale'] as String?) ?? 'en',
       timezone: (map['timezone'] as String?) ?? 'UTC',
@@ -235,7 +282,8 @@ class SupabaseProfileRepository implements ProfileRepository {
   static const String _profileSelectColumns =
       'id, unique_id, email, avatar_url, full_name, display_name, date_of_birth, '
       'address, mobile_number, role, is_age_verified, terms_accepted, '
-      'privacy_accepted, subscription_tier, subscription_status, age_group, '
+      'privacy_accepted, subscription_tier, subscription_status, '
+      'subscription_step_completed, trial_started_at, age_group, '
       'locale, timezone, onboarding_completed, language_code, sleep_goals, '
       'bedtime_minutes, wake_time_minutes, dietary_preference, '
       'relaxation_preferences, onboarding_answers';

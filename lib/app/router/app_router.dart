@@ -20,6 +20,7 @@ import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/lessons/presentation/technique_detail_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
+import '../../features/profile/presentation/profile_controller.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/onboarding/presentation/avatar_upload_step_screen.dart';
 import '../../features/onboarding/presentation/dietary_preference_screen.dart';
@@ -110,6 +111,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       refreshNotifier.refresh();
     }
   });
+  ref.listen<ProfileState>(profileControllerProvider, (prev, next) {
+    if (prev?.profile?.role != next.profile?.role ||
+        prev?.profile?.subscriptionTier != next.profile?.subscriptionTier ||
+        prev?.profile?.isTrialExpired != next.profile?.isTrialExpired) {
+      refreshNotifier.refresh();
+    }
+  });
   ref.onDispose(refreshNotifier.dispose);
 
   return GoRouter(
@@ -124,6 +132,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       if (!isAuthenticated && !isPublic) {
         return AppRoutes.login;
+      }
+      if (isAuthenticated) {
+        final profile = ref.read(profileControllerProvider).profile;
+        if (location == AppRoutes.admin &&
+            profile != null &&
+            !profile.isAdmin) {
+          return AppRoutes.home;
+        }
+        // Post-trial lock: redirect expired 7-day free trial users straight to Subscriptions.
+        const trialAllowedRoutes = {
+          AppRoutes.subscriptions,
+          AppRoutes.profile,
+          AppRoutes.settings,
+          AppRoutes.termsAcceptance,
+          AppRoutes.privacyAcceptance,
+          AppRoutes.languageSelection,
+          AppRoutes.avatarUpload,
+        };
+        if (profile != null &&
+            profile.isTrialExpired &&
+            !isPublic &&
+            !trialAllowedRoutes.contains(location)) {
+          return AppRoutes.subscriptions;
+        }
       }
       return null;
     },

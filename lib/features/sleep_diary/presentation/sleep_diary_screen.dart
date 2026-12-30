@@ -164,16 +164,24 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 : '${_manualDurationMinutes! ~/ 60}h ${(_manualDurationMinutes! % 60).toString().padLeft(2, '0')}m';
 
             return ListView(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.md,
+                AppSpacing.xl,
+              ),
               children: [
-                // Non-diagnostic disclaimer banner
+                // Subtle privacy / non-diagnostic banner
                 Container(
-                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerHigh,
-                    borderRadius: AppRadius.button,
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: scheme.outlineVariant.withValues(alpha: 0.6),
+                      color: scheme.outlineVariant.withValues(alpha: 0.45),
                     ),
                   ),
                   child: Row(
@@ -181,14 +189,16 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                     children: [
                       Icon(
                         Icons.privacy_tip_outlined,
-                        color: scheme.primary,
-                        size: 20,
+                        color: scheme.secondary,
+                        size: 18,
                       ),
                       const SizedBox(width: AppSpacing.xs),
                       Expanded(
                         child: Text(
                           strings.sleepEstimateDisclaimer,
-                          style: textTheme.bodySmall,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ],
@@ -196,13 +206,15 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 ),
                 const SizedBox(height: AppSpacing.md),
 
-                // Calendar strip (last 7 days + date picker)
+                // Calendar strip header + modern rounded day pills
                 Row(
                   children: [
                     Expanded(
                       child: Text(
                         '${strings.diaryCalendarHeading} — ${SleepDiaryEntry.formatDateKey(_selectedDate)}',
-                        style: textTheme.titleSmall,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -213,12 +225,13 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.xs),
                 SizedBox(
-                  height: 46,
+                  height: 60,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: 14,
-                    separatorBuilder: (_, _) => const SizedBox(width: 6),
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (_, idx) {
                       final now = DateTime.now();
                       final day = DateTime(
@@ -230,47 +243,183 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                           SleepDiaryEntry.formatDateKey(day) ==
                           SleepDiaryEntry.formatDateKey(_selectedDate);
                       final hasEntry = snapshot.entryForDate(day) != null;
-                      return ChoiceChip(
-                        label: Text('${day.day}${hasEntry ? ' •' : ''}'),
-                        selected: isSelected,
-                        onSelected: (_) => setState(() {
+                      const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+                      final weekday = weekdays[day.weekday - 1];
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => setState(() {
                           _selectedDate = day;
                           _loadedKey = null;
                         }),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          width: 46,
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? scheme.secondary
+                                : scheme.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: isSelected
+                                  ? scheme.secondary
+                                  : scheme.outlineVariant.withValues(
+                                      alpha: 0.45,
+                                    ),
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                weekday,
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: isSelected
+                                      ? scheme.onSecondary
+                                      : scheme.onSurfaceVariant,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${day.day}',
+                                style: textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: isSelected
+                                      ? scheme.onSecondary
+                                      : scheme.onSurface,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Container(
+                                width: 5,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: hasEntry
+                                      ? (isSelected
+                                            ? scheme.onSecondary
+                                            : scheme.secondary)
+                                      : Colors.transparent,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       );
                     },
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
 
-                // Bedtime & Wake-up pickers
-                NidraquellCard(
+                // Bedtime & Wake-up pickers + calculated duration hero
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        scheme.surfaceContainerHigh,
+                        scheme.surfaceContainer,
+                      ],
+                    ),
+                    border: Border.all(
+                      color: scheme.outlineVariant.withValues(alpha: 0.55),
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
                           Expanded(
-                            child: ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.bedtime_outlined),
-                              title: Text(strings.bedtimeLabel),
-                              subtitle: Text(_formatTime(_bedtime)),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(14),
                               onTap: () => _pickTime(isBedtime: true),
+                              child: Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: scheme.surface.withValues(alpha: 0.55),
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.bedtime_rounded,
+                                          size: 16,
+                                          color: scheme.secondary,
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Flexible(
+                                          child: Text(
+                                            strings.bedtimeLabel,
+                                            style: textTheme.labelSmall,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      _formatTime(_bedtime),
+                                      style: textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
+                          const SizedBox(width: AppSpacing.sm),
                           Expanded(
-                            child: ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.wb_sunny_outlined),
-                              title: Text(strings.wakeTimeLabel),
-                              subtitle: Text(_formatTime(_wakeTime)),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(14),
                               onTap: () => _pickTime(isBedtime: false),
+                              child: Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: scheme.surface.withValues(alpha: 0.55),
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.wb_sunny_rounded,
+                                          size: 16,
+                                          color: scheme.primary,
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Flexible(
+                                          child: Text(
+                                            strings.wakeTimeLabel,
+                                            style: textTheme.labelSmall,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      _formatTime(_wakeTime),
+                                      style: textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      const Divider(),
+                      const SizedBox(height: AppSpacing.md),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -287,7 +436,7 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                                       ? strings.calculatedTag
                                       : strings.selfReportedTag,
                                   style: textTheme.labelSmall?.copyWith(
-                                    color: scheme.primary,
+                                    color: scheme.secondary,
                                   ),
                                 ),
                               ],
@@ -295,8 +444,9 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                           ),
                           Text(
                             durationLabel,
-                            style: textTheme.titleLarge?.copyWith(
+                            style: textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.w700,
+                              color: scheme.secondary,
                             ),
                           ),
                         ],
@@ -313,18 +463,45 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                     children: [
                       Text(
                         strings.sleepQualityLabel,
-                        style: textTheme.titleSmall,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Wrap(
-                        spacing: 6,
+                      Row(
                         children: List.generate(5, (i) {
                           final val = i + 1;
-                          return ChoiceChip(
-                            label: Text('$val'),
-                            selected: _sleepQuality == val,
-                            onSelected: (sel) => setState(
-                              () => _sleepQuality = sel ? val : null,
+                          final selected = _sleepQuality == val;
+                          return Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: i < 4 ? 6 : 0),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () => setState(
+                                  () => _sleepQuality = selected ? null : val,
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: selected
+                                        ? scheme.secondary
+                                        : scheme.surfaceContainerHigh,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    '$val',
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: selected
+                                          ? scheme.onSecondary
+                                          : scheme.onSurface,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           );
                         }),
@@ -332,18 +509,45 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         strings.morningEnergyLabel,
-                        style: textTheme.titleSmall,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Wrap(
-                        spacing: 6,
+                      Row(
                         children: List.generate(5, (i) {
                           final val = i + 1;
-                          return ChoiceChip(
-                            label: Text('$val'),
-                            selected: _morningEnergy == val,
-                            onSelected: (sel) => setState(
-                              () => _morningEnergy = sel ? val : null,
+                          final selected = _morningEnergy == val;
+                          return Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: i < 4 ? 6 : 0),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () => setState(
+                                  () => _morningEnergy = selected ? null : val,
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: selected
+                                        ? scheme.primary
+                                        : scheme.surfaceContainerHigh,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    '$val',
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: selected
+                                          ? scheme.onPrimary
+                                          : scheme.onSurface,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           );
                         }),
@@ -354,26 +558,40 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                         children: [
                           Text(
                             strings.nightAwakeningsLabel,
-                            style: textTheme.titleSmall,
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                          Row(
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.remove_circle_outline),
-                                onPressed: () => setState(() {
-                                  final curr = _nightAwakenings ?? 0;
-                                  _nightAwakenings = curr > 0 ? curr - 1 : 0;
-                                }),
-                              ),
-                              Text('${_nightAwakenings ?? 0}'),
-                              IconButton(
-                                icon: const Icon(Icons.add_circle_outline),
-                                onPressed: () => setState(() {
-                                  _nightAwakenings =
-                                      (_nightAwakenings ?? 0) + 1;
-                                }),
-                              ),
-                            ],
+                          Container(
+                            decoration: BoxDecoration(
+                              color: scheme.surfaceContainerHigh,
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  icon: const Icon(Icons.remove_rounded),
+                                  onPressed: () => setState(() {
+                                    final curr = _nightAwakenings ?? 0;
+                                    _nightAwakenings = curr > 0 ? curr - 1 : 0;
+                                  }),
+                                ),
+                                Text(
+                                  '${_nightAwakenings ?? 0}',
+                                  style: textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.add_rounded),
+                                  onPressed: () => setState(() {
+                                    _nightAwakenings =
+                                        (_nightAwakenings ?? 0) + 1;
+                                  }),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -417,7 +635,13 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                   maxLines: 3,
                   decoration: InputDecoration(
                     labelText: strings.notesOptionalLabel,
-                    border: const OutlineInputBorder(),
+                    hintText: 'How did you feel before bed or upon waking?',
+                    filled: true,
+                    fillColor: scheme.surfaceContainerHigh,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
