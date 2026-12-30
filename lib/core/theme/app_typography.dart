@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Centralized typography scale for SOMNIVA.
+/// Centralized typography scale for NIDRAQUELL.
 ///
 /// Uses platform-clean font fallbacks with generous line heights and calm
 /// letter spacing tuned for readability in low-light sleep wellness contexts.

@@ -5,15 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/storage/preferences_provider.dart';
-import 'package:somniva_app/features/home/data/home_dashboard_data.dart';
-import 'package:somniva_app/features/home/data/home_dashboard_repository.dart';
-import 'package:somniva_app/shared/widgets/somniva_empty_state.dart';
-import 'package:somniva_app/shared/widgets/somniva_error_view.dart';
-import 'package:somniva_app/shared/widgets/somniva_loading_indicator.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/storage/preferences_provider.dart';
+import 'package:nidraquell/features/home/data/home_dashboard_data.dart';
+import 'package:nidraquell/features/home/data/home_dashboard_repository.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_empty_state.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_error_view.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_loading_indicator.dart';
 
 /// Test-only stub repository (production code never uses fake data).
 class _TestHomeDashboardRepository implements HomeDashboardRepository {
@@ -140,7 +140,7 @@ Future<void> _pumpHome(
         appInitialLocationProvider.overrideWithValue(AppRoutes.home),
         enforceAuthGuardProvider.overrideWithValue(false),
       ],
-      child: const SomnivaApp(),
+      child: const NidraquellApp(),
     ),
   );
   await tester.pump();
@@ -154,7 +154,7 @@ void main() {
       repo: _TestHomeDashboardRepository(completer: completer),
     );
 
-    expect(find.byType(SomnivaLoadingIndicator), findsOneWidget);
+    expect(find.byType(NidraquellLoadingIndicator), findsOneWidget);
     completer.complete(_sampleData());
     await tester.pumpAndSettle();
   });
@@ -167,7 +167,7 @@ void main() {
     await _pumpHome(tester, repo: repo);
     await tester.pumpAndSettle();
 
-    expect(find.byType(SomnivaErrorView), findsOneWidget);
+    expect(find.byType(NidraquellErrorView), findsOneWidget);
     repo.shouldFail = false;
 
     await tester.tap(find.text('Try again'));
@@ -186,7 +186,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byType(SomnivaEmptyState), findsOneWidget);
+    expect(find.byType(NidraquellEmptyState), findsOneWidget);
     expect(find.text('No Published Content Yet'), findsOneWidget);
   });
 
@@ -225,7 +225,7 @@ void main() {
     await _pumpHome(
       tester,
       repo: _TestHomeDashboardRepository(data: _sampleData()),
-      prefsValues: {'somniva_locale_code': 'hi'},
+      prefsValues: {'nidraquell_locale_code': 'hi'},
     );
     await tester.pumpAndSettle();
 

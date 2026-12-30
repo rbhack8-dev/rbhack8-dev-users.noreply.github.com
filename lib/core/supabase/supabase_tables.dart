@@ -1,4 +1,4 @@
-/// Centralized Postgres table names for SOMNIVA's Supabase backend.
+/// Centralized Postgres table names for NIDRAQUELL's Supabase backend.
 ///
 /// Mirrors the schema created in
 /// `supabase/migrations/20261226000001_initial_schema.sql`.

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Supported app locales for SOMNIVA.
+/// Supported app locales for NIDRAQUELL.
 abstract final class AppLocales {
   static const Locale english = Locale('en');
   static const Locale hindi = Locale('hi');
   static const List<Locale> supported = [english, hindi];
 }
 
-/// Centralized English and Hindi strings for SOMNIVA Phase 3.
+/// Centralized English and Hindi strings for NIDRAQUELL Phase 3.
 class AppStrings {
   const AppStrings._(this.isHindi);
 
@@ -16,7 +16,7 @@ class AppStrings {
 
   final bool isHindi;
 
-  String get appName => 'SOMNIVA';
+  String get appName => 'NIDRAQUELL';
   String get tagline =>
       isHindi ? 'पुनर्स्थापनात्मक नींद कल्याण' : 'Restorative Sleep Wellness';
 
@@ -52,7 +52,7 @@ class AppStrings {
 
   // Onboarding Intro
   String get introTitle =>
-      isHindi ? 'SOMNIVA कैसे मदद करता है' : 'How SOMNIVA Supports You';
+      isHindi ? 'NIDRAQUELL कैसे मदद करता है' : 'How NIDRAQUELL Supports You';
   String get introStep1Title =>
       isHindi ? 'व्यक्तिगत नींद लक्ष्य' : 'Personalized Sleep Goals';
   String get introStep1Body => isHindi
@@ -163,7 +163,7 @@ class AppStrings {
       : 'Save your sleep preferences securely with Supabase Auth.';
   String get loginTitle => isHindi ? 'वापस स्वागत है' : 'Welcome Back';
   String get loginSubtitle => isHindi
-      ? 'अपने SOMNIVA खाते में लॉग इन करें।'
+      ? 'अपने NIDRAQUELL खाते में लॉग इन करें।'
       : 'Sign in to continue your restorative sleep journey.';
   String get forgotPasswordTitle =>
       isHindi ? 'पासवर्ड रीसेट करें' : 'Reset Password';
@@ -189,7 +189,7 @@ class AppStrings {
       ? 'पहले से खाता है? लॉग इन करें'
       : 'Already have an account? Log In';
   String get switchToSignUp =>
-      isHindi ? 'नया खाता चाहिए? साइन अप करें' : 'New to SOMNIVA? Sign Up';
+      isHindi ? 'नया खाता चाहिए? साइन अप करें' : 'New to NIDRAQUELL? Sign Up';
   String get googleSignInBtn =>
       isHindi ? 'Google से जारी रखें' : 'Continue with Google';
   String get continueGuestHint =>
@@ -209,7 +209,7 @@ class AppStrings {
       isHindi ? 'प्रोफ़ाइल सेटअप' : 'Set Up Your Profile';
   String get profileSetupSubtitle => isHindi
       ? 'हम आपको क्या कहकर बुलाएँ?'
-      : 'Tell us how you would like SOMNIVA to greet you.';
+      : 'Tell us how you would like NIDRAQUELL to greet you.';
   String get displayNameLabel => isHindi ? 'पूरा नाम / उपनाम' : 'Display name';
   String get displayNameHint => isHindi ? 'आपका नाम' : 'Enter your name';
   String get ageGroupLabel =>
@@ -611,8 +611,8 @@ class AppStrings {
   String get progressDashboardTitle =>
       isHindi ? 'प्रगति डैशबोर्ड' : 'Progress Dashboard';
   String get sleepEstimateDisclaimer => isHindi
-      ? 'सभी नींद अनुमान स्व-रिपोर्ट या गणना किए गए हैं। SOMNIVA नींद संबंधी विकारों का निदान नहीं करता।'
-      : 'All sleep estimates are self-reported or calculated estimates. SOMNIVA does not diagnose sleep disorders.';
+      ? 'सभी नींद अनुमान स्व-रिपोर्ट या गणना किए गए हैं। NIDRAQUELL नींद संबंधी विकारों का निदान नहीं करता।'
+      : 'All sleep estimates are self-reported or calculated estimates. NIDRAQUELL does not diagnose sleep disorders.';
   String get bedtimeLabel => isHindi ? 'सोने का समय' : 'Bedtime';
   String get wakeTimeLabel => isHindi ? 'जागने का समय' : 'Wake-Up Time';
   String get estimatedDurationLabel =>
@@ -676,14 +676,14 @@ class AppStrings {
   // Phase 12: Secure Gemini AI Sleep Coach
   String get aiCoachTitle => isHindi ? 'AI स्लीप कोच' : 'AI Sleep Coach';
   String get aiSafetyNotice => isHindi
-      ? 'सुरक्षा सूचना: यह AI कोच केवल नींद शिक्षा, विश्राम, SOMNIVA कोर्स और स्वीकृत पोषण पर मदद करता है। यह निदान या चिकित्सा सलाह नहीं देता।'
-      : 'Safety notice: This AI coach only answers sleep education, relaxation, SOMNIVA course, and approved nutrition questions. It does not diagnose or give medical advice.';
+      ? 'सुरक्षा सूचना: यह AI कोच केवल नींद शिक्षा, विश्राम, NIDRAQUELL कोर्स और स्वीकृत पोषण पर मदद करता है। यह निदान या चिकित्सा सलाह नहीं देता।'
+      : 'Safety notice: This AI coach only answers sleep education, relaxation, NIDRAQUELL course, and approved nutrition questions. It does not diagnose or give medical advice.';
   String get aiInputHint => isHindi
       ? 'नींद, विश्राम या अपने कोर्स के बारे में पूछें…'
       : 'Ask about sleep, relaxation, or your course…';
   String get aiTypingLabel => isHindi
-      ? 'SOMNIVA कोच उत्तर तैयार कर रहा है…'
-      : 'SOMNIVA Coach is typing…';
+      ? 'NIDRAQUELL कोच उत्तर तैयार कर रहा है…'
+      : 'NIDRAQUELL Coach is typing…';
   String get aiSuggestedHeading =>
       isHindi ? 'सुझाए गए प्रश्न' : 'Suggested Sleep Questions';
   String get aiNewChatBtn => isHindi ? 'नई चैट' : 'New Chat';

@@ -7,11 +7,11 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
-import '../../../shared/widgets/somniva_section_header.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_section_header.dart';
 import '../data/course_models.dart';
 import 'course_controller.dart';
 import 'widgets/course_badges.dart';
@@ -36,12 +36,12 @@ class TraditionDetailScreen extends ConsumerWidget {
       body: SafeArea(
         child: courseAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.courseLoadErrorTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -55,7 +55,7 @@ class TraditionDetailScreen extends ConsumerWidget {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.search_off_rounded,
                     title: strings.traditionNotFoundTitle,
                     message: strings.courseEmptyMessage,
@@ -139,7 +139,7 @@ class TraditionDetailScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.lg),
 
-                    SomnivaSectionHeader(
+                    NidraquellSectionHeader(
                       title: strings.dailyLessonsHeading,
                       subtitle: strings.lessonsCompletedLabel(
                         overview.completedLessonsForTradition(tradition.id),
@@ -149,7 +149,7 @@ class TraditionDetailScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.sm),
 
                     if (lessons.isEmpty)
-                      SomnivaCard(
+                      NidraquellCard(
                         child: Text(
                           strings.noContentSection,
                           style: textTheme.bodyMedium,
@@ -208,10 +208,10 @@ class _InfoCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     if (body.isEmpty) return const SizedBox.shrink();
 
-    return SomnivaCard(
+    return NidraquellCard(
       variant: outlined
-          ? SomnivaCardVariant.outlined
-          : SomnivaCardVariant.surface,
+          ? NidraquellCardVariant.outlined
+          : NidraquellCardVariant.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -252,11 +252,11 @@ class _LessonTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: onTap,
       variant: accessState == LessonAccessState.locked
-          ? SomnivaCardVariant.outlined
-          : SomnivaCardVariant.surface,
+          ? NidraquellCardVariant.outlined
+          : NidraquellCardVariant.surface,
       child: Row(
         children: [
           Expanded(

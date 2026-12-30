@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/storage/preferences_provider.dart';
-import 'package:somniva_app/features/audio/data/audio_models.dart';
-import 'package:somniva_app/features/audio/data/audio_repository.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/storage/preferences_provider.dart';
+import 'package:nidraquell/features/audio/data/audio_models.dart';
+import 'package:nidraquell/features/audio/data/audio_repository.dart';
 
 /// Test-only in-memory [AudioRepository]. Production code never uses fake audio.
 class _TestAudioRepository implements AudioRepository {
@@ -113,7 +113,7 @@ Future<void> _pumpAudio(
         appInitialLocationProvider.overrideWithValue(AppRoutes.audio),
         enforceAuthGuardProvider.overrideWithValue(false),
       ],
-      child: const SomnivaApp(),
+      child: const NidraquellApp(),
     ),
   );
   await tester.pumpAndSettle();

@@ -1,4 +1,4 @@
-# SOMNIVA Razorpay Subscription & Billing Guide (Phase 13)
+# NIDRAQUELL Razorpay Subscription & Billing Guide (Phase 13)
 
 > **Experimental Pricing Notice:** Prices shown in Phase 13 (`₹0` Free, `₹499 / 90 days` Standard, `₹999 / 90 days` Premium) are **proposals, not final approved prices**. All Razorpay Plan IDs, prices, billing windows, and entitlement limits are configurable server-side in `public.subscription_plans`.
 
@@ -10,7 +10,7 @@
 
 | Proposal | Effective Monthly Cost | Effective 90-Day Cost | Effective Annual Cost | Notes |
 | --- | ---: | ---: | ---: | --- |
-| **Standard (90-day)** | ~₹166.33/mo | **₹499 / 90 days** | ~₹2,024/yr | Aligned directly with the 90-day SOMNIVA course. Lower upfront barrier than annual. |
+| **Standard (90-day)** | ~₹166.33/mo | **₹499 / 90 days** | ~₹2,024/yr | Aligned directly with the 90-day NIDRAQUELL course. Lower upfront barrier than annual. |
 | **Premium (90-day)** | ~₹333.00/mo | **₹999 / 90 days** | ~₹4,051/yr | Full sound library, offline playback (where licensed), advanced insights & higher AI limits. |
 | **Earlier Monthly** | **₹199/mo** | ₹597 / 90 days | ₹2,388/yr | Higher monthly churn risk; Standard 90-day saves ~16.4% vs 3 monthly payments. |
 | **Earlier Annual** | ~₹124.92/mo | ~₹369.62 / 90 days | **₹1,499/yr** | Lowest per-day cost, highest upfront commitment; consider post-Day 90 retention tier. |
@@ -19,7 +19,7 @@
 
 ## 2. Razorpay Architecture
 
-SOMNIVA uses **server-verified Razorpay Subscriptions**:
+NIDRAQUELL uses **server-verified Razorpay Subscriptions**:
 
 1. **Flutter SDK:** `razorpay_flutter` launches Razorpay Checkout using a `subscription_id` created on the server.
 2. **Edge Function `razorpay-billing` (`verify_jwt: true`):**

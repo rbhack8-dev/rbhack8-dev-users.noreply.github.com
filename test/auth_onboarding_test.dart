@@ -5,16 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/l10n/app_strings.dart';
-import 'package:somniva_app/core/storage/preferences_provider.dart';
-import 'package:somniva_app/core/validation/auth_validators.dart';
-import 'package:somniva_app/features/auth/data/auth_repository.dart';
-import 'package:somniva_app/features/auth/presentation/auth_controller.dart';
-import 'package:somniva_app/features/onboarding/presentation/onboarding_controller.dart';
-import 'package:somniva_app/shared/widgets/somniva_button.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/l10n/app_strings.dart';
+import 'package:nidraquell/core/storage/preferences_provider.dart';
+import 'package:nidraquell/core/validation/auth_validators.dart';
+import 'package:nidraquell/features/auth/data/auth_repository.dart';
+import 'package:nidraquell/features/auth/presentation/auth_controller.dart';
+import 'package:nidraquell/features/onboarding/presentation/onboarding_controller.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_button.dart';
 
 /// Test-only in-memory [AuthRepository] used exclusively in unit/widget tests.
 /// Production code never uses a fake repository.
@@ -120,7 +120,7 @@ void main() {
     test('validates email format', () {
       expect(AuthValidators.validateEmail('', en), isNotNull);
       expect(AuthValidators.validateEmail('invalid-email', en), isNotNull);
-      expect(AuthValidators.validateEmail('sleep@somniva.app', en), isNull);
+      expect(AuthValidators.validateEmail('sleep@nidraquell.app', en), isNull);
     });
 
     test('validates strong password rules', () {
@@ -171,7 +171,7 @@ void main() {
             ),
             enforceAuthGuardProvider.overrideWithValue(false),
           ],
-          child: const SomnivaApp(),
+          child: const NidraquellApp(),
         ),
       );
       await tester.pump();
@@ -182,7 +182,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('अपनी भाषा चुनें'), findsOneWidget);
-      expect(prefs.getString('somniva_locale_code'), 'hi');
+      expect(prefs.getString('nidraquell_locale_code'), 'hi');
     });
 
     testWidgets(
@@ -193,7 +193,7 @@ void main() {
         final repo = _TestAuthRepository(
           initialUser: const AuthUserSummary(
             id: 'usr_persisted',
-            email: 'member@somniva.app',
+            email: 'member@nidraquell.app',
           ),
         );
 
@@ -204,7 +204,7 @@ void main() {
               authRepositoryProvider.overrideWithValue(repo),
               appInitialLocationProvider.overrideWithValue(AppRoutes.splash),
             ],
-            child: const SomnivaApp(),
+            child: const NidraquellApp(),
           ),
         );
         await tester.pump();
@@ -229,7 +229,7 @@ void main() {
             authRepositoryProvider.overrideWithValue(repo),
             appInitialLocationProvider.overrideWithValue(AppRoutes.splash),
           ],
-          child: const SomnivaApp(),
+          child: const NidraquellApp(),
         ),
       );
       await tester.pump();
@@ -255,7 +255,7 @@ void main() {
               authRepositoryProvider.overrideWithValue(repo),
               appInitialLocationProvider.overrideWithValue(AppRoutes.login),
             ],
-            child: const SomnivaApp(),
+            child: const NidraquellApp(),
           ),
         );
         await tester.pump();
@@ -263,7 +263,7 @@ void main() {
         expect(find.text('Supabase Not Configured'), findsOneWidget);
 
         final fields = find.byType(TextField);
-        await tester.enterText(fields.at(0), 'user@somniva.app');
+        await tester.enterText(fields.at(0), 'user@nidraquell.app');
         await tester.enterText(fields.at(1), 'CalmNight1');
         final loginBtn = find.text('Log In').last;
         await tester.ensureVisible(loginBtn);
@@ -296,13 +296,13 @@ void main() {
             authRepositoryProvider.overrideWithValue(repo),
             appInitialLocationProvider.overrideWithValue(AppRoutes.signUp),
           ],
-          child: const SomnivaApp(),
+          child: const NidraquellApp(),
         ),
       );
       await tester.pump();
 
       final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), 'new@somniva.app');
+      await tester.enterText(fields.at(0), 'new@nidraquell.app');
       await tester.enterText(fields.at(1), 'CalmNight1');
       await tester.enterText(fields.at(2), 'CalmNight1');
       await tester.pump();
@@ -316,7 +316,7 @@ void main() {
       await tester.tap(find.byType(CheckboxListTile));
       await tester.pump();
 
-      final createBtn = find.widgetWithText(SomnivaButton, 'Create Account');
+      final createBtn = find.widgetWithText(NidraquellButton, 'Create Account');
       await tester.ensureVisible(createBtn);
       await tester.tap(createBtn);
       await tester.pump();
@@ -341,16 +341,16 @@ void main() {
               AppRoutes.forgotPassword,
             ),
           ],
-          child: const SomnivaApp(),
+          child: const NidraquellApp(),
         ),
       );
       await tester.pump();
 
-      await tester.enterText(find.byType(TextField), 'reset@somniva.app');
+      await tester.enterText(find.byType(TextField), 'reset@nidraquell.app');
       await tester.tap(find.text('Send Reset Link'));
       await tester.pump();
 
-      expect(repo.lastResetEmail, 'reset@somniva.app');
+      expect(repo.lastResetEmail, 'reset@nidraquell.app');
       expect(find.text('Check Your Email'), findsOneWidget);
     });
 
@@ -358,7 +358,7 @@ void main() {
       WidgetTester tester,
     ) async {
       SharedPreferences.setMockInitialValues({
-        'somniva_onboarding_completed': true,
+        'nidraquell_onboarding_completed': true,
       });
       final prefs = await SharedPreferences.getInstance();
       final repo = _TestAuthRepository();
@@ -370,13 +370,13 @@ void main() {
             authRepositoryProvider.overrideWithValue(repo),
             appInitialLocationProvider.overrideWithValue(AppRoutes.login),
           ],
-          child: const SomnivaApp(),
+          child: const NidraquellApp(),
         ),
       );
       await tester.pump();
 
       final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), 'member@somniva.app');
+      await tester.enterText(fields.at(0), 'member@nidraquell.app');
       await tester.enterText(fields.at(1), 'CalmNight1');
       final loginBtn = find.text('Log In').last;
       await tester.ensureVisible(loginBtn);
@@ -384,7 +384,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(repo.currentUser?.email, 'member@somniva.app');
+      expect(repo.currentUser?.email, 'member@nidraquell.app');
 
       // Navigate to Profile tab and tap Logout.
       await tester.tap(find.text('Profile'));
@@ -418,20 +418,20 @@ void main() {
         await notifier.completeOnboarding();
 
         expect(container.read(onboardingControllerProvider).ageGroup, '25–34');
-        expect(prefs.getString('somniva_age_group'), '25–34');
+        expect(prefs.getString('nidraquell_age_group'), '25–34');
 
         await notifier.saveProfile(displayName: 'Asha', ageGroup: null);
         expect(container.read(onboardingControllerProvider).ageGroup, isNull);
-        expect(prefs.getString('somniva_age_group'), isNull);
+        expect(prefs.getString('nidraquell_age_group'), isNull);
 
         await notifier.resetOnboarding();
         final reset = container.read(onboardingControllerProvider);
         expect(reset.completed, isFalse);
         expect(reset.sleepGoals, isEmpty);
         expect(reset.displayName, isEmpty);
-        expect(prefs.getBool('somniva_onboarding_completed'), isFalse);
-        expect(prefs.getStringList('somniva_sleep_goals'), isNull);
-        expect(prefs.getString('somniva_display_name'), isNull);
+        expect(prefs.getBool('nidraquell_onboarding_completed'), isFalse);
+        expect(prefs.getStringList('nidraquell_sleep_goals'), isNull);
+        expect(prefs.getString('nidraquell_display_name'), isNull);
       },
     );
   });

@@ -57,7 +57,7 @@ enum AdminRole {
   bool get canViewAnalytics => true;
 }
 
-/// Sections available in the SOMNIVA Admin Console.
+/// Sections available in the NIDRAQUELL Admin Console.
 enum AdminSection {
   analytics('Analytics'),
   users('Users & Roles'),

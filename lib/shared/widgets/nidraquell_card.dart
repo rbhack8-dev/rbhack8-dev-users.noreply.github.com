@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
 
-enum SomnivaCardVariant { surface, elevated, outlined }
+enum NidraquellCardVariant { surface, elevated, outlined }
 
-/// Reusable surface card aligned with the SOMNIVA palette and spacing scale.
-class SomnivaCard extends StatelessWidget {
-  const SomnivaCard({
+/// Reusable surface card aligned with the NIDRAQUELL palette and spacing scale.
+class NidraquellCard extends StatelessWidget {
+  const NidraquellCard({
     required this.child,
-    this.variant = SomnivaCardVariant.surface,
+    this.variant = NidraquellCardVariant.surface,
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.onTap,
     this.semanticLabel,
@@ -16,7 +16,7 @@ class SomnivaCard extends StatelessWidget {
   });
 
   final Widget child;
-  final SomnivaCardVariant variant;
+  final NidraquellCardVariant variant;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
   final String? semanticLabel;
@@ -26,15 +26,15 @@ class SomnivaCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     final (Color background, BorderSide side) = switch (variant) {
-      SomnivaCardVariant.surface => (
+      NidraquellCardVariant.surface => (
           scheme.surfaceContainer,
           BorderSide(color: scheme.outlineVariant),
         ),
-      SomnivaCardVariant.elevated => (
+      NidraquellCardVariant.elevated => (
           scheme.surfaceContainerHigh,
           BorderSide(color: scheme.outline),
         ),
-      SomnivaCardVariant.outlined => (
+      NidraquellCardVariant.outlined => (
           Colors.transparent,
           BorderSide(color: scheme.outline),
         ),

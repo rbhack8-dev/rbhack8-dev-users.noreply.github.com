@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/nutrition_models.dart';
 import 'nutrition_controller.dart';
 import 'nutrition_preferences_sheet.dart';
@@ -335,12 +335,12 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
       body: SafeArea(
         child: nutritionAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.nutritionTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -464,7 +464,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                   const SizedBox(height: AppSpacing.md),
 
                   if (snapshot.meals.isEmpty)
-                    SomnivaEmptyState(
+                    NidraquellEmptyState(
                       icon: Icons.eco_outlined,
                       title: strings.nutritionTitle,
                       message: strings.noMatchingMeals,
@@ -489,7 +489,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             if (options.isEmpty)
-                              SomnivaCard(
+                              NidraquellCard(
                                 child: Row(
                                   children: [
                                     Expanded(
@@ -519,7 +519,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                                   padding: const EdgeInsets.only(
                                     bottom: AppSpacing.xs,
                                   ),
-                                  child: SomnivaCard(
+                                  child: NidraquellCard(
                                     onTap: () => _openMealDetails(
                                       context: context,
                                       meal: meal,

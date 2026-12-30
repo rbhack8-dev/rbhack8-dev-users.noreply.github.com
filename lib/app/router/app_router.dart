@@ -37,8 +37,8 @@ import '../../features/subscriptions/presentation/subscriptions_screen.dart';
 import '../../features/traditions/presentation/traditions_screen.dart';
 import '../../features/video/presentation/video_player_screen.dart';
 import '../../features/video/presentation/video_screen.dart';
-import '../../shared/widgets/somniva_error_view.dart';
-import '../shell/somniva_shell.dart';
+import '../../shared/widgets/nidraquell_error_view.dart';
+import '../shell/nidraquell_shell.dart';
 import 'app_routes.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -125,7 +125,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return SomnivaShell(navigationShell: navigationShell);
+          return NidraquellShell(navigationShell: navigationShell);
         },
         branches: [
           StatefulShellBranch(
@@ -480,7 +480,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: SomnivaErrorView(
+          child: NidraquellErrorView(
             title: 'Route Not Found',
             message: 'Could not open ${state.uri.path}.',
             retryLabel: 'Go Home',

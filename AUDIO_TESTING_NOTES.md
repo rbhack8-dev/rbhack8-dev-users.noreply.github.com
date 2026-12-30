@@ -1,4 +1,4 @@
-# SOMNIVA Phase 8 — Audio Lifecycle Testing Notes (Android & iOS)
+# NIDRAQUELL Phase 8 — Audio Lifecycle Testing Notes (Android & iOS)
 
 ## 1. Media Integrity Rule
 - Full-length published tracks enforce `duration_seconds >= 3600` (60+ minutes) in PostgreSQL (`audio_tracks_full_length_duration_check`).

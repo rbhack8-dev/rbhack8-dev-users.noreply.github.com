@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/features/nutrition/data/nutrition_models.dart';
-import 'package:somniva_app/features/nutrition/data/nutrition_repository.dart';
-import 'package:somniva_app/features/nutrition/presentation/nutrition_screen.dart';
+import 'package:nidraquell/features/nutrition/data/nutrition_models.dart';
+import 'package:nidraquell/features/nutrition/data/nutrition_repository.dart';
+import 'package:nidraquell/features/nutrition/presentation/nutrition_screen.dart';
 
 class _FakeNutritionRepository implements NutritionRepository {
   _FakeNutritionRepository(this.snapshot);

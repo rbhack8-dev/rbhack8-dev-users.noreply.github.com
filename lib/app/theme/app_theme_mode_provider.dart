@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 
-/// Holds the active [ThemeMode] for SOMNIVA.
+/// Holds the active [ThemeMode] for NIDRAQUELL.
 ///
 /// Defaults to [ThemeMode.dark] for the premium dark-navy night aesthetic.
 class AppThemeModeNotifier extends Notifier<ThemeMode> {

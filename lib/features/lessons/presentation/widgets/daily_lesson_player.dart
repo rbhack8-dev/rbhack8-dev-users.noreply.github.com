@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/widgets/somniva_button.dart';
-import '../../../../shared/widgets/somniva_card.dart';
+import '../../../../shared/widgets/nidraquell_button.dart';
+import '../../../../shared/widgets/nidraquell_card.dart';
 
 /// Calm practice timer / player for daily lessons with resume-position saving.
 class DailyLessonPlayer extends StatefulWidget {
@@ -88,8 +88,8 @@ class _DailyLessonPlayerState extends State<DailyLessonPlayer> {
         ? 0.0
         : (_elapsedSeconds / _totalSeconds).clamp(0.0, 1.0);
 
-    return SomnivaCard(
-      variant: SomnivaCardVariant.elevated,
+    return NidraquellCard(
+      variant: NidraquellCardVariant.elevated,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -125,13 +125,13 @@ class _DailyLessonPlayerState extends State<DailyLessonPlayer> {
           Row(
             children: [
               Expanded(
-                child: SomnivaButton(
+                child: NidraquellButton(
                   label: _isPlaying
                       ? widget.strings.pauseLabel
                       : (_elapsedSeconds > 0
                             ? widget.strings.resumeLessonLabel
                             : widget.strings.playLabel),
-                  variant: SomnivaButtonVariant.secondary,
+                  variant: NidraquellButtonVariant.secondary,
                   icon: _isPlaying
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,

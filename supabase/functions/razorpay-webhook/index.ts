@@ -26,7 +26,7 @@ function timingSafeEqual(a: string, b: string): boolean {
 }
 
 /**
- * SOMNIVA Razorpay Webhook Handler
+ * NIDRAQUELL Razorpay Webhook Handler
  *
  * Verifies `X-Razorpay-Signature` HMAC-SHA256 using `RAZORPAY_WEBHOOK_SECRET`
  * before processing renewal, cancellation, grace-period, expiry, or failure events.

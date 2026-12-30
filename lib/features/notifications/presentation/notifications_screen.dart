@@ -6,11 +6,11 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/notification_models.dart';
 import 'notification_controller.dart';
 
@@ -71,7 +71,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
         ),
         body: state.isLoading
-            ? const Center(child: SomnivaLoadingIndicator())
+            ? const Center(child: NidraquellLoadingIndicator())
             : TabBarView(
                 children: [
                   _buildInboxTab(context, state, strings, scheme, textTheme),
@@ -104,7 +104,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ),
           if (state.error != null) ...[
-            SomnivaErrorView(
+            NidraquellErrorView(
               title: 'Could not load notifications',
               message: state.error!,
               retryLabel: 'Retry',
@@ -115,7 +115,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ],
           Expanded(
             child: state.items.isEmpty
-                ? const SomnivaEmptyState(
+                ? const NidraquellEmptyState(
                     title: 'All caught up',
                     message: 'Course reminders, milestones, and subscription alerts will appear here.',
                     icon: Icons.notifications_none_rounded,
@@ -125,7 +125,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     separatorBuilder: (_, _) => const SizedBox(height: 8),
                     itemBuilder: (context, index) {
                       final n = state.items[index];
-                      return SomnivaCard(
+                      return NidraquellCard(
                         child: ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: Icon(
@@ -179,7 +179,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SomnivaCard(
+            NidraquellCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -222,14 +222,14 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            SomnivaCard(
+            NidraquellCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   SwitchListTile(
                     title: const Text('Enable Notifications'),
                     subtitle: const Text(
-                      'Master switch for all SOMNIVA reminders',
+                      'Master switch for all NIDRAQUELL reminders',
                     ),
                     value: s.notificationsEnabled,
                     onChanged: (v) => notifier.updateLocalSettings(
@@ -349,7 +349,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            SomnivaCard(
+            NidraquellCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
@@ -421,7 +421,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            SomnivaCard(
+            NidraquellCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -472,9 +472,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ],
             const SizedBox(height: AppSpacing.md),
-            SomnivaButton(
+            NidraquellButton(
               label: strings.save,
-              variant: SomnivaButtonVariant.gold,
+              variant: NidraquellButtonVariant.gold,
               fullWidth: true,
               isLoading: state.isSaving,
               onPressed: notifier.saveSettings,

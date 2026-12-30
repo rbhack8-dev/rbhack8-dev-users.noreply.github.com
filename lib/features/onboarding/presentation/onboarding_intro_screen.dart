@@ -6,10 +6,10 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
 import 'widgets/onboarding_step_scaffold.dart';
 
-/// 4. Onboarding introduction highlighting core pillars of SOMNIVA.
+/// 4. Onboarding introduction highlighting core pillars of NIDRAQUELL.
 class OnboardingIntroScreen extends ConsumerWidget {
   const OnboardingIntroScreen({super.key});
 
@@ -39,7 +39,7 @@ class OnboardingIntroScreen extends ConsumerWidget {
       child: Column(
         children: [
           for (final (icon, title, body) in pillars) ...[
-            SomnivaCard(
+            NidraquellCard(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

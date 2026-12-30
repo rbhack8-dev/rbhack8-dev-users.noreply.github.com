@@ -9,9 +9,9 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/validation/auth_validators.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_text_field.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_text_field.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import 'auth_controller.dart';
 
@@ -149,6 +149,20 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        'assets/images/nidraquell_logo.png',
+                        width: 200,
+                        fit: BoxFit.contain,
+                        semanticLabel: 'Nidraquell',
+                      ),
+                    ),
+                  ),
+                ),
                 Semantics(
                   header: true,
                   child: Text(
@@ -160,8 +174,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 Text(strings.signUpSubtitle, style: textTheme.bodyMedium),
                 const SizedBox(height: AppSpacing.lg),
                 if (!authState.isConfigured) ...[
-                  SomnivaCard(
-                    variant: SomnivaCardVariant.outlined,
+                  NidraquellCard(
+                    variant: NidraquellCardVariant.outlined,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -196,8 +210,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   const SizedBox(height: AppSpacing.md),
                 ],
                 if (_verificationSent) ...[
-                  SomnivaCard(
-                    variant: SomnivaCardVariant.elevated,
+                  NidraquellCard(
+                    variant: NidraquellCardVariant.elevated,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -213,9 +227,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           style: textTheme.bodyMedium,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        SomnivaButton(
+                        NidraquellButton(
                           label: strings.loginBtn,
-                          variant: SomnivaButtonVariant.secondary,
+                          variant: NidraquellButtonVariant.secondary,
                           fullWidth: true,
                           onPressed: () => context.go(AppRoutes.login),
                         ),
@@ -223,7 +237,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     ),
                   ),
                 ] else ...[
-                  SomnivaTextField(
+                  NidraquellTextField(
                     label: strings.emailLabel,
                     hintText: strings.emailHint,
                     controller: _emailController,
@@ -238,7 +252,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  SomnivaTextField(
+                  NidraquellTextField(
                     label: strings.passwordLabel,
                     hintText: strings.passwordHint,
                     controller: _passwordController,
@@ -265,7 +279,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  SomnivaTextField(
+                  NidraquellTextField(
                     label: strings.confirmPasswordLabel,
                     controller: _confirmController,
                     errorText: _confirmError,
@@ -341,9 +355,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     ),
                   ],
                   const SizedBox(height: AppSpacing.lg),
-                  SomnivaButton(
+                  NidraquellButton(
                     label: strings.createAccountBtn,
-                    variant: SomnivaButtonVariant.gold,
+                    variant: NidraquellButtonVariant.gold,
                     fullWidth: true,
                     isLoading: authState.isLoading,
                     onPressed: _submit,
@@ -357,9 +371,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    SomnivaButton(
+                    NidraquellButton(
                       label: strings.googleSignInBtn,
-                      variant: SomnivaButtonVariant.secondary,
+                      variant: NidraquellButtonVariant.secondary,
                       fullWidth: true,
                       onPressed: () => ref
                           .read(authControllerProvider.notifier)
@@ -368,9 +382,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   ],
                 ],
                 const SizedBox(height: AppSpacing.md),
-                SomnivaButton(
+                NidraquellButton(
                   label: strings.switchToLogin,
-                  variant: SomnivaButtonVariant.ghost,
+                  variant: NidraquellButtonVariant.ghost,
                   fullWidth: true,
                   onPressed: () => context.pushReplacement(AppRoutes.login),
                 ),

@@ -1,9 +1,9 @@
-# SOMNIVA — Supabase Migrations, RLS & Backup Guide
+# NIDRAQUELL — Supabase Migrations, RLS & Backup Guide
 
 ## 1. Repository Layout
 
 ```text
-somniva_app/supabase/
+nidraquell/supabase/
 ├── migrations/
 │   ├── 20261226000001_initial_schema.sql   # Schema, 23 tables, FKs, indexes, triggers
 │   └── 20261226000002_rls_policies.sql     # Least-privilege grants & RLS policies
@@ -23,7 +23,7 @@ somniva_app/supabase/
 ## 3. Applying Migrations (Supabase CLI)
 
 ```sh
-cd somniva_app
+cd nidraquell
 
 # Link once to your Supabase project
 supabase link --project-ref yrhkmiwprgveztxosfss

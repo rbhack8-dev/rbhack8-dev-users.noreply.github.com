@@ -7,10 +7,10 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/subscription_models.dart';
 import 'subscription_controller.dart';
 
@@ -157,7 +157,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
       _razorpay!.open({
         'key': session.keyId,
         'subscription_id': session.subscriptionId,
-        'name': 'SOMNIVA',
+        'name': 'NIDRAQUELL',
         'description': plan.localizedName(isHindi: strings.isHindi),
         'currency': session.currency,
         'prefill': {
@@ -185,12 +185,12 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
       body: SafeArea(
         child: subAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.subscriptionsTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -239,7 +239,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                   const SizedBox(height: AppSpacing.md),
 
                   // Current Entitlement Status Card
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -289,7 +289,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                     final isCurrent = plan.planCode == activeTier;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: SomnivaCard(
+                      child: NidraquellCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -350,7 +350,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                             const SizedBox(height: AppSpacing.sm),
                             if (!isCurrent &&
                                 plan.planCode != SubscriptionTier.free)
-                              SomnivaButton(
+                              NidraquellButton(
                                 label: strings.selectPlanBtn,
                                 onPressed: _isBusy
                                     ? null
@@ -384,7 +384,7 @@ class _SubscriptionsScreenState extends ConsumerState<SubscriptionsScreen> {
                   const SizedBox(height: AppSpacing.md),
 
                   // Pricing Comparison Card
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

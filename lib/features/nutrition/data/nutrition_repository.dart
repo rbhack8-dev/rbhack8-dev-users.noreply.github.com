@@ -7,7 +7,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'nutrition_models.dart';
 
-/// Contract for SOMNIVA's reviewed 90-day nutrition and meal planning backend.
+/// Contract for NIDRAQUELL's reviewed 90-day nutrition and meal planning backend.
 abstract class NutritionRepository {
   Future<NutritionSnapshot> fetchNutrition();
 

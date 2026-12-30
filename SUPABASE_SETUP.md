@@ -1,6 +1,6 @@
-# SOMNIVA — Supabase Authentication Setup
+# NIDRAQUELL — Supabase Authentication Setup
 
-SOMNIVA uses **real Supabase Authentication** with **no hardcoded credentials** and **no fake/mock login** in application code.
+NIDRAQUELL uses **real Supabase Authentication** with **no hardcoded credentials** and **no fake/mock login** in application code.
 
 ## 1. Create a Supabase Project
 
@@ -14,7 +14,7 @@ SOMNIVA uses **real Supabase Authentication** with **no hardcoded credentials** 
 In **Authentication → URL Configuration**, add the mobile deep-link redirect URL:
 
 ```text
-com.somniva.app://login-callback
+com.nidraquell.app://login-callback
 ```
 
 Make sure **Email** provider is enabled under **Authentication → Providers**.
@@ -24,7 +24,7 @@ Make sure **Email** provider is enabled under **Authentication → Providers**.
 Pass credentials at build/run time using `--dart-define`:
 
 ```sh
-cd somniva_app
+cd nidraquell
 flutter run \
   --dart-define=SUPABASE_URL=https://<project-ref>.supabase.co \
   --dart-define=SUPABASE_PUBLISHABLE_KEY=<your-publishable-key>
@@ -36,7 +36,7 @@ Or store them locally in an **uncommitted** `.env.json` file (ensure `.env.json`
 {
   "SUPABASE_URL": "https://<project-ref>.supabase.co",
   "SUPABASE_PUBLISHABLE_KEY": "<your-publishable-key>",
-  "SUPABASE_AUTH_REDIRECT_URL": "com.somniva.app://login-callback",
+  "SUPABASE_AUTH_REDIRECT_URL": "com.nidraquell.app://login-callback",
   "ENABLE_GOOGLE_SIGN_IN": false
 }
 ```
@@ -55,10 +55,10 @@ Google Sign-In is **disabled by default** (`ENABLE_GOOGLE_SIGN_IN=false`) and on
 
 1. Enable **Google** in Supabase Dashboard → **Authentication → Providers**.
 2. Add your OAuth Client ID and Client Secret in Supabase.
-3. Configure the redirect URL (`com.somniva.app://login-callback`) in Android (`AndroidManifest.xml`) and iOS (`Info.plist`).
+3. Configure the redirect URL (`com.nidraquell.app://login-callback`) in Android (`AndroidManifest.xml`) and iOS (`Info.plist`).
 4. Run with `--dart-define=ENABLE_GOOGLE_SIGN_IN=true`.
 
 ## 5. Deep-Link Configuration (Android & iOS)
 
-- **Android** (`android/app/src/main/AndroidManifest.xml`): add an intent filter inside `<activity>` for scheme `com.somniva.app` and host `login-callback`.
-- **iOS** (`ios/Runner/Info.plist`): register URL scheme `com.somniva.app` under `CFBundleURLTypes`.
+- **Android** (`android/app/src/main/AndroidManifest.xml`): add an intent filter inside `<activity>` for scheme `com.nidraquell.app` and host `login-callback`.
+- **iOS** (`ios/Runner/Info.plist`): register URL scheme `com.nidraquell.app` under `CFBundleURLTypes`.

@@ -1,6 +1,6 @@
-# SOMNIVA Video Admin & Publishing Guide (Phase 9)
+# NIDRAQUELL Video Admin & Publishing Guide (Phase 9)
 
-This guide documents the server-side structure for uploading, licensing, reviewing, and publishing original or licensed **5–6 minute** guided relaxation and hypnosis-style videos across the **90-day SOMNIVA programme**.
+This guide documents the server-side structure for uploading, licensing, reviewing, and publishing original or licensed **5–6 minute** guided relaxation and hypnosis-style videos across the **90-day NIDRAQUELL programme**.
 
 > **Important Wellness Disclaimer:** Guided relaxation and hypnosis-style videos are **wellness content, not medical treatment**. Never market or script videos with medical claims or guaranteed cures.
 

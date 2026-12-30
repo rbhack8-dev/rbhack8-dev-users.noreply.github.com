@@ -7,11 +7,11 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../../course/presentation/widgets/course_badges.dart';
 import '../data/lesson_technique_repository.dart';
 import '../data/technique_models.dart';
@@ -45,12 +45,12 @@ class TechniqueDetailScreen extends ConsumerWidget {
       body: SafeArea(
         child: detailAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.courseLoadErrorTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -63,7 +63,7 @@ class TechniqueDetailScreen extends ConsumerWidget {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.search_off_rounded,
                     title: strings.techniqueNotFoundTitle,
                     message: strings.courseEmptyMessage,
@@ -186,11 +186,11 @@ class TechniqueDetailScreen extends ConsumerWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.favouriteLabel,
                             variant: saved.isFavourite
-                                ? SomnivaButtonVariant.gold
-                                : SomnivaButtonVariant.secondary,
+                                ? NidraquellButtonVariant.gold
+                                : NidraquellButtonVariant.secondary,
                             icon: saved.isFavourite
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
@@ -202,11 +202,11 @@ class TechniqueDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.bookmarkLabel,
                             variant: saved.isBookmarked
-                                ? SomnivaButtonVariant.primary
-                                : SomnivaButtonVariant.secondary,
+                                ? NidraquellButtonVariant.primary
+                                : NidraquellButtonVariant.secondary,
                             icon: saved.isBookmarked
                                 ? Icons.bookmark_rounded
                                 : Icons.bookmark_border_rounded,
@@ -280,7 +280,7 @@ class TechniqueDetailScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.sm),
                     ],
                     if (active != null && active.steps.isNotEmpty) ...[
-                      SomnivaCard(
+                      NidraquellCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -338,8 +338,8 @@ class TechniqueDetailScreen extends ConsumerWidget {
 
                     // Scientific References
                     if (detail.references.isNotEmpty) ...[
-                      SomnivaCard(
-                        variant: SomnivaCardVariant.outlined,
+                      NidraquellCard(
+                        variant: NidraquellCardVariant.outlined,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -364,7 +364,7 @@ class TechniqueDetailScreen extends ConsumerWidget {
 
                     // Related Audio
                     if (detail.relatedAudio.isNotEmpty) ...[
-                      SomnivaCard(
+                      NidraquellCard(
                         onTap: () => context.go(AppRoutes.audio),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -387,7 +387,7 @@ class TechniqueDetailScreen extends ConsumerWidget {
 
                     // Related Video
                     if (detail.relatedVideos.isNotEmpty) ...[
-                      SomnivaCard(
+                      NidraquellCard(
                         onTap: () => context.push(AppRoutes.video),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -408,9 +408,9 @@ class TechniqueDetailScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.md),
                     ],
 
-                    SomnivaButton(
+                    NidraquellButton(
                       label: strings.reportInaccurateBtn,
-                      variant: SomnivaButtonVariant.ghost,
+                      variant: NidraquellButtonVariant.ghost,
                       icon: Icons.flag_outlined,
                       fullWidth: true,
                       onPressed: reportContent,
@@ -445,10 +445,10 @@ class _SectionCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       variant: outlined
-          ? SomnivaCardVariant.outlined
-          : SomnivaCardVariant.surface,
+          ? NidraquellCardVariant.outlined
+          : NidraquellCardVariant.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -9,9 +9,9 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/validation/auth_validators.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_text_field.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_text_field.dart';
 import '../../profile/presentation/profile_controller.dart';
 import 'auth_controller.dart';
 
@@ -87,6 +87,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        'assets/images/nidraquell_logo.png',
+                        width: 200,
+                        fit: BoxFit.contain,
+                        semanticLabel: 'Nidraquell',
+                      ),
+                    ),
+                  ),
+                ),
                 Semantics(
                   header: true,
                   child: Text(
@@ -98,8 +112,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Text(strings.loginSubtitle, style: textTheme.bodyMedium),
                 const SizedBox(height: AppSpacing.lg),
                 if (!authState.isConfigured) ...[
-                  SomnivaCard(
-                    variant: SomnivaCardVariant.outlined,
+                  NidraquellCard(
+                    variant: NidraquellCardVariant.outlined,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -133,7 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                 ],
-                SomnivaTextField(
+                NidraquellTextField(
                   label: strings.emailLabel,
                   hintText: strings.emailHint,
                   controller: _emailController,
@@ -148,7 +162,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   },
                 ),
                 const SizedBox(height: AppSpacing.md),
-                SomnivaTextField(
+                NidraquellTextField(
                   label: strings.passwordLabel,
                   controller: _passwordController,
                   errorText: _passwordError,
@@ -193,9 +207,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.md),
-                SomnivaButton(
+                NidraquellButton(
                   label: strings.loginBtn,
-                  variant: SomnivaButtonVariant.gold,
+                  variant: NidraquellButtonVariant.gold,
                   fullWidth: true,
                   isLoading: authState.isLoading,
                   onPressed: _submit,
@@ -206,9 +220,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Text(strings.orDivider, style: textTheme.labelSmall),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  SomnivaButton(
+                  NidraquellButton(
                     label: strings.googleSignInBtn,
-                    variant: SomnivaButtonVariant.secondary,
+                    variant: NidraquellButtonVariant.secondary,
                     fullWidth: true,
                     onPressed: () => ref
                         .read(authControllerProvider.notifier)
@@ -216,9 +230,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.md),
-                SomnivaButton(
+                NidraquellButton(
                   label: strings.switchToSignUp,
-                  variant: SomnivaButtonVariant.ghost,
+                  variant: NidraquellButtonVariant.ghost,
                   fullWidth: true,
                   onPressed: () => context.pushReplacement(AppRoutes.signUp),
                 ),

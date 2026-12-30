@@ -75,7 +75,7 @@ abstract final class AuthValidators {
       return 'Please select your Date of Birth.';
     }
     if (calculateAge(dob, now: now) < 18) {
-      return 'SOMNIVA is strictly for users aged 18 and above.';
+      return 'NIDRAQUELL is strictly for users aged 18 and above.';
     }
     return null;
   }

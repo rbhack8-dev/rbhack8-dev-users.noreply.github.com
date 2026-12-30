@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/storage/preferences_provider.dart';
-import 'package:somniva_app/features/course/data/course_models.dart';
-import 'package:somniva_app/features/course/data/course_repository.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/storage/preferences_provider.dart';
+import 'package:nidraquell/features/course/data/course_models.dart';
+import 'package:nidraquell/features/course/data/course_repository.dart';
 
 /// Test-only in-memory [CourseRepository]. Production code always reads
 /// live Supabase tables.
@@ -219,7 +219,7 @@ Future<void> _pumpAt(
         appInitialLocationProvider.overrideWithValue(route),
         enforceAuthGuardProvider.overrideWithValue(false),
       ],
-      child: const SomnivaApp(),
+      child: const NidraquellApp(),
     ),
   );
   await tester.pumpAndSettle();
@@ -352,7 +352,7 @@ void main() {
         tester,
         route: AppRoutes.traditionDetailPath('t1'),
         repo: _TestCourseRepository(_sampleOverview()),
-        prefsValues: {'somniva_locale_code': 'hi'},
+        prefsValues: {'nidraquell_locale_code': 'hi'},
       );
 
       expect(find.text('[SAMPLE] भारतीय परंपराएँ'), findsOneWidget);

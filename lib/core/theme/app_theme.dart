@@ -4,7 +4,7 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Centralized light and dark [ThemeData] definitions for SOMNIVA.
+/// Centralized light and dark [ThemeData] definitions for NIDRAQUELL.
 ///
 /// Premium dark mode is the default theme used by the application shell.
 abstract final class AppTheme {

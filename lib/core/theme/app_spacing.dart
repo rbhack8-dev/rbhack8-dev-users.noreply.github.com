@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Consistent spacing, radius, and elevation tokens for SOMNIVA.
+/// Consistent spacing, radius, and elevation tokens for NIDRAQUELL.
 abstract final class AppSpacing {
   static const double xxs = 4;
   static const double xs = 8;

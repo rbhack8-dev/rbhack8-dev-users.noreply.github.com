@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
 
-/// Accessible form input styled according to the SOMNIVA design system.
-class SomnivaTextField extends StatelessWidget {
-  const SomnivaTextField({
+/// Accessible form input styled according to the NIDRAQUELL design system.
+class NidraquellTextField extends StatelessWidget {
+  const NidraquellTextField({
     required this.label,
     this.controller,
     this.hintText,

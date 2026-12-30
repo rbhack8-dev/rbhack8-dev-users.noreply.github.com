@@ -5,12 +5,12 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
-import '../../../shared/widgets/somniva_section_header.dart';
-import '../../../shared/widgets/somniva_text_field.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_section_header.dart';
+import '../../../shared/widgets/nidraquell_text_field.dart';
 import '../../course/presentation/widgets/course_badges.dart';
 import '../data/audio_models.dart';
 import 'audio_player_controller.dart';
@@ -39,7 +39,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(strings.newPlaylistBtn),
-        content: SomnivaTextField(
+        content: NidraquellTextField(
           label: strings.playlistNameLabel,
           controller: controller,
         ),
@@ -82,12 +82,12 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
       body: SafeArea(
         child: libraryAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.dashboardErrorTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -100,7 +100,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.cloud_off_outlined,
                     title: strings.dashboardUnconfiguredTitle,
                     message: strings.dashboardUnconfiguredMessage,
@@ -162,7 +162,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
 
                             // Tracks list
                             if (filteredTracks.isEmpty)
-                              SomnivaEmptyState(
+                              NidraquellEmptyState(
                                 icon: Icons.graphic_eq_outlined,
                                 title: strings.soundsEmptyTitle,
                                 message: strings.soundsEmptyMessage,
@@ -217,7 +217,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
                             const SizedBox(height: AppSpacing.lg),
 
                             // Playlists Section
-                            SomnivaSectionHeader(
+                            NidraquellSectionHeader(
                               title: strings.playlistsHeading,
                               trailing: TextButton.icon(
                                 onPressed: () =>
@@ -228,7 +228,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             if (snapshot.playlists.isEmpty)
-                              SomnivaCard(
+                              NidraquellCard(
                                 child: Text(
                                   snapshot.isAuthenticated
                                       ? strings.noContentSection
@@ -238,7 +238,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
                               )
                             else
                               for (final pl in snapshot.playlists) ...[
-                                SomnivaCard(
+                                NidraquellCard(
                                   child: Row(
                                     children: [
                                       ExcludeSemantics(
@@ -266,7 +266,7 @@ class _AudioScreenState extends ConsumerState<AudioScreen> {
 
                             if (snapshot.recentlyPlayedTrackIds.isNotEmpty) ...[
                               const SizedBox(height: AppSpacing.lg),
-                              SomnivaSectionHeader(
+                              NidraquellSectionHeader(
                                 title: strings.recentlyPlayedHeading,
                               ),
                               const SizedBox(height: AppSpacing.xs),
@@ -353,10 +353,10 @@ class _AudioTrackCard extends StatelessWidget {
         AudioCategory.tryParse(track.category)?.label(strings.isHindi) ??
         track.category;
 
-    return SomnivaCard(
+    return NidraquellCard(
       variant: isActive
-          ? SomnivaCardVariant.elevated
-          : SomnivaCardVariant.surface,
+          ? NidraquellCardVariant.elevated
+          : NidraquellCardVariant.surface,
       onTap: onPlay,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

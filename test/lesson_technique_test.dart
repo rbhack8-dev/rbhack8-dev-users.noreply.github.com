@@ -3,14 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/storage/preferences_provider.dart';
-import 'package:somniva_app/features/course/data/course_models.dart';
-import 'package:somniva_app/features/course/data/course_repository.dart';
-import 'package:somniva_app/features/lessons/data/lesson_technique_repository.dart';
-import 'package:somniva_app/features/lessons/data/technique_models.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/storage/preferences_provider.dart';
+import 'package:nidraquell/features/course/data/course_models.dart';
+import 'package:nidraquell/features/course/data/course_repository.dart';
+import 'package:nidraquell/features/lessons/data/lesson_technique_repository.dart';
+import 'package:nidraquell/features/lessons/data/technique_models.dart';
 
 /// Test-only in-memory repository for Phase 7 tests.
 class _TestLessonTechniqueRepository implements LessonTechniqueRepository {
@@ -195,7 +195,7 @@ Future<void> _pumpRoute(
         appInitialLocationProvider.overrideWithValue(route),
         enforceAuthGuardProvider.overrideWithValue(false),
       ],
-      child: const SomnivaApp(),
+      child: const NidraquellApp(),
     ),
   );
   await tester.pumpAndSettle();

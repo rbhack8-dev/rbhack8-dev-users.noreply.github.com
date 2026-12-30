@@ -24,7 +24,7 @@ abstract final class SupabaseConfig {
 
   static const String authRedirectUrl = String.fromEnvironment(
     'SUPABASE_AUTH_REDIRECT_URL',
-    defaultValue: 'com.somniva.app://login-callback',
+    defaultValue: 'com.nidraquell.app://login-callback',
   );
 
   /// Google Sign-In is disabled by default unless explicitly opted in and

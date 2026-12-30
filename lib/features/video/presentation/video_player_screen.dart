@@ -10,11 +10,11 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/video_models.dart';
 import 'video_controller.dart';
 
@@ -148,12 +148,12 @@ class _VideoPlayerDetailScreenState
             : AppBar(title: Text(appStrings.videoPlayerTitle)),
         body: libraryAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: appStrings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: appStrings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: appStrings.guidedVideosTitle,
                 message: appStrings.videoLoadErrorMessage,
                 onRetry: () =>
@@ -169,7 +169,7 @@ class _VideoPlayerDetailScreenState
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.videocam_off_rounded,
                     title: appStrings.videosEmptyTitle,
                     message: appStrings.videosEmptyMessage,
@@ -343,7 +343,7 @@ class _VideoPlayerDetailScreenState
                   const SizedBox(height: AppSpacing.md),
 
                   // Complete & Course Sync Button
-                  SomnivaButton(
+                  NidraquellButton(
                     label: _playback.isCompleted
                         ? appStrings.videoCompletedLabel
                         : appStrings.markVideoCompleteBtn,
@@ -376,7 +376,7 @@ class _VideoPlayerDetailScreenState
                   const SizedBox(height: AppSpacing.md),
 
                   // Transcript Card
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -421,7 +421,7 @@ class _VideoPlayerDetailScreenState
 
                   if (video.licenseName.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.md),
-                    SomnivaCard(
+                    NidraquellCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

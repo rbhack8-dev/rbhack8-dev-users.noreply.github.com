@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/responsive/responsive_layout.dart';
 import '../../core/theme/app_spacing.dart';
-import 'somniva_empty_state.dart';
+import 'nidraquell_empty_state.dart';
 
 /// Minimal placeholder screen used by Phase 2 feature modules prior to
 /// implementing real functionality in later phases.
@@ -33,7 +33,7 @@ class FeaturePlaceholderScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SomnivaEmptyState(
+                NidraquellEmptyState(
                   icon: icon,
                   title: title,
                   message: description,

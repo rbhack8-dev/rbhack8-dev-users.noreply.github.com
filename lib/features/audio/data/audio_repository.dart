@@ -7,7 +7,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'audio_models.dart';
 
-/// Contract for SOMNIVA's sleep sound library, playlists, favourites,
+/// Contract for NIDRAQUELL's sleep sound library, playlists, favourites,
 /// recently played, and secure signed-URL media delivery.
 abstract class AudioRepository {
   Future<AudioLibrarySnapshot> fetchLibrary();

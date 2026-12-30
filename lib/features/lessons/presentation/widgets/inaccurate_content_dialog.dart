@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/app_strings.dart';
-import '../../../../shared/widgets/somniva_text_field.dart';
+import '../../../../shared/widgets/nidraquell_text_field.dart';
 
 /// Prompts the user for a brief description when reporting potentially
 /// inaccurate educational content.
@@ -15,7 +15,7 @@ Future<String?> showInaccurateContentDialog(
     builder: (dialogContext) {
       return AlertDialog(
         title: Text(strings.reportDialogTitle),
-        content: SomnivaTextField(
+        content: NidraquellTextField(
           label: strings.reportInaccurateBtn,
           hintText: strings.reportDialogHint,
           controller: controller,

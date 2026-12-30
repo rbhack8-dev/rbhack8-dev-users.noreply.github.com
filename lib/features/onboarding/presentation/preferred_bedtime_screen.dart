@@ -6,8 +6,8 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
 import 'onboarding_controller.dart';
 import 'widgets/onboarding_step_scaffold.dart';
 
@@ -42,7 +42,7 @@ class PreferredBedtimeScreen extends ConsumerWidget {
       subtitle: strings.bedtimeSubtitle,
       primaryLabel: strings.continueLabel,
       onPrimaryPressed: () => context.push(AppRoutes.preferredWakeTime),
-      child: SomnivaCard(
+      child: NidraquellCard(
         padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           children: [
@@ -56,9 +56,9 @@ class PreferredBedtimeScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.md),
             Text(formatted, style: textTheme.displayMedium),
             const SizedBox(height: AppSpacing.lg),
-            SomnivaButton(
+            NidraquellButton(
               label: strings.changeTime,
-              variant: SomnivaButtonVariant.secondary,
+              variant: NidraquellButtonVariant.secondary,
               icon: Icons.schedule_rounded,
               onPressed: () => _pickTime(context, ref, prefs.bedtime),
             ),

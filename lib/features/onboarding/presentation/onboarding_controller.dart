@@ -5,14 +5,14 @@ import '../../../core/storage/preferences_provider.dart';
 import '../data/onboarding_preferences.dart';
 
 abstract final class _Keys {
-  static const completed = 'somniva_onboarding_completed';
-  static const goals = 'somniva_sleep_goals';
-  static const bedtime = 'somniva_bedtime_minutes';
-  static const wakeTime = 'somniva_wake_minutes';
-  static const diet = 'somniva_dietary_preference';
-  static const relaxation = 'somniva_relaxation_preferences';
-  static const displayName = 'somniva_display_name';
-  static const ageGroup = 'somniva_age_group';
+  static const completed = 'nidraquell_onboarding_completed';
+  static const goals = 'nidraquell_sleep_goals';
+  static const bedtime = 'nidraquell_bedtime_minutes';
+  static const wakeTime = 'nidraquell_wake_minutes';
+  static const diet = 'nidraquell_dietary_preference';
+  static const relaxation = 'nidraquell_relaxation_preferences';
+  static const displayName = 'nidraquell_display_name';
+  static const ageGroup = 'nidraquell_age_group';
 }
 
 /// Manages onboarding selections and persists them via `SharedPreferences`.

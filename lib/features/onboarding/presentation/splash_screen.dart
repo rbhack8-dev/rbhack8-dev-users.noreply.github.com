@@ -64,31 +64,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 84,
-                height: 84,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: scheme.surfaceContainer,
-                  border: Border.all(
-                    color: scheme.secondary.withValues(alpha: 0.7),
-                    width: 1.5,
-                  ),
-                ),
-                child: ExcludeSemantics(
-                  child: Icon(
-                    Icons.bedtime_rounded,
-                    size: 40,
-                    color: scheme.secondary,
-                  ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: Image.asset(
+                  'assets/images/nidraquell_app_icon.png',
+                  width: 140,
+                  height: 140,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'NidraQuell',
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                AppConstants.appName,
-                style: textTheme.headlineLarge?.copyWith(letterSpacing: 3.0),
-              ),
-              const SizedBox(height: AppSpacing.xs),
+              const SizedBox(height: AppSpacing.sm),
               Text(
                 strings.tagline,
                 style: textTheme.bodyMedium?.copyWith(

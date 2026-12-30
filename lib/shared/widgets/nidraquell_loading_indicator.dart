@@ -5,8 +5,8 @@ import '../../core/theme/app_spacing.dart';
 
 /// Calm loading indicator that respects reduced-motion preferences and
 /// announces loading state to screen readers.
-class SomnivaLoadingIndicator extends StatelessWidget {
-  const SomnivaLoadingIndicator({
+class NidraquellLoadingIndicator extends StatelessWidget {
+  const NidraquellLoadingIndicator({
     this.label = 'Loading',
     this.compact = false,
     super.key,

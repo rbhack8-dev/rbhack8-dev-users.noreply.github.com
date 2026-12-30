@@ -9,9 +9,9 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/motion/app_motion.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_section_header.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_section_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 
@@ -38,12 +38,12 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SomnivaSectionHeader(
+                const NidraquellSectionHeader(
                   title: 'Account',
                   subtitle: 'Session managed securely by Supabase Auth.',
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                SomnivaCard(
+                NidraquellCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -88,9 +88,9 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       if (authState.isAuthenticated)
-                        SomnivaButton(
+                        NidraquellButton(
                           label: strings.logoutBtn,
-                          variant: SomnivaButtonVariant.secondary,
+                          variant: NidraquellButtonVariant.secondary,
                           icon: Icons.logout_rounded,
                           isLoading: authState.isLoading,
                           fullWidth: true,
@@ -109,9 +109,9 @@ class SettingsScreen extends ConsumerWidget {
                           },
                         )
                       else
-                        SomnivaButton(
+                        NidraquellButton(
                           label: strings.loginBtn,
-                          variant: SomnivaButtonVariant.gold,
+                          variant: NidraquellButtonVariant.gold,
                           icon: Icons.login_rounded,
                           fullWidth: true,
                           onPressed: () => context.push(AppRoutes.login),
@@ -120,12 +120,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                const SomnivaSectionHeader(
+                const NidraquellSectionHeader(
                   title: 'Appearance & Language',
                   subtitle: 'Premium dark mode is enabled by default.',
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                SomnivaCard(
+                NidraquellCard(
                   padding: EdgeInsets.zero,
                   child: Column(
                     children: [
@@ -197,12 +197,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                const SomnivaSectionHeader(
+                const NidraquellSectionHeader(
                   title: 'Onboarding & Navigation',
                   subtitle: 'Verify onboarding, auth, and placeholder routes.',
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                SomnivaCard(
+                NidraquellCard(
                   padding: EdgeInsets.zero,
                   child: Column(
                     children: [

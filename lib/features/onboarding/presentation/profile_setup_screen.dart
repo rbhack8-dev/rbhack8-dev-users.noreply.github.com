@@ -7,7 +7,7 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/validation/auth_validators.dart';
-import '../../../shared/widgets/somniva_text_field.dart';
+import '../../../shared/widgets/nidraquell_text_field.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'onboarding_controller.dart';
 import 'widgets/onboarding_step_scaffold.dart';
@@ -81,7 +81,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SomnivaTextField(
+          NidraquellTextField(
             label: strings.displayNameLabel,
             hintText: strings.displayNameHint,
             controller: _nameController,

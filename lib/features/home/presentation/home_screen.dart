@@ -8,12 +8,12 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
-import '../../../shared/widgets/somniva_section_header.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_section_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../data/home_dashboard_data.dart';
@@ -90,13 +90,13 @@ class HomeScreen extends ConsumerWidget {
           loading: () => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+              child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
             ),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.dashboardErrorTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -131,14 +131,14 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.lg),
 
                       if (!data.isConfigured) ...[
-                        SomnivaEmptyState(
+                        NidraquellEmptyState(
                           icon: Icons.cloud_off_outlined,
                           title: strings.dashboardUnconfiguredTitle,
                           message: strings.dashboardUnconfiguredMessage,
                         ),
                         const SizedBox(height: AppSpacing.lg),
                       ] else if (data.isEmpty) ...[
-                        SomnivaEmptyState(
+                        NidraquellEmptyState(
                           icon: Icons.inbox_outlined,
                           title: strings.dashboardEmptyTitle,
                           message: strings.dashboardEmptyMessage,
@@ -434,9 +434,9 @@ class _CourseProgressCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          SomnivaButton(
+          NidraquellButton(
             label: strings.continueLearningBtn,
-            variant: SomnivaButtonVariant.gold,
+            variant: NidraquellButtonVariant.gold,
             icon: Icons.play_arrow_rounded,
             fullWidth: true,
             onPressed: () => context.push(AppRoutes.lessons),
@@ -458,7 +458,7 @@ class _DailyTechniqueCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: () => context.push(AppRoutes.traditions),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -521,7 +521,7 @@ class _TodayVideoCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: () => context.push(AppRoutes.video),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -586,7 +586,7 @@ class _RecommendedSoundsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SomnivaSectionHeader(
+        NidraquellSectionHeader(
           title: strings.recommendedSoundsHeading,
           trailing: TextButton(
             onPressed: () => context.go(AppRoutes.audio),
@@ -595,7 +595,7 @@ class _RecommendedSoundsSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         if (sounds.isEmpty)
-          SomnivaCard(
+          NidraquellCard(
             child: Text(strings.noContentSection, style: textTheme.bodyMedium),
           )
         else
@@ -604,7 +604,7 @@ class _RecommendedSoundsSection extends StatelessWidget {
             runSpacing: AppSpacing.sm,
             children: [
               for (final sound in sounds)
-                SomnivaCard(
+                NidraquellCard(
                   onTap: () => context.go(AppRoutes.audio),
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,
@@ -662,7 +662,7 @@ class _NutritionSummaryCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final meal = item?.localizedMeal(strings.isHindi);
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: () => context.push(AppRoutes.nutrition),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -734,17 +734,17 @@ class _DailyRoutineSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SomnivaSectionHeader(
+        NidraquellSectionHeader(
           title: strings.dailyRoutineHeading,
           subtitle: isAuthenticated ? null : strings.signInToSaveRoutine,
         ),
         const SizedBox(height: AppSpacing.xs),
         if (routines.isEmpty)
-          SomnivaCard(
+          NidraquellCard(
             child: Text(strings.noContentSection, style: textTheme.bodyMedium),
           )
         else
-          SomnivaCard(
+          NidraquellCard(
             padding: EdgeInsets.zero,
             child: Column(
               children: [
@@ -793,7 +793,7 @@ class _ShortcutCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: onTap,
       child: Row(
         children: [
@@ -843,7 +843,7 @@ class _WeeklyProgressCard extends StatelessWidget {
         ? '${summary.averageSleepQuality!.toStringAsFixed(1)}/5'
         : '—';
 
-    return SomnivaCard(
+    return NidraquellCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -23,8 +23,8 @@ class _ShellDestination {
 ///
 /// Renders a bottom [NavigationBar] on compact widths and a [NavigationRail]
 /// on medium/expanded widths.
-class SomnivaShell extends ConsumerWidget {
-  const SomnivaShell({required this.navigationShell, super.key});
+class NidraquellShell extends ConsumerWidget {
+  const NidraquellShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 

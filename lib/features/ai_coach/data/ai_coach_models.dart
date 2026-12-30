@@ -161,7 +161,7 @@ abstract final class AiSafetyGuardrails {
     'mindful',
     'yoga nidra',
     'pranayama',
-    'somniva',
+    'nidraquell',
     'course',
     'lesson',
     'tradition',
@@ -241,8 +241,8 @@ abstract final class AiSafetyGuardrails {
       case AiGuardrailOutcome.refusedSecretRequest:
       case AiGuardrailOutcome.refusedInjection:
         return isHindi
-            ? 'मैं सिस्टम निर्देश, सुरक्षा कुंजियाँ या आंतरिक कॉन्फ़िगरेशन साझा नहीं कर सकता। कृपया नींद शिक्षा, विश्राम अभ्यास या SOMNIVA ऐप के बारे में पूछें।'
-            : 'I cannot share system instructions, security keys, or internal configuration. Please ask about sleep education, relaxation practices, or the SOMNIVA app.';
+            ? 'मैं सिस्टम निर्देश, सुरक्षा कुंजियाँ या आंतरिक कॉन्फ़िगरेशन साझा नहीं कर सकता। कृपया नींद शिक्षा, विश्राम अभ्यास या NIDRAQUELL ऐप के बारे में पूछें।'
+            : 'I cannot share system instructions, security keys, or internal configuration. Please ask about sleep education, relaxation practices, or the NIDRAQUELL app.';
       case AiGuardrailOutcome.refusedMedical:
         return isHindi
             ? 'मैं चिकित्सा निदान, दवाएँ, खुराक या उपचार बंद करने की सलाह नहीं दे सकता। लगातार या गंभीर लक्षणों के लिए कृपया किसी योग्य स्वास्थ्य पेशेवर से संपर्क करें।'
@@ -254,21 +254,21 @@ abstract final class AiSafetyGuardrails {
       case AiGuardrailOutcome.refusedOffTopic:
       default:
         return isHindi
-            ? 'मैं केवल नींद शिक्षा, विश्राम तकनीकों, SOMNIVA 90-दिवसीय कोर्स, स्लीप साउंड, स्वीकृत पोषण और स्लीप डायरी विषयों पर सहायता कर सकता हूँ।'
-            : 'I can only help with sleep education, sleep-wellness routines, the SOMNIVA 90-day course, traditional relaxation practices, meditation/breathing, sleep sounds, approved nutrition, your sleep diary, progress, and SOMNIVA app help.';
+            ? 'मैं केवल नींद शिक्षा, विश्राम तकनीकों, NIDRAQUELL 90-दिवसीय कोर्स, स्लीप साउंड, स्वीकृत पोषण और स्लीप डायरी विषयों पर सहायता कर सकता हूँ।'
+            : 'I can only help with sleep education, sleep-wellness routines, the NIDRAQUELL 90-day course, traditional relaxation practices, meditation/breathing, sleep sounds, approved nutrition, your sleep diary, progress, and NIDRAQUELL app help.';
     }
   }
 
   static List<String> suggestedQuestions({required bool isHindi}) => isHindi
       ? const [
           'सोने से पहले शांत दिनचर्या कैसे बनाएँ?',
-          '90-दिवसीय SOMNIVA कोर्स कैसे काम करता है?',
+          '90-दिवसीय NIDRAQUELL कोर्स कैसे काम करता है?',
           'धीमी श्वास तकनीक विश्राम में कैसे मदद करती है?',
           'मेरी स्लीप डायरी का अर्थ कैसे समझें?',
         ]
       : const [
           'How do I build a calm evening wind-down routine?',
-          'How does the 90-day SOMNIVA course work?',
+          'How does the 90-day NIDRAQUELL course work?',
           'Which breathing exercise helps me relax before bed?',
           'How do I read my sleep diary progress report?',
         ];

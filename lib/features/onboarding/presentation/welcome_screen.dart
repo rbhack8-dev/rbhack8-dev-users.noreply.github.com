@@ -8,9 +8,9 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
 
-/// 2. Welcome screen introducing SOMNIVA with clear paths to onboarding or login.
+/// 2. Welcome screen introducing NIDRAQUELL with clear paths to onboarding or login.
 class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
@@ -29,36 +29,17 @@ class WelcomeScreen extends ConsumerWidget {
             children: [
               const Spacer(),
               Center(
-                child: Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: scheme.surfaceContainer,
-                    border: Border.all(
-                      color: scheme.secondary.withValues(alpha: 0.7),
-                      width: 1.5,
-                    ),
-                  ),
-                  child: ExcludeSemantics(
-                    child: Icon(
-                      Icons.nights_stay_rounded,
-                      size: 46,
-                      color: scheme.secondary,
-                    ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset(
+                    'assets/images/nidraquell_logo.png',
+                    width: 280,
+                    fit: BoxFit.contain,
+                    semanticLabel: 'Nidraquell',
                   ),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
-                AppConstants.appName,
-                textAlign: TextAlign.center,
-                style: textTheme.labelMedium?.copyWith(
-                  color: scheme.secondary,
-                  letterSpacing: 3.2,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
               Semantics(
                 header: true,
                 child: Text(
@@ -74,16 +55,16 @@ class WelcomeScreen extends ConsumerWidget {
                 style: textTheme.bodyLarge,
               ),
               const Spacer(),
-              SomnivaButton(
+              NidraquellButton(
                 label: strings.getStarted,
-                variant: SomnivaButtonVariant.gold,
+                variant: NidraquellButtonVariant.gold,
                 fullWidth: true,
                 onPressed: () => context.push(AppRoutes.languageSelection),
               ),
               const SizedBox(height: AppSpacing.sm),
-              SomnivaButton(
+              NidraquellButton(
                 label: strings.alreadyHaveAccount,
-                variant: SomnivaButtonVariant.ghost,
+                variant: NidraquellButtonVariant.ghost,
                 fullWidth: true,
                 onPressed: () => context.push(AppRoutes.login),
               ),

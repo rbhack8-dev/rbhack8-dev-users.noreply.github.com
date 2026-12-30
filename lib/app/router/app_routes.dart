@@ -1,4 +1,4 @@
-/// Named route paths for SOMNIVA's declarative GoRouter configuration.
+/// Named route paths for NIDRAQUELL's declarative GoRouter configuration.
 abstract final class AppRoutes {
   static const String home = '/';
   static const String splash = '/splash';

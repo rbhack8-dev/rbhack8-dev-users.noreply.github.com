@@ -1,4 +1,4 @@
-/// All 11 required SOMNIVA sleep-sound categories.
+/// All 11 required NIDRAQUELL sleep-sound categories.
 enum AudioCategory {
   rain('rain', 'Rain', 'बारिश'),
   ocean('ocean', 'Ocean', 'समुद्र'),

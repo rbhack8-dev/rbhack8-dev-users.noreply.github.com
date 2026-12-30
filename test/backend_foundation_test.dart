@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/core/supabase/supabase_tables.dart';
-import 'package:somniva_app/features/auth/data/auth_repository.dart';
-import 'package:somniva_app/features/content/data/content_repository.dart';
-import 'package:somniva_app/features/onboarding/data/onboarding_preferences.dart';
-import 'package:somniva_app/features/profile/data/profile_repository.dart';
+import 'package:nidraquell/core/supabase/supabase_tables.dart';
+import 'package:nidraquell/features/auth/data/auth_repository.dart';
+import 'package:nidraquell/features/content/data/content_repository.dart';
+import 'package:nidraquell/features/onboarding/data/onboarding_preferences.dart';
+import 'package:nidraquell/features/profile/data/profile_repository.dart';
 
 void main() {
   group('SupabaseTables', () {

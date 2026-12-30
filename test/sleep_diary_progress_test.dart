@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/features/progress/presentation/progress_screen.dart';
-import 'package:somniva_app/features/sleep_diary/data/sleep_diary_models.dart';
-import 'package:somniva_app/features/sleep_diary/data/sleep_diary_repository.dart';
-import 'package:somniva_app/features/sleep_diary/presentation/sleep_diary_screen.dart';
+import 'package:nidraquell/features/progress/presentation/progress_screen.dart';
+import 'package:nidraquell/features/sleep_diary/data/sleep_diary_models.dart';
+import 'package:nidraquell/features/sleep_diary/data/sleep_diary_repository.dart';
+import 'package:nidraquell/features/sleep_diary/presentation/sleep_diary_screen.dart';
 
 class _FakeSleepDiaryRepository implements SleepDiaryRepository {
   _FakeSleepDiaryRepository(this.snapshot);

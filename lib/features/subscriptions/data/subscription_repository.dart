@@ -7,7 +7,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'subscription_models.dart';
 
-/// Contract for SOMNIVA's server-verified Razorpay subscription system.
+/// Contract for NIDRAQUELL's server-verified Razorpay subscription system.
 abstract class SubscriptionRepository {
   Future<SubscriptionSnapshot> fetchSnapshot();
 

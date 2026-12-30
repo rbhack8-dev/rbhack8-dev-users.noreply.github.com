@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/features/video/data/video_models.dart';
-import 'package:somniva_app/features/video/data/video_repository.dart';
-import 'package:somniva_app/features/video/presentation/video_player_screen.dart';
-import 'package:somniva_app/features/video/presentation/video_screen.dart';
+import 'package:nidraquell/features/video/data/video_models.dart';
+import 'package:nidraquell/features/video/data/video_repository.dart';
+import 'package:nidraquell/features/video/presentation/video_player_screen.dart';
+import 'package:nidraquell/features/video/presentation/video_screen.dart';
 
 class _FakeVideoRepository implements VideoRepository {
   _FakeVideoRepository({required this.snapshot});

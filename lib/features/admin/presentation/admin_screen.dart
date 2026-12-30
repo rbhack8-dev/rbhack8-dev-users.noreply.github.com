@@ -7,11 +7,11 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/admin_models.dart';
 import 'admin_controller.dart';
@@ -60,7 +60,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
             ? Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaCard(
+                  child: NidraquellCard(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -82,9 +82,9 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: AppSpacing.lg),
-                        SomnivaButton(
+                        NidraquellButton(
                           label: strings.loginBtn,
-                          variant: SomnivaButtonVariant.gold,
+                          variant: NidraquellButtonVariant.gold,
                           fullWidth: true,
                           onPressed: () => context.push(AppRoutes.login),
                         ),
@@ -94,12 +94,12 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                 ),
               )
             : adminState.isLoading && !adminState.isAuthorized
-            ? const Center(child: SomnivaLoadingIndicator())
+            ? const Center(child: NidraquellLoadingIndicator())
             : !adminState.isAuthorized
             ? Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaCard(
+                  child: NidraquellCard(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -121,9 +121,9 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: AppSpacing.lg),
-                        SomnivaButton(
+                        NidraquellButton(
                           label: 'Check Access Again',
-                          variant: SomnivaButtonVariant.secondary,
+                          variant: NidraquellButtonVariant.secondary,
                           fullWidth: true,
                           onPressed: () => ref
                               .read(adminControllerProvider.notifier)
@@ -139,7 +139,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // Active staff role badge
-                    SomnivaCard(
+                    NidraquellCard(
                       child: Row(
                         children: [
                           Icon(
@@ -194,7 +194,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                     ],
                     if (adminState.error != null) ...[
                       const SizedBox(height: AppSpacing.sm),
-                      SomnivaErrorView(
+                      NidraquellErrorView(
                         title: 'Action Failed',
                         message: adminState.error!,
                         retryLabel: 'Retry',
@@ -206,7 +206,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                     const SizedBox(height: AppSpacing.md),
                     Expanded(
                       child: adminState.isLoading
-                          ? const Center(child: SomnivaLoadingIndicator())
+                          ? const Center(child: NidraquellLoadingIndicator())
                           : _buildSectionBody(adminState),
                     ),
                   ],
@@ -259,7 +259,7 @@ class _AnalyticsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = analytics;
     if (a == null) {
-      return const SomnivaEmptyState(
+      return const NidraquellEmptyState(
         title: 'No analytics yet',
         message: 'Pull to refresh aggregate platform counts.',
         icon: Icons.analytics_outlined,
@@ -291,7 +291,7 @@ class _AnalyticsView extends StatelessWidget {
       itemCount: cards.length,
       itemBuilder: (context, index) {
         final (label, value) = cards[index];
-        return SomnivaCard(
+        return NidraquellCard(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -331,7 +331,7 @@ class _ContentListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const SomnivaEmptyState(
+      return const NidraquellEmptyState(
         title: 'No content records',
         message: 'Add content records via Supabase or admin workflows.',
         icon: Icons.inventory_2_outlined,
@@ -356,7 +356,7 @@ class _ContentListView extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = items[index];
         final supportsPublish = publishableTypes.contains(item.entityType);
-        return SomnivaCard(
+        return NidraquellCard(
           child: Row(
             children: [
               Expanded(
@@ -428,7 +428,7 @@ class _RoleMembersViewState extends State<_RoleMembersView> {
     return ListView(
       children: [
         if (widget.canAssign)
-          SomnivaCard(
+          NidraquellCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -472,9 +472,9 @@ class _RoleMembersViewState extends State<_RoleMembersView> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                SomnivaButton(
+                NidraquellButton(
                   label: 'Save Role',
-                  variant: SomnivaButtonVariant.gold,
+                  variant: NidraquellButtonVariant.gold,
                   onPressed: () {
                     final uid = _userIdCtrl.text.trim();
                     if (uid.isEmpty) return;
@@ -488,7 +488,7 @@ class _RoleMembersViewState extends State<_RoleMembersView> {
           ),
         const SizedBox(height: AppSpacing.md),
         if (widget.members.isEmpty)
-          const SomnivaEmptyState(
+          const NidraquellEmptyState(
             title: 'No staff members listed',
             message: 'Assigned admin and reviewer roles appear here.',
             icon: Icons.badge_outlined,
@@ -497,7 +497,7 @@ class _RoleMembersViewState extends State<_RoleMembersView> {
           ...widget.members.map(
             (m) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: SomnivaCard(
+              child: NidraquellCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -533,7 +533,7 @@ class _ReviewsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (reviews.isEmpty) {
-      return const SomnivaEmptyState(
+      return const NidraquellEmptyState(
         title: 'No pending reviews',
         message: 'Safety, cultural, and nutrition reviews appear here.',
         icon: Icons.fact_check_outlined,
@@ -544,7 +544,7 @@ class _ReviewsView extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final r = reviews[index];
-        return SomnivaCard(
+        return NidraquellCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -602,7 +602,7 @@ class _FeedbackView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const SomnivaEmptyState(
+      return const NidraquellEmptyState(
         title: 'No user feedback',
         message: 'Reports and feedback from users appear here.',
         icon: Icons.feedback_outlined,
@@ -613,7 +613,7 @@ class _FeedbackView extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final f = items[index];
-        return SomnivaCard(
+        return NidraquellCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -652,7 +652,7 @@ class _SubscriptionsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const SomnivaEmptyState(
+      return const NidraquellEmptyState(
         title: 'No subscriptions yet',
         message: 'Razorpay subscription records appear here.',
         icon: Icons.workspace_premium_outlined,
@@ -663,7 +663,7 @@ class _SubscriptionsView extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final s = items[index];
-        return SomnivaCard(
+        return NidraquellCard(
           child: Row(
             children: [
               Expanded(

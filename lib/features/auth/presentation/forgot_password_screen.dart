@@ -9,9 +9,9 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/validation/auth_validators.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_text_field.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_text_field.dart';
 import 'auth_controller.dart';
 
 /// 12. Forgot password screen sending a real Supabase password reset email.
@@ -82,8 +82,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 if (_sent)
-                  SomnivaCard(
-                    variant: SomnivaCardVariant.elevated,
+                  NidraquellCard(
+                    variant: NidraquellCardVariant.elevated,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -99,9 +99,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                           style: textTheme.bodyMedium,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        SomnivaButton(
+                        NidraquellButton(
                           label: strings.loginBtn,
-                          variant: SomnivaButtonVariant.secondary,
+                          variant: NidraquellButtonVariant.secondary,
                           fullWidth: true,
                           onPressed: () => context.go(AppRoutes.login),
                         ),
@@ -110,8 +110,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   )
                 else ...[
                   if (!authState.isConfigured) ...[
-                    SomnivaCard(
-                      variant: SomnivaCardVariant.outlined,
+                    NidraquellCard(
+                      variant: NidraquellCardVariant.outlined,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -131,7 +131,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                   ],
-                  SomnivaTextField(
+                  NidraquellTextField(
                     label: strings.emailLabel,
                     hintText: strings.emailHint,
                     controller: _emailController,
@@ -158,9 +158,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     ),
                   ],
                   const SizedBox(height: AppSpacing.lg),
-                  SomnivaButton(
+                  NidraquellButton(
                     label: strings.sendResetLinkBtn,
-                    variant: SomnivaButtonVariant.gold,
+                    variant: NidraquellButtonVariant.gold,
                     fullWidth: true,
                     isLoading: authState.isLoading,
                     onPressed: _submit,

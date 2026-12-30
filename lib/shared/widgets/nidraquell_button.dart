@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_spacing.dart';
 
-enum SomnivaButtonVariant { primary, secondary, gold, ghost }
+enum NidraquellButtonVariant { primary, secondary, gold, ghost }
 
 /// Accessible, design-system button with minimum 48dp touch targets and
 /// loading state support.
-class SomnivaButton extends StatelessWidget {
-  const SomnivaButton({
+class NidraquellButton extends StatelessWidget {
+  const NidraquellButton({
     required this.label,
     required this.onPressed,
-    this.variant = SomnivaButtonVariant.primary,
+    this.variant = NidraquellButtonVariant.primary,
     this.icon,
     this.isLoading = false,
     this.fullWidth = false,
@@ -21,7 +21,7 @@ class SomnivaButton extends StatelessWidget {
 
   final String label;
   final VoidCallback? onPressed;
-  final SomnivaButtonVariant variant;
+  final NidraquellButtonVariant variant;
   final IconData? icon;
   final bool isLoading;
   final bool fullWidth;
@@ -34,22 +34,22 @@ class SomnivaButton extends StatelessWidget {
 
     final (Color background, Color foreground, BorderSide side) =
         switch (variant) {
-      SomnivaButtonVariant.primary => (
+      NidraquellButtonVariant.primary => (
           scheme.primary,
           scheme.onPrimary,
           BorderSide.none,
         ),
-      SomnivaButtonVariant.gold => (
+      NidraquellButtonVariant.gold => (
           scheme.secondary,
           scheme.onSecondary,
           BorderSide.none,
         ),
-      SomnivaButtonVariant.secondary => (
+      NidraquellButtonVariant.secondary => (
           scheme.surfaceContainerHigh,
           scheme.onSurface,
           BorderSide(color: scheme.outline),
         ),
-      SomnivaButtonVariant.ghost => (
+      NidraquellButtonVariant.ghost => (
           Colors.transparent,
           scheme.primary,
           BorderSide.none,

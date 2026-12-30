@@ -6,7 +6,7 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
 import 'onboarding_controller.dart';
 import 'widgets/onboarding_step_scaffold.dart';
 
@@ -56,10 +56,10 @@ class _SleepGoalsScreenState extends ConsumerState<SleepGoalsScreen> {
             Builder(
               builder: (context) {
                 final selected = prefs.sleepGoals.contains(id);
-                return SomnivaCard(
+                return NidraquellCard(
                   variant: selected
-                      ? SomnivaCardVariant.elevated
-                      : SomnivaCardVariant.surface,
+                      ? NidraquellCardVariant.elevated
+                      : NidraquellCardVariant.surface,
                   onTap: () {
                     setState(() => _error = null);
                     ref

@@ -17,7 +17,7 @@ class VideoMediaUnavailableException implements Exception {
   const VideoMediaUnavailableException();
 }
 
-/// Contract for SOMNIVA's guided relaxation & hypnosis-style video backend.
+/// Contract for NIDRAQUELL's guided relaxation & hypnosis-style video backend.
 abstract class VideoRepository {
   Future<VideoLibrarySnapshot> fetchLibrary();
 

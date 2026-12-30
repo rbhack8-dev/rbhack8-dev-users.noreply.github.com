@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/core/theme/app_theme.dart';
-import 'package:somniva_app/shared/widgets/somniva_button.dart';
-import 'package:somniva_app/shared/widgets/somniva_card.dart';
-import 'package:somniva_app/shared/widgets/somniva_empty_state.dart';
-import 'package:somniva_app/shared/widgets/somniva_error_view.dart';
-import 'package:somniva_app/shared/widgets/somniva_loading_indicator.dart';
-import 'package:somniva_app/shared/widgets/somniva_text_field.dart';
+import 'package:nidraquell/core/theme/app_theme.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_button.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_card.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_empty_state.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_error_view.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_loading_indicator.dart';
+import 'package:nidraquell/shared/widgets/nidraquell_text_field.dart';
 
 Widget _wrap(Widget child, {bool disableAnimations = false}) {
   return MaterialApp(
@@ -29,13 +29,13 @@ Widget _wrap(Widget child, {bool disableAnimations = false}) {
 }
 
 void main() {
-  testWidgets('SomnivaButton handles taps and loading state',
+  testWidgets('NidraquellButton handles taps and loading state',
       (WidgetTester tester) async {
     var tapped = false;
 
     await tester.pumpWidget(
       _wrap(
-        SomnivaButton(
+        NidraquellButton(
           label: 'Continue',
           onPressed: () => tapped = true,
         ),
@@ -49,7 +49,7 @@ void main() {
     tapped = false;
     await tester.pumpWidget(
       _wrap(
-        SomnivaButton(
+        NidraquellButton(
           label: 'Saving',
           isLoading: true,
           onPressed: () => tapped = true,
@@ -63,14 +63,14 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
-  testWidgets('SomnivaCard and SomnivaTextField render cleanly',
+  testWidgets('NidraquellCard and NidraquellTextField render cleanly',
       (WidgetTester tester) async {
     var cardTapped = false;
     await tester.pumpWidget(
       _wrap(
-        SomnivaCard(
+        NidraquellCard(
           onTap: () => cardTapped = true,
-          child: const SomnivaTextField(
+          child: const NidraquellTextField(
             label: 'Sleep Reflection',
             hintText: 'Write a brief note',
           ),
@@ -84,11 +84,11 @@ void main() {
     expect(cardTapped, isTrue);
   });
 
-  testWidgets('SomnivaLoadingIndicator respects reduced motion',
+  testWidgets('NidraquellLoadingIndicator respects reduced motion',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       _wrap(
-        const SomnivaLoadingIndicator(label: 'Calm loading'),
+        const NidraquellLoadingIndicator(label: 'Calm loading'),
         disableAnimations: true,
       ),
     );
@@ -98,7 +98,7 @@ void main() {
     expect(find.byIcon(Icons.hourglass_empty_rounded), findsOneWidget);
   });
 
-  testWidgets('SomnivaEmptyState and SomnivaErrorView invoke actions',
+  testWidgets('NidraquellEmptyState and NidraquellErrorView invoke actions',
       (WidgetTester tester) async {
     var actionTriggered = false;
     var retryTriggered = false;
@@ -108,7 +108,7 @@ void main() {
         SingleChildScrollView(
           child: Column(
             children: [
-              SomnivaEmptyState(
+              NidraquellEmptyState(
                 icon: Icons.inbox_outlined,
                 title: 'Empty',
                 message: 'Nothing here yet.',
@@ -116,7 +116,7 @@ void main() {
                 onAction: () => actionTriggered = true,
               ),
               const SizedBox(height: 16),
-              SomnivaErrorView(
+              NidraquellErrorView(
                 title: 'Error',
                 message: 'Something went wrong.',
                 onRetry: () => retryTriggered = true,

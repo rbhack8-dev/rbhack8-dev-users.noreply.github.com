@@ -8,7 +8,7 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
 
 /// Celebratory yet calm completion screen shown when all published 90-day
 /// course lessons are completed.
@@ -65,16 +65,16 @@ class CourseCompletionScreen extends ConsumerWidget {
                 style: textTheme.bodyLarge,
               ),
               const Spacer(),
-              SomnivaButton(
+              NidraquellButton(
                 label: strings.returnHomeBtn,
-                variant: SomnivaButtonVariant.gold,
+                variant: NidraquellButtonVariant.gold,
                 fullWidth: true,
                 onPressed: () => context.go(AppRoutes.home),
               ),
               const SizedBox(height: AppSpacing.sm),
-              SomnivaButton(
+              NidraquellButton(
                 label: strings.backToCourseBtn,
-                variant: SomnivaButtonVariant.ghost,
+                variant: NidraquellButtonVariant.ghost,
                 fullWidth: true,
                 onPressed: () => context.go(AppRoutes.course),
               ),

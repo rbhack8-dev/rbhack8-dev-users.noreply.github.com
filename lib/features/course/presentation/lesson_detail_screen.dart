@@ -7,11 +7,11 @@ import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../../lessons/data/lesson_technique_repository.dart';
 import '../../lessons/data/technique_models.dart';
 import '../../lessons/presentation/lesson_technique_controller.dart';
@@ -41,12 +41,12 @@ class LessonDetailScreen extends ConsumerWidget {
       body: SafeArea(
         child: courseAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.courseLoadErrorTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -61,7 +61,7 @@ class LessonDetailScreen extends ConsumerWidget {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.search_off_rounded,
                     title: strings.lessonNotFoundTitle,
                     message: strings.courseEmptyMessage,
@@ -153,7 +153,7 @@ class LessonDetailScreen extends ConsumerWidget {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: SomnivaEmptyState(
+                  child: NidraquellEmptyState(
                     icon: Icons.lock_outline_rounded,
                     title: strings.lessonLockedLabel,
                     message: strings.lessonLockedMessage,
@@ -210,11 +210,11 @@ class LessonDetailScreen extends ConsumerWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.favouriteLabel,
                             variant: savedState.isFavourite
-                                ? SomnivaButtonVariant.gold
-                                : SomnivaButtonVariant.secondary,
+                                ? NidraquellButtonVariant.gold
+                                : NidraquellButtonVariant.secondary,
                             icon: savedState.isFavourite
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
@@ -226,11 +226,11 @@ class LessonDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.bookmarkLabel,
                             variant: savedState.isBookmarked
-                                ? SomnivaButtonVariant.primary
-                                : SomnivaButtonVariant.secondary,
+                                ? NidraquellButtonVariant.primary
+                                : NidraquellButtonVariant.secondary,
                             icon: savedState.isBookmarked
                                 ? Icons.bookmark_rounded
                                 : Icons.bookmark_border_rounded,
@@ -283,9 +283,9 @@ class LessonDetailScreen extends ConsumerWidget {
                     ),
                     if (lesson.techniqueId != null) ...[
                       const SizedBox(height: AppSpacing.sm),
-                      SomnivaButton(
+                      NidraquellButton(
                         label: strings.viewFullTechniqueBtn,
-                        variant: SomnivaButtonVariant.secondary,
+                        variant: NidraquellButtonVariant.secondary,
                         icon: Icons.self_improvement_rounded,
                         fullWidth: true,
                         onPressed: () => context.push(
@@ -328,8 +328,8 @@ class LessonDetailScreen extends ConsumerWidget {
                     ],
                     if (lesson.referenceNotes.isNotEmpty ||
                         references.isNotEmpty) ...[
-                      SomnivaCard(
-                        variant: SomnivaCardVariant.outlined,
+                      NidraquellCard(
+                        variant: NidraquellCardVariant.outlined,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -370,9 +370,9 @@ class LessonDetailScreen extends ConsumerWidget {
                     ],
 
                     if (accessState != LessonAccessState.completed)
-                      SomnivaButton(
+                      NidraquellButton(
                         label: strings.markCompleteBtn,
-                        variant: SomnivaButtonVariant.gold,
+                        variant: NidraquellButtonVariant.gold,
                         icon: Icons.check_circle_outline_rounded,
                         fullWidth: true,
                         onPressed: () async {
@@ -401,9 +401,9 @@ class LessonDetailScreen extends ConsumerWidget {
                         },
                       )
                     else
-                      SomnivaButton(
+                      NidraquellButton(
                         label: strings.lessonCompletedLabel,
-                        variant: SomnivaButtonVariant.secondary,
+                        variant: NidraquellButtonVariant.secondary,
                         icon: Icons.check_circle_rounded,
                         fullWidth: true,
                         onPressed: overview.isCourseCompleted
@@ -415,9 +415,9 @@ class LessonDetailScreen extends ConsumerWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.previousLessonBtn,
-                            variant: SomnivaButtonVariant.ghost,
+                            variant: NidraquellButtonVariant.ghost,
                             icon: Icons.chevron_left_rounded,
                             onPressed: prevLesson == null
                                 ? null
@@ -428,9 +428,9 @@ class LessonDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: SomnivaButton(
+                          child: NidraquellButton(
                             label: strings.nextLessonBtn,
-                            variant: SomnivaButtonVariant.secondary,
+                            variant: NidraquellButtonVariant.secondary,
                             icon: Icons.chevron_right_rounded,
                             onPressed: nextLesson == null
                                 ? null
@@ -458,9 +458,9 @@ class LessonDetailScreen extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    SomnivaButton(
+                    NidraquellButton(
                       label: strings.reportInaccurateBtn,
-                      variant: SomnivaButtonVariant.ghost,
+                      variant: NidraquellButtonVariant.ghost,
                       icon: Icons.flag_outlined,
                       fullWidth: true,
                       onPressed: reportContent,
@@ -495,10 +495,10 @@ class _DetailCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return SomnivaCard(
+    return NidraquellCard(
       variant: outlined
-          ? SomnivaCardVariant.outlined
-          : SomnivaCardVariant.surface,
+          ? NidraquellCardVariant.outlined
+          : NidraquellCardVariant.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

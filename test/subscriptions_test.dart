@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/features/subscriptions/data/subscription_models.dart';
-import 'package:somniva_app/features/subscriptions/data/subscription_repository.dart';
-import 'package:somniva_app/features/subscriptions/presentation/subscriptions_screen.dart';
+import 'package:nidraquell/features/subscriptions/data/subscription_models.dart';
+import 'package:nidraquell/features/subscriptions/data/subscription_repository.dart';
+import 'package:nidraquell/features/subscriptions/presentation/subscriptions_screen.dart';
 
 class _FakeSubscriptionRepository implements SubscriptionRepository {
   _FakeSubscriptionRepository(this.snapshot);
@@ -56,7 +56,7 @@ SubscriptionSnapshot _sampleSnapshot({
   return SubscriptionSnapshot(
     isConfigured: true,
     isAuthenticated: true,
-    userEmail: 'test@somniva.app',
+    userEmail: 'test@nidraquell.app',
     current: current,
     plans: const [
       SubscriptionPlanRecord(
@@ -71,7 +71,7 @@ SubscriptionSnapshot _sampleSnapshot({
         displayName: 'Standard',
         priceMinor: 49900,
         billingPeriodDays: 90,
-        razorpayPlanId: 'plan_SOMNIVA_STANDARD_90D',
+        razorpayPlanId: 'plan_NIDRAQUELL_STANDARD_90D',
         features: ['Full 90-day programme'],
       ),
       SubscriptionPlanRecord(
@@ -79,7 +79,7 @@ SubscriptionSnapshot _sampleSnapshot({
         displayName: 'Premium',
         priceMinor: 99900,
         billingPeriodDays: 90,
-        razorpayPlanId: 'plan_SOMNIVA_PREMIUM_90D',
+        razorpayPlanId: 'plan_NIDRAQUELL_PREMIUM_90D',
         features: ['Offline playback where licensed'],
       ),
     ],

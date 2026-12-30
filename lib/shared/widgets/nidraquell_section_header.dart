@@ -4,8 +4,8 @@ import '../../core/theme/app_spacing.dart';
 
 /// Consistent section heading marked with semantic header metadata for screen
 /// readers.
-class SomnivaSectionHeader extends StatelessWidget {
-  const SomnivaSectionHeader({
+class NidraquellSectionHeader extends StatelessWidget {
+  const NidraquellSectionHeader({
     required this.title,
     this.subtitle,
     this.trailing,

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/features/ai_coach/data/ai_coach_models.dart';
-import 'package:somniva_app/features/ai_coach/data/ai_coach_repository.dart';
-import 'package:somniva_app/features/ai_coach/presentation/ai_coach_screen.dart';
+import 'package:nidraquell/features/ai_coach/data/ai_coach_models.dart';
+import 'package:nidraquell/features/ai_coach/data/ai_coach_repository.dart';
+import 'package:nidraquell/features/ai_coach/presentation/ai_coach_screen.dart';
 
 class _FakeAiCoachRepository implements AiCoachRepository {
   _FakeAiCoachRepository();
@@ -110,10 +110,10 @@ void main() {
       }
     });
 
-    test('allows normal sleep wellness & SOMNIVA questions', () {
+    test('allows normal sleep wellness & NIDRAQUELL questions', () {
       const prompts = [
         'How do I build a calm bedtime wind-down routine?',
-        'Explain Yoga Nidra in the 90-day SOMNIVA course',
+        'Explain Yoga Nidra in the 90-day NIDRAQUELL course',
         'Which gentle breathing practice helps with rest?',
         'What sleep sounds are good before sleep?',
         'How do I read my sleep diary progress report?',

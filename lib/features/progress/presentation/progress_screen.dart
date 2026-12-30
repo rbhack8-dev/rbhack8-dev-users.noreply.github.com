@@ -5,9 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../../sleep_diary/data/sleep_diary_models.dart';
 import '../../sleep_diary/presentation/sleep_diary_controller.dart';
 
@@ -38,12 +38,12 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       body: SafeArea(
         child: snapshotAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.progressDashboardTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -173,7 +173,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   const SizedBox(height: AppSpacing.md),
 
                   // 90-Day Course Completion & Routine Consistency & Favourites
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -244,7 +244,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   const SizedBox(height: AppSpacing.md),
 
                   // Charts using fl_chart
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -266,7 +266,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
 
-                  SomnivaCard(
+                  NidraquellCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -290,7 +290,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
 
                   if (_window == _ReportWindow.programme) ...[
                     const SizedBox(height: AppSpacing.md),
-                    SomnivaCard(
+                    NidraquellCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -345,7 +345,7 @@ class _MetricCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    return SomnivaCard(
+    return NidraquellCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

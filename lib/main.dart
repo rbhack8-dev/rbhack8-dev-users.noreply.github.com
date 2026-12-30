@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'app/somniva_app.dart';
+import 'app/nidraquell_app.dart';
 import 'core/config/supabase_config.dart';
 import 'core/storage/preferences_provider.dart';
 import 'features/auth/presentation/auth_controller.dart';
@@ -31,7 +31,7 @@ Future<void> main() async {
         sharedPreferencesProvider.overrideWithValue(prefs),
         supabaseClientProvider.overrideWithValue(supabaseClient),
       ],
-      child: const SomnivaApp(),
+      child: const NidraquellApp(),
     ),
   );
 }

@@ -7,7 +7,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'sleep_diary_models.dart';
 
-/// Contract for SOMNIVA's private self-reported sleep diary & progress analytics.
+/// Contract for NIDRAQUELL's private self-reported sleep diary & progress analytics.
 abstract class SleepDiaryRepository {
   Future<SleepProgressSnapshot> fetchSnapshot();
 

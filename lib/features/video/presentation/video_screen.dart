@@ -6,10 +6,10 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_empty_state.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_empty_state.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/video_models.dart';
 import 'video_controller.dart';
 
@@ -41,12 +41,12 @@ class _VideoScreenState extends ConsumerState<VideoScreen> {
       body: SafeArea(
         child: libraryAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.guidedVideosTitle,
                 message: strings.videoLoadErrorMessage,
                 onRetry: () =>
@@ -144,7 +144,7 @@ class _VideoScreenState extends ConsumerState<VideoScreen> {
                   if (filtered.isEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.xl),
-                      child: SomnivaEmptyState(
+                      child: NidraquellEmptyState(
                         icon: Icons.play_circle_outline_rounded,
                         title: strings.videosEmptyTitle,
                         message: strings.videosEmptyMessage,
@@ -199,7 +199,7 @@ class _VideoCard extends StatelessWidget {
     final isCompleted = progress?.completed ?? false;
     final fraction = progress?.fraction ?? 0.0;
 
-    return SomnivaCard(
+    return NidraquellCard(
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

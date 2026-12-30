@@ -1,4 +1,4 @@
-/// Immutable data models backing the Phase 5 SOMNIVA Home Dashboard.
+/// Immutable data models backing the Phase 5 NIDRAQUELL Home Dashboard.
 ///
 /// Every record is populated from Supabase tables — no hardcoded production
 /// content is embedded in the app.

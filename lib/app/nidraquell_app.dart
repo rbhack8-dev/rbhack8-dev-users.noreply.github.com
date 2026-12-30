@@ -9,9 +9,9 @@ import '../core/theme/app_theme.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme_mode_provider.dart';
 
-/// Root widget for the SOMNIVA application.
-class SomnivaApp extends ConsumerWidget {
-  const SomnivaApp({super.key});
+/// Root widget for the NIDRAQUELL application.
+class NidraquellApp extends ConsumerWidget {
+  const NidraquellApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

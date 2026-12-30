@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:somniva_app/core/validation/auth_validators.dart';
-import 'package:somniva_app/features/profile/data/profile_repository.dart';
+import 'package:nidraquell/core/validation/auth_validators.dart';
+import 'package:nidraquell/features/profile/data/profile_repository.dart';
 
 void main() {
   group('18+ Age Verification', () {
@@ -36,7 +36,7 @@ void main() {
     test('maps all required Supabase profile fields accurately', () {
       final record = UserProfileRecord.fromMap({
         'id': '00000000-0000-0000-0000-000000000001',
-        'unique_id': 'SMN-A2B3C4',
+        'unique_id': 'NDQ-A2B3C4',
         'avatar_url': 'https://example.com/avatar.jpg',
         'full_name': 'Aarav Sharma',
         'date_of_birth': '1996-08-15',
@@ -45,7 +45,7 @@ void main() {
         'role': 'user',
       });
 
-      expect(record.uniqueId, 'SMN-A2B3C4');
+      expect(record.uniqueId, 'NDQ-A2B3C4');
       expect(record.avatarUrl, 'https://example.com/avatar.jpg');
       expect(record.fullName, 'Aarav Sharma');
       expect(record.dateOfBirth, DateTime(1996, 8, 15));

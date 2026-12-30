@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/preferences_provider.dart';
 
-const _localePrefsKey = 'somniva_locale_code';
+const _localePrefsKey = 'nidraquell_locale_code';
 
 /// Holds the active app [Locale] (`en` or `hi`), persisted across restarts.
 class AppLocaleNotifier extends Notifier<Locale> {

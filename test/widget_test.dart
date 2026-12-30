@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:somniva_app/app/router/app_router.dart';
-import 'package:somniva_app/app/router/app_routes.dart';
-import 'package:somniva_app/app/somniva_app.dart';
-import 'package:somniva_app/core/theme/app_colors.dart';
+import 'package:nidraquell/app/router/app_router.dart';
+import 'package:nidraquell/app/router/app_routes.dart';
+import 'package:nidraquell/app/nidraquell_app.dart';
+import 'package:nidraquell/core/theme/app_colors.dart';
 
 void main() {
-  testWidgets('SomnivaApp boots in dark mode with navigation shell', (
+  testWidgets('NidraquellApp boots in dark mode with navigation shell', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(412, 915);
@@ -21,12 +21,12 @@ void main() {
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
           enforceAuthGuardProvider.overrideWithValue(false),
         ],
-        child: const SomnivaApp(),
+        child: const NidraquellApp(),
       ),
     );
     await tester.pump();
 
-    expect(find.text('SOMNIVA'), findsOneWidget);
+    expect(find.text('NIDRAQUELL'), findsOneWidget);
     expect(find.text('Restorative Sleep Wellness'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
@@ -53,7 +53,7 @@ void main() {
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
           enforceAuthGuardProvider.overrideWithValue(false),
         ],
-        child: const SomnivaApp(),
+        child: const NidraquellApp(),
       ),
     );
     await tester.pump();
@@ -88,7 +88,7 @@ void main() {
           appInitialLocationProvider.overrideWithValue(AppRoutes.settings),
           enforceAuthGuardProvider.overrideWithValue(false),
         ],
-        child: const SomnivaApp(),
+        child: const NidraquellApp(),
       ),
     );
     await tester.pump();
@@ -116,7 +116,7 @@ void main() {
           appInitialLocationProvider.overrideWithValue(AppRoutes.home),
           enforceAuthGuardProvider.overrideWithValue(false),
         ],
-        child: const SomnivaApp(),
+        child: const NidraquellApp(),
       ),
     );
     await tester.pump();

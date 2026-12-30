@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Supported SOMNIVA membership tiers.
+/// Supported NIDRAQUELL membership tiers.
 enum SubscriptionTier {
   free('free'),
   standard('standard'),

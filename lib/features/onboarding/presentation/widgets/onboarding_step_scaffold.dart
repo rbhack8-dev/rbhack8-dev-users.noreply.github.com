@@ -6,7 +6,7 @@ import '../../../../core/l10n/app_locale_provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/responsive/responsive_layout.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/widgets/somniva_button.dart';
+import '../../../../shared/widgets/nidraquell_button.dart';
 
 /// Shared responsive scaffold used across onboarding steps.
 class OnboardingStepScaffold extends ConsumerWidget {
@@ -125,7 +125,7 @@ class OnboardingStepScaffold extends ConsumerWidget {
                     horizontal: AppSpacing.md,
                     vertical: AppSpacing.sm,
                   ),
-                  child: SomnivaButton(
+                  child: NidraquellButton(
                     label: primaryLabel,
                     fullWidth: true,
                     onPressed: onPrimaryPressed,

@@ -6,10 +6,10 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/app_locale_provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_error_view.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_error_view.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
 import '../data/sleep_diary_models.dart';
 import 'sleep_diary_controller.dart';
 
@@ -143,12 +143,12 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
       body: SafeArea(
         child: diaryAsync.when(
           loading: () => Center(
-            child: SomnivaLoadingIndicator(label: strings.dashboardLoading),
+            child: NidraquellLoadingIndicator(label: strings.dashboardLoading),
           ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SomnivaErrorView(
+              child: NidraquellErrorView(
                 title: strings.sleepDiaryTitle,
                 message: strings.dashboardErrorMessage,
                 onRetry: () =>
@@ -244,7 +244,7 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 const SizedBox(height: AppSpacing.md),
 
                 // Bedtime & Wake-up pickers
-                SomnivaCard(
+                NidraquellCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -307,7 +307,7 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 const SizedBox(height: AppSpacing.md),
 
                 // Optional Ratings: Quality, Energy, Night Awakenings
-                SomnivaCard(
+                NidraquellCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -383,7 +383,7 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 const SizedBox(height: AppSpacing.md),
 
                 // Daily Completion Toggles
-                SomnivaCard(
+                NidraquellCard(
                   child: Column(
                     children: [
                       CheckboxListTile(
@@ -422,7 +422,7 @@ class _SleepDiaryScreenState extends ConsumerState<SleepDiaryScreen> {
                 ),
                 const SizedBox(height: AppSpacing.md),
 
-                SomnivaButton(
+                NidraquellButton(
                   label: strings.saveDiaryEntryBtn,
                   icon: Icons.save_outlined,
                   onPressed: () async {

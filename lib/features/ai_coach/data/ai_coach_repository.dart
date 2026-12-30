@@ -7,7 +7,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_controller.dart';
 import 'ai_coach_models.dart';
 
-/// Contract for SOMNIVA's secure server-backed Gemini AI Sleep Coach.
+/// Contract for NIDRAQUELL's secure server-backed Gemini AI Sleep Coach.
 abstract class AiCoachRepository {
   bool get isAuthenticated;
 

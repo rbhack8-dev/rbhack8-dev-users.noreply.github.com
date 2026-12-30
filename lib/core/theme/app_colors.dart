@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized color tokens for the SOMNIVA design system.
+/// Centralized color tokens for the NIDRAQUELL design system.
 ///
 /// Built around a serene deep-navy night palette accented with lavender
 /// and champagne gold, plus balanced light-mode equivalents.

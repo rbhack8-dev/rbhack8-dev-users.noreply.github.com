@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../shared/widgets/somniva_button.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
 import '../data/nutrition_models.dart';
 
 /// Opens the diet & meal preferences modal sheet (Phase 10).
@@ -254,7 +254,7 @@ class _NutritionPreferencesSheetState
               }),
 
             const SizedBox(height: AppSpacing.lg),
-            SomnivaButton(
+            NidraquellButton(
               label: strings.savePreferencesBtn,
               icon: Icons.check_rounded,
               onPressed: () {

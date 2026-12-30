@@ -32,7 +32,7 @@ function timingSafeEqual(a: string, b: string): boolean {
 }
 
 /**
- * SOMNIVA Razorpay Billing Edge Function
+ * NIDRAQUELL Razorpay Billing Edge Function
  *
  * Actions (authenticated JWT required):
  * - `create_subscription`: creates a Razorpay Subscription for a server-configured plan
@@ -292,7 +292,7 @@ Deno.serve(async (req: Request) => {
         verified: true,
         configured: true,
         planCode,
-        message: "Payment verified! Your SOMNIVA subscription is now active.",
+        message: "Payment verified! Your NIDRAQUELL subscription is now active.",
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );

@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
-import 'somniva_button.dart';
-import 'somniva_card.dart';
+import 'nidraquell_button.dart';
+import 'nidraquell_card.dart';
 
-/// Accessible error state widget with optional retry action.
-class SomnivaErrorView extends StatelessWidget {
-  const SomnivaErrorView({
+/// Accessible empty-state widget for screens without content yet.
+class NidraquellEmptyState extends StatelessWidget {
+  const NidraquellEmptyState({
+    required this.icon,
     required this.title,
     required this.message,
-    this.retryLabel = 'Try again',
-    this.onRetry,
+    this.actionLabel,
+    this.onAction,
     super.key,
   });
 
+  final IconData icon;
   final String title;
   final String message;
-  final String retryLabel;
-  final VoidCallback? onRetry;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -25,30 +27,28 @@ class SomnivaErrorView extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Semantics(
-      liveRegion: true,
       container: true,
-      child: SomnivaCard(
-        variant: SomnivaCardVariant.outlined,
+      child: NidraquellCard(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ExcludeSemantics(
               child: Container(
-                width: 48,
-                height: 48,
+                width: 56,
+                height: 56,
                 decoration: BoxDecoration(
-                  color: scheme.errorContainer,
+                  color: scheme.primaryContainer,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.error_outline_rounded,
-                  color: scheme.error,
-                  size: 26,
+                  icon,
+                  color: scheme.primary,
+                  size: 28,
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             Text(
               title,
               style: textTheme.titleMedium?.copyWith(color: scheme.onSurface),
@@ -60,13 +60,12 @@ class SomnivaErrorView extends StatelessWidget {
               style: textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
-            if (onRetry != null) ...[
+            if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: AppSpacing.md),
-              SomnivaButton(
-                label: retryLabel,
-                variant: SomnivaButtonVariant.secondary,
-                icon: Icons.refresh_rounded,
-                onPressed: onRetry,
+              NidraquellButton(
+                label: actionLabel!,
+                variant: NidraquellButtonVariant.secondary,
+                onPressed: onAction,
               ),
             ],
           ],

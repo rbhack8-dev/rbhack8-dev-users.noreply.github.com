@@ -12,17 +12,17 @@ import '../../../core/motion/app_motion.dart';
 import '../../../core/responsive/responsive_layout.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/validation/auth_validators.dart';
-import '../../../shared/widgets/somniva_button.dart';
-import '../../../shared/widgets/somniva_card.dart';
-import '../../../shared/widgets/somniva_loading_indicator.dart';
-import '../../../shared/widgets/somniva_section_header.dart';
+import '../../../shared/widgets/nidraquell_button.dart';
+import '../../../shared/widgets/nidraquell_card.dart';
+import '../../../shared/widgets/nidraquell_loading_indicator.dart';
+import '../../../shared/widgets/nidraquell_section_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import 'profile_controller.dart';
 
 /// Minimal Profile screen strictly limited to the 7 required items in order:
 /// 1. Profile Picture / Avatar
-/// 2. Unique ID (SMN-XXXXXX, read-only)
+/// 2. Unique ID (NDQ-XXXXXX, read-only)
 /// 3. Full Name (mandatory)
 /// 4. Date of Birth (mandatory, verified 18+)
 /// 5. Address (mandatory)
@@ -218,7 +218,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       appBar: AppBar(title: const Text('Profile')),
       body: SafeArea(
         child: state.isLoading && profile == null
-            ? const Center(child: SomnivaLoadingIndicator())
+            ? const Center(child: NidraquellLoadingIndicator())
             : SingleChildScrollView(
                 child: ResponsiveContentContainer(
                   maxWidth: AppConstants.maxFormWidth,
@@ -277,7 +277,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: AppSpacing.sm),
 
-                        // 2. Unique ID (SMN-XXXXXX, read-only)
+                        // 2. Unique ID (NDQ-XXXXXX, read-only)
                         Center(
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -384,7 +384,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(height: AppSpacing.lg),
 
                         // 7. Saved Onboarding Questionnaire Answers
-                        SomnivaCard(
+                        NidraquellCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -444,9 +444,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: AppSpacing.lg),
 
-                        SomnivaButton(
+                        NidraquellButton(
                           label: 'Save Profile',
-                          variant: SomnivaButtonVariant.gold,
+                          variant: NidraquellButtonVariant.gold,
                           fullWidth: true,
                           isLoading: state.isSaving,
                           onPressed: _saveProfile,
@@ -454,12 +454,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(height: AppSpacing.lg),
 
                         // 8. Existing Settings & Subscriptions (preserved in full)
-                        const SomnivaSectionHeader(
+                        const NidraquellSectionHeader(
                           title: 'Appearance & Language',
                           subtitle: 'Premium dark mode is enabled by default.',
                         ),
                         const SizedBox(height: AppSpacing.sm),
-                        SomnivaCard(
+                        NidraquellCard(
                           padding: EdgeInsets.zero,
                           child: Column(
                             children: [
@@ -540,13 +540,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                         ),
                         const SizedBox(height: AppSpacing.lg),
-                        const SomnivaSectionHeader(
+                        const NidraquellSectionHeader(
                           title: 'Subscriptions & App Settings',
                           subtitle:
                               'Manage membership, reminders, and app tools.',
                         ),
                         const SizedBox(height: AppSpacing.sm),
-                        SomnivaCard(
+                        NidraquellCard(
                           padding: EdgeInsets.zero,
                           child: Column(
                             children: [
@@ -594,9 +594,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(height: AppSpacing.lg),
 
                         // 9. Logout Button
-                        SomnivaButton(
+                        NidraquellButton(
                           label: 'Logout',
-                          variant: SomnivaButtonVariant.secondary,
+                          variant: NidraquellButtonVariant.secondary,
                           icon: Icons.logout_rounded,
                           fullWidth: true,
                           onPressed: _logout,
