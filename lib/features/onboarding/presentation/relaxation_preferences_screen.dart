@@ -27,9 +27,9 @@ class RelaxationPreferencesScreen extends ConsumerWidget {
       title: strings.relaxationTitle,
       subtitle: strings.relaxationSubtitle,
       primaryLabel: strings.continueLabel,
-      onPrimaryPressed: () => context.push(AppRoutes.signUp),
+      onPrimaryPressed: () => context.push(AppRoutes.avatarUpload),
       secondaryLabel: strings.skip,
-      onSecondaryPressed: () => context.push(AppRoutes.signUp),
+      onSecondaryPressed: () => context.push(AppRoutes.avatarUpload),
       child: Column(
         children: [
           for (final (id, label) in strings.relaxationOptions) ...[

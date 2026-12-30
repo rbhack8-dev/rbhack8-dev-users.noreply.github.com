@@ -7,6 +7,7 @@ import '../../features/admin/presentation/admin_screen.dart';
 import '../../features/ai_coach/presentation/ai_coach_screen.dart';
 import '../../features/audio/presentation/audio_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
+import '../../features/auth/presentation/email_verification_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
@@ -20,15 +21,18 @@ import '../../features/lessons/presentation/technique_detail_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/onboarding/presentation/avatar_upload_step_screen.dart';
 import '../../features/onboarding/presentation/dietary_preference_screen.dart';
 import '../../features/onboarding/presentation/language_selection_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
 import '../../features/onboarding/presentation/preferred_bedtime_screen.dart';
 import '../../features/onboarding/presentation/preferred_wake_time_screen.dart';
+import '../../features/onboarding/presentation/privacy_acceptance_screen.dart';
 import '../../features/onboarding/presentation/profile_setup_screen.dart';
 import '../../features/onboarding/presentation/relaxation_preferences_screen.dart';
 import '../../features/onboarding/presentation/sleep_goals_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/onboarding/presentation/terms_acceptance_screen.dart';
 import '../../features/onboarding/presentation/welcome_screen.dart';
 import '../../features/progress/presentation/progress_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -60,6 +64,7 @@ const Set<String> _publicAuthRoutes = {
   AppRoutes.login,
   AppRoutes.signUp,
   AppRoutes.forgotPassword,
+  AppRoutes.verifyEmail,
 };
 
 /// Allows tests to start directly at a specific route while defaulting the
@@ -313,6 +318,46 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const ForgotPasswordScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyEmail,
+        name: 'verifyEmail',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const EmailVerificationScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.termsAcceptance,
+        name: 'termsAcceptance',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const TermsAcceptanceScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.privacyAcceptance,
+        name: 'privacyAcceptance',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const PrivacyAcceptanceScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.avatarUpload,
+        name: 'avatarUpload',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const AvatarUploadStepScreen(),
         ),
       ),
       GoRoute(

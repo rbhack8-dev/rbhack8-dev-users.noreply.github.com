@@ -180,6 +180,159 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return '$h12:${m.toString().padLeft(2, '0')} $period';
   }
 
+  Future<void> _saveInlinePrefs({
+    String? languageCode,
+    List<String>? sleepGoals,
+    int? bedtimeMinutes,
+    int? wakeTimeMinutes,
+    String? dietaryPreference,
+    List<String>? relaxationPreferences,
+    String? ageGroup,
+  }) async {
+    final profile = ref.read(profileControllerProvider).profile;
+    final onboarding = ref.read(onboardingControllerProvider);
+    final locale = ref.read(appLocaleProvider);
+
+    final nextLang =
+        languageCode ?? profile?.languageCode ?? locale.languageCode;
+    final nextGoals =
+        sleepGoals ?? profile?.sleepGoals ?? onboarding.sleepGoals;
+    final nextBed =
+        bedtimeMinutes ?? profile?.bedtimeMinutes ?? onboarding.bedtimeMinutes;
+    final nextWake =
+        wakeTimeMinutes ??
+        profile?.wakeTimeMinutes ??
+        onboarding.wakeTimeMinutes;
+    final nextDiet =
+        dietaryPreference ??
+        profile?.dietaryPreference ??
+        onboarding.dietaryPreference;
+    final nextRelax =
+        relaxationPreferences ??
+        profile?.relaxationPreferences ??
+        onboarding.relaxationPreferences;
+    final nextAgeGroup = ageGroup ?? profile?.ageGroup ?? onboarding.ageGroup;
+
+    final ok = await ref
+        .read(profileControllerProvider.notifier)
+        .saveOnboardingPreferences(
+          languageCode: nextLang,
+          sleepGoals: nextGoals,
+          bedtimeMinutes: nextBed,
+          wakeTimeMinutes: nextWake,
+          dietaryPreference: nextDiet,
+          relaxationPreferences: nextRelax,
+          ageGroup: nextAgeGroup,
+        );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Preference updated.')));
+    }
+  }
+
+  Future<void> _editSingleChoice({
+    required String title,
+    required List<(String, String)> options,
+    required String? currentValue,
+    required ValueChanged<String> onSelected,
+  }) async {
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            Text(title, style: Theme.of(ctx).textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.sm),
+            for (final (id, label) in options)
+              ListTile(
+                title: Text(label),
+                trailing: currentValue == id
+                    ? Icon(
+                        Icons.check_circle_rounded,
+                        color: Theme.of(ctx).colorScheme.secondary,
+                      )
+                    : null,
+                onTap: () => Navigator.of(ctx).pop(id),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (chosen != null) onSelected(chosen);
+  }
+
+  Future<void> _editMultiChoice({
+    required String title,
+    required List<(String, String)> options,
+    required List<String> currentValues,
+    required ValueChanged<List<String>> onSaved,
+  }) async {
+    final selected = List<String>.from(currentValues);
+    final result = await showModalBottomSheet<List<String>>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(title, style: Theme.of(ctx).textTheme.titleMedium),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (id, label) in options)
+                      FilterChip(
+                        label: Text(label),
+                        selected: selected.contains(id),
+                        onSelected: (v) {
+                          setModalState(() {
+                            if (v) {
+                              selected.add(id);
+                            } else {
+                              selected.remove(id);
+                            }
+                          });
+                        },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
+                NidraquellButton(
+                  label: 'Save',
+                  variant: NidraquellButtonVariant.gold,
+                  onPressed: () => Navigator.of(ctx).pop(selected),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (result != null) onSaved(result);
+  }
+
+  Future<void> _editTime({
+    required int initialMinutes,
+    required ValueChanged<int> onPicked,
+  }) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: (initialMinutes ~/ 60) % 24,
+        minute: initialMinutes % 60,
+      ),
+    );
+    if (picked != null) {
+      onPicked(picked.hour * 60 + picked.minute);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(profileControllerProvider);
@@ -277,7 +430,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: AppSpacing.sm),
 
-                        // 2. Unique ID (NDQ-XXXXXX, read-only)
+                        // 2. Unique ID (NDQ-XXXXXX, read-only) & Email (read-only)
                         Center(
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -298,6 +451,26 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                           ),
                         ),
+                        if ((profile?.email.isNotEmpty ?? false) ||
+                            (ref
+                                    .watch(authControllerProvider)
+                                    .user
+                                    ?.email
+                                    .isNotEmpty ??
+                                false)) ...[
+                          const SizedBox(height: 6),
+                          Center(
+                            child: Text(
+                              (profile?.email.isNotEmpty ?? false)
+                                  ? profile!.email
+                                  : ref
+                                        .watch(authControllerProvider)
+                                        .user!
+                                        .email,
+                              style: textTheme.bodySmall,
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: AppSpacing.lg),
 
                         // 3. Full Name (Mandatory)
@@ -383,61 +556,107 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ],
                         const SizedBox(height: AppSpacing.lg),
 
-                        // 7. Saved Onboarding Questionnaire Answers
+                        // 7. Saved Onboarding Questionnaire Answers (direct in-place editing)
                         NidraquellCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      'Saved Onboarding Preferences',
-                                      style: textTheme.titleMedium,
-                                    ),
-                                  ),
-                                  TextButton(
-                                    onPressed: () => context.push(
-                                      AppRoutes.languageSelection,
-                                    ),
-                                    child: Text(
-                                      strings.isHindi ? 'बदलें' : 'Edit',
-                                    ),
-                                  ),
-                                ],
+                              Text(
+                                'Saved Onboarding Preferences',
+                                style: textTheme.titleMedium,
                               ),
                               const SizedBox(height: AppSpacing.xs),
                               _SummaryRow(
                                 label: 'Language',
                                 value: displayLang,
+                                onEdit: () => _editSingleChoice(
+                                  title: 'Language',
+                                  options: const [
+                                    ('en', 'English'),
+                                    ('hi', 'हिन्दी (Hindi)'),
+                                  ],
+                                  currentValue:
+                                      profile?.languageCode ??
+                                      locale.languageCode,
+                                  onSelected: (v) =>
+                                      _saveInlinePrefs(languageCode: v),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Meal Type / Diet',
                                 value: displayDiet,
+                                onEdit: () => _editSingleChoice(
+                                  title: 'Meal Type / Diet',
+                                  options: strings.dietaryOptions,
+                                  currentValue:
+                                      profile?.dietaryPreference ??
+                                      onboarding.dietaryPreference,
+                                  onSelected: (v) =>
+                                      _saveInlinePrefs(dietaryPreference: v),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Age Group',
                                 value: displayAgeGroup,
+                                onEdit: () => _editSingleChoice(
+                                  title: 'Age Group',
+                                  options: const [
+                                    ('18–24', '18–24'),
+                                    ('25–34', '25–34'),
+                                    ('35–44', '35–44'),
+                                    ('45–54', '45–54'),
+                                    ('55+', '55+'),
+                                  ],
+                                  currentValue:
+                                      profile?.ageGroup ?? onboarding.ageGroup,
+                                  onSelected: (v) =>
+                                      _saveInlinePrefs(ageGroup: v),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Bedtime',
                                 value: _formatMinutes(displayBedtime),
+                                onEdit: () => _editTime(
+                                  initialMinutes: displayBedtime,
+                                  onPicked: (m) =>
+                                      _saveInlinePrefs(bedtimeMinutes: m),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Wake-up Time',
                                 value: _formatMinutes(displayWake),
+                                onEdit: () => _editTime(
+                                  initialMinutes: displayWake,
+                                  onPicked: (m) =>
+                                      _saveInlinePrefs(wakeTimeMinutes: m),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Sleep Goals',
                                 value: displayGoals.isEmpty
                                     ? 'None selected'
                                     : displayGoals.join(', '),
+                                onEdit: () => _editMultiChoice(
+                                  title: 'Sleep Goals',
+                                  options: strings.sleepGoalOptions,
+                                  currentValues: displayGoals,
+                                  onSaved: (vals) =>
+                                      _saveInlinePrefs(sleepGoals: vals),
+                                ),
                               ),
                               _SummaryRow(
                                 label: 'Relaxation Preferences',
                                 value: displayRelax.isEmpty
                                     ? 'None selected'
                                     : displayRelax.join(', '),
+                                onEdit: () => _editMultiChoice(
+                                  title: 'Relaxation Preferences',
+                                  options: strings.relaxationOptions,
+                                  currentValues: displayRelax,
+                                  onSaved: (vals) => _saveInlinePrefs(
+                                    relaxationPreferences: vals,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
@@ -636,10 +855,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 }
 
 class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.label, required this.value});
+  const _SummaryRow({required this.label, required this.value, this.onEdit});
 
   final String label;
   final String value;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -647,16 +867,22 @@ class _SummaryRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(
-            width: 140,
+            width: 120,
             child: Text(
               label,
               style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           Expanded(child: Text(value, style: textTheme.bodySmall)),
+          if (onEdit != null)
+            IconButton(
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              tooltip: 'Edit $label',
+              onPressed: onEdit,
+            ),
         ],
       ),
     );

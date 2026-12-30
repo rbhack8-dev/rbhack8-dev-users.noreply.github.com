@@ -52,6 +52,7 @@ class _TestAuthRepository implements AuthRepository {
     required String password,
     String? dateOfBirthIso,
     String? fullName,
+    String? mobileNumber,
     Map<String, dynamic>? onboardingAnswers,
   }) async {
     if (!configured) throw const SupabaseNotConfiguredException();
@@ -303,26 +304,35 @@ void main() {
 
       final fields = find.byType(TextField);
       await tester.enterText(fields.at(0), 'new@nidraquell.app');
-      await tester.enterText(fields.at(1), 'CalmNight1');
-      await tester.enterText(fields.at(2), 'CalmNight1');
-      await tester.pump();
+      await tester.enterText(fields.at(1), 'Aarav Sharma');
+      await tester.enterText(fields.at(2), '+919876543210');
 
       // Select an 18+ Date of Birth and confirm age checkbox.
+      await tester.ensureVisible(
+        find.text('Select Date of Birth (18+ required)'),
+      );
       await tester.tap(find.text('Select Date of Birth (18+ required)'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(find.byType(CheckboxListTile));
       await tester.tap(find.byType(CheckboxListTile));
+      await tester.pump();
+
+      await tester.ensureVisible(fields.at(3));
+      await tester.enterText(fields.at(3), 'CalmNight1');
+      await tester.ensureVisible(fields.at(4));
+      await tester.enterText(fields.at(4), 'CalmNight1');
       await tester.pump();
 
       final createBtn = find.widgetWithText(NidraquellButton, 'Create Account');
       await tester.ensureVisible(createBtn);
       await tester.tap(createBtn);
       await tester.pump();
-      await tester.pump();
+      await tester.pumpAndSettle();
 
-      expect(find.text('Check Your Email'), findsOneWidget);
+      expect(find.text('Verify Your Email Address'), findsOneWidget);
     });
 
     testWidgets('Password reset sends reset request via repository', (

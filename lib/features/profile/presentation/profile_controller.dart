@@ -118,7 +118,7 @@ class ProfileController extends Notifier<ProfileState> {
     }
   }
 
-  Future<void> uploadAvatar({
+  Future<bool> uploadAvatar({
     required Uint8List bytes,
     required String fileExtension,
   }) async {
@@ -138,8 +138,99 @@ class ProfileController extends Notifier<ProfileState> {
         profile: current?.copyWith(avatarUrl: url),
         message: 'Profile picture updated.',
       );
+      return true;
     } catch (e) {
       state = state.copyWith(isUploadingAvatar: false, error: e.toString());
+      return false;
+    }
+  }
+
+  Future<bool> acceptTerms() async {
+    try {
+      await _repo.updateMyProfileFields({
+        'terms_accepted': true,
+        'terms_accepted_at': DateTime.now().toUtc().toIso8601String(),
+      });
+      state = state.copyWith(
+        profile: state.profile?.copyWith(termsAccepted: true),
+        clearError: true,
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return false;
+    }
+  }
+
+  Future<bool> acceptPrivacy() async {
+    try {
+      await _repo.updateMyProfileFields({
+        'privacy_accepted': true,
+        'privacy_accepted_at': DateTime.now().toUtc().toIso8601String(),
+      });
+      state = state.copyWith(
+        profile: state.profile?.copyWith(privacyAccepted: true),
+        clearError: true,
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return false;
+    }
+  }
+
+  Future<bool> saveOnboardingPreferences({
+    required String languageCode,
+    required List<String> sleepGoals,
+    required int bedtimeMinutes,
+    required int wakeTimeMinutes,
+    String? dietaryPreference,
+    required List<String> relaxationPreferences,
+    String? ageGroup,
+    bool markCompleted = false,
+  }) async {
+    try {
+      final answers = <String, dynamic>{
+        'language_code': languageCode,
+        'sleep_goals': sleepGoals,
+        'bedtime_minutes': bedtimeMinutes,
+        'wake_time_minutes': wakeTimeMinutes,
+        'dietary_preference': dietaryPreference,
+        'relaxation_preferences': relaxationPreferences,
+        'age_group': ageGroup,
+      };
+      await _repo.updateMyProfileFields({
+        'language_code': languageCode,
+        'locale': languageCode,
+        'sleep_goals': sleepGoals,
+        'bedtime_minutes': bedtimeMinutes,
+        'wake_time_minutes': wakeTimeMinutes,
+        'dietary_preference': dietaryPreference,
+        'relaxation_preferences': relaxationPreferences,
+        'age_group': ageGroup,
+        'onboarding_answers': answers,
+        if (markCompleted) 'onboarding_completed': true,
+      });
+      state = state.copyWith(
+        profile: state.profile?.copyWith(
+          languageCode: languageCode,
+          sleepGoals: sleepGoals,
+          bedtimeMinutes: bedtimeMinutes,
+          wakeTimeMinutes: wakeTimeMinutes,
+          dietaryPreference: dietaryPreference,
+          relaxationPreferences: relaxationPreferences,
+          ageGroup: ageGroup,
+          onboardingCompleted: markCompleted
+              ? true
+              : state.profile?.onboardingCompleted,
+        ),
+        clearError: true,
+        message: 'Preferences updated.',
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return false;
     }
   }
 

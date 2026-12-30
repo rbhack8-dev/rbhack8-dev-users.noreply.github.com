@@ -25,6 +25,8 @@ class SignUpScreen extends ConsumerStatefulWidget {
 
 class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final _emailController = TextEditingController();
+  final _fullNameController = TextEditingController();
+  final _mobileController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
@@ -35,6 +37,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   DateTime? _dateOfBirth;
 
   String? _emailError;
+  String? _fullNameError;
+  String? _mobileError;
   String? _passwordError;
   String? _confirmError;
   String? _dobError;
@@ -43,6 +47,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   @override
   void dispose() {
     _emailController.dispose();
+    _fullNameController.dispose();
+    _mobileController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
     super.dispose();
@@ -72,6 +78,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       _emailController.text,
       strings,
     );
+    final nameErr = _fullNameController.text.trim().length < 2
+        ? 'Full name is required.'
+        : null;
+    final mobileErr = _mobileController.text.trim().length < 7
+        ? 'Valid phone / mobile number is required.'
+        : null;
     final passErr = AuthValidators.validateNewPassword(
       _passwordController.text,
       strings,
@@ -84,16 +96,20 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final dobErr = AuthValidators.validateAdultDob(_dateOfBirth);
     final ageConfirmErr = _confirmedAdult
         ? null
-        : 'Please confirm that you are at least 18 years old.';
+        : 'Please confirm that you are 18 years or older.';
 
     setState(() {
       _emailError = emailErr;
+      _fullNameError = nameErr;
+      _mobileError = mobileErr;
       _passwordError = passErr;
       _confirmError = confirmErr;
       _dobError = dobErr;
       _ageConfirmError = ageConfirmErr;
     });
     if (emailErr != null ||
+        nameErr != null ||
+        mobileErr != null ||
         passErr != null ||
         confirmErr != null ||
         dobErr != null ||
@@ -120,16 +136,17 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           email: _emailController.text,
           password: _passwordController.text,
           dateOfBirthIso: AuthValidators.formatIsoDate(_dateOfBirth!),
-          fullName: onboarding.displayName,
+          fullName: _fullNameController.text.trim(),
+          mobileNumber: _mobileController.text.trim(),
           onboardingAnswers: onboardingAnswers,
         );
 
     if (!mounted || outcome == null) return;
 
     if (outcome.requiresEmailVerification) {
-      setState(() => _verificationSent = true);
+      context.go(AppRoutes.verifyEmail);
     } else {
-      context.go(AppRoutes.home);
+      context.go(AppRoutes.termsAcceptance);
     }
   }
 
@@ -237,6 +254,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     ),
                   ),
                 ] else ...[
+                  // 1. Email Address (Required)
                   NidraquellTextField(
                     label: strings.emailLabel,
                     hintText: strings.emailHint,
@@ -252,6 +270,78 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
+                  // 2. Full Name (Required)
+                  NidraquellTextField(
+                    label: 'Full Name *',
+                    hintText: 'Enter your full name',
+                    controller: _fullNameController,
+                    errorText: _fullNameError,
+                    textInputAction: TextInputAction.next,
+                    prefixIcon: Icons.person_outline_rounded,
+                    onChanged: (_) {
+                      if (_fullNameError != null) {
+                        setState(() => _fullNameError = null);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  // 3. Phone / Mobile Number (Required)
+                  NidraquellTextField(
+                    label: 'Phone / Mobile Number *',
+                    hintText: '+91 98765 43210',
+                    controller: _mobileController,
+                    errorText: _mobileError,
+                    keyboardType: TextInputType.phone,
+                    textInputAction: TextInputAction.next,
+                    prefixIcon: Icons.phone_outlined,
+                    onChanged: (_) {
+                      if (_mobileError != null) {
+                        setState(() => _mobileError = null);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  // 4. Date of Birth (Required)
+                  OutlinedButton.icon(
+                    onPressed: _pickDateOfBirth,
+                    icon: const Icon(Icons.cake_outlined),
+                    label: Text(
+                      _dateOfBirth == null
+                          ? 'Select Date of Birth (18+ required)'
+                          : 'DOB: ${AuthValidators.formatIsoDate(_dateOfBirth!)} (Age ${AuthValidators.calculateAge(_dateOfBirth!)})',
+                    ),
+                  ),
+                  if (_dobError != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      _dobError!,
+                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacing.sm),
+                  // 5. 18+ Confirmation Checkbox (Required)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _confirmedAdult,
+                    onChanged: (value) {
+                      setState(() {
+                        _confirmedAdult = value ?? false;
+                        if (_confirmedAdult) _ageConfirmError = null;
+                      });
+                    },
+                    title: Text(
+                      'I confirm that I am 18 years or older.',
+                      style: textTheme.bodyMedium,
+                    ),
+                  ),
+                  if (_ageConfirmError != null)
+                    Text(
+                      _ageConfirmError!,
+                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
+                    ),
+                  const SizedBox(height: AppSpacing.md),
+                  // 6. Password
                   NidraquellTextField(
                     label: strings.passwordLabel,
                     hintText: strings.passwordHint,
@@ -304,44 +394,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       }
                     },
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  OutlinedButton.icon(
-                    onPressed: _pickDateOfBirth,
-                    icon: const Icon(Icons.cake_outlined),
-                    label: Text(
-                      _dateOfBirth == null
-                          ? 'Select Date of Birth (18+ required)'
-                          : 'DOB: ${AuthValidators.formatIsoDate(_dateOfBirth!)} (Age ${AuthValidators.calculateAge(_dateOfBirth!)})',
-                    ),
-                  ),
-                  if (_dobError != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      _dobError!,
-                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
-                    ),
-                  ],
-                  const SizedBox(height: AppSpacing.sm),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    value: _confirmedAdult,
-                    onChanged: (value) {
-                      setState(() {
-                        _confirmedAdult = value ?? false;
-                        if (_confirmedAdult) _ageConfirmError = null;
-                      });
-                    },
-                    title: Text(
-                      'I confirm that I am at least 18 years old.',
-                      style: textTheme.bodyMedium,
-                    ),
-                  ),
-                  if (_ageConfirmError != null)
-                    Text(
-                      _ageConfirmError!,
-                      style: textTheme.bodySmall?.copyWith(color: scheme.error),
-                    ),
                   if (authState.errorMessage != null) ...[
                     const SizedBox(height: AppSpacing.md),
                     Semantics(

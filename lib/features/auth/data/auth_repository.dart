@@ -21,11 +21,13 @@ class AuthUserSummary {
     required this.id,
     required this.email,
     this.displayName,
+    this.emailConfirmed = true,
   });
 
   final String id;
   final String email;
   final String? displayName;
+  final bool emailConfirmed;
 }
 
 /// Outcome returned from sign-up so the UI can distinguish between an
@@ -49,6 +51,7 @@ abstract class AuthRepository {
     required String password,
     String? dateOfBirthIso,
     String? fullName,
+    String? mobileNumber,
     Map<String, dynamic>? onboardingAnswers,
   });
 
@@ -97,6 +100,7 @@ class SupabaseAuthRepository implements AuthRepository {
       id: user.id,
       email: user.email ?? '',
       displayName: metaName is String && metaName.isNotEmpty ? metaName : null,
+      emailConfirmed: user.emailConfirmedAt != null,
     );
   }
 
@@ -124,6 +128,7 @@ class SupabaseAuthRepository implements AuthRepository {
     required String password,
     String? dateOfBirthIso,
     String? fullName,
+    String? mobileNumber,
     Map<String, dynamic>? onboardingAnswers,
   }) async {
     final active = _requireClient();
@@ -134,6 +139,8 @@ class SupabaseAuthRepository implements AuthRepository {
         'full_name': fullName.trim(),
         'display_name': fullName.trim(),
       },
+      if (mobileNumber != null && mobileNumber.trim().isNotEmpty)
+        'mobile_number': mobileNumber.trim(),
       if (onboardingAnswers != null && onboardingAnswers.isNotEmpty)
         'onboarding_answers': onboardingAnswers,
     };

@@ -66,9 +66,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (!mounted || !ok) return;
 
+    final user = ref.read(authControllerProvider).user;
+    if (user != null && !user.emailConfirmed) {
+      context.go(AppRoutes.verifyEmail);
+      return;
+    }
+
     await ref.read(profileControllerProvider.notifier).load();
     if (!mounted) return;
-    context.go(AppRoutes.home);
+    final profile = ref.read(profileControllerProvider).profile;
+    if (profile != null && !profile.termsAccepted) {
+      context.go(AppRoutes.termsAcceptance);
+    } else if (profile != null && !profile.privacyAccepted) {
+      context.go(AppRoutes.privacyAcceptance);
+    } else if (profile != null && !profile.onboardingCompleted) {
+      context.go(AppRoutes.languageSelection);
+    } else {
+      context.go(AppRoutes.home);
+    }
   }
 
   @override

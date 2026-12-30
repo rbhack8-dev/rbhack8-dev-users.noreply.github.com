@@ -93,6 +93,7 @@ class AuthController extends Notifier<AuthSessionState> {
     required String password,
     String? dateOfBirthIso,
     String? fullName,
+    String? mobileNumber,
     Map<String, dynamic>? onboardingAnswers,
   }) async {
     final repo = ref.read(authRepositoryProvider);
@@ -103,6 +104,7 @@ class AuthController extends Notifier<AuthSessionState> {
         password: password,
         dateOfBirthIso: dateOfBirthIso,
         fullName: fullName,
+        mobileNumber: mobileNumber,
         onboardingAnswers: onboardingAnswers,
       );
       state = state.copyWith(

@@ -17,6 +17,10 @@ abstract final class AppRoutes {
   static const String signUp = '/auth/sign-up';
   static const String login = '/auth/login';
   static const String forgotPassword = '/auth/forgot-password';
+  static const String verifyEmail = '/auth/verify-email';
+  static const String termsAcceptance = '/legal/terms';
+  static const String privacyAcceptance = '/legal/privacy';
+  static const String avatarUpload = '/onboarding/avatar';
 
   static const String traditions = '/traditions';
   static const String techniqueDetail = '/techniques/:techniqueId';

@@ -15,6 +15,7 @@ class UserProfileRecord {
   const UserProfileRecord({
     required this.id,
     this.uniqueId = '',
+    this.email = '',
     this.avatarUrl,
     this.fullName = '',
     this.displayName = '',
@@ -22,6 +23,11 @@ class UserProfileRecord {
     this.address = '',
     this.mobileNumber = '',
     this.role = 'user',
+    this.isAgeVerified = false,
+    this.termsAccepted = false,
+    this.privacyAccepted = false,
+    this.subscriptionTier = 'free',
+    this.subscriptionStatus = 'active',
     this.ageGroup,
     this.locale = 'en',
     this.timezone = 'UTC',
@@ -37,6 +43,7 @@ class UserProfileRecord {
 
   final String id;
   final String uniqueId;
+  final String email;
   final String? avatarUrl;
   final String fullName;
   final String displayName;
@@ -44,6 +51,11 @@ class UserProfileRecord {
   final String address;
   final String mobileNumber;
   final String role;
+  final bool isAgeVerified;
+  final bool termsAccepted;
+  final bool privacyAccepted;
+  final String subscriptionTier;
+  final String subscriptionStatus;
   final String? ageGroup;
   final String locale;
   final String timezone;
@@ -68,6 +80,7 @@ class UserProfileRecord {
 
   UserProfileRecord copyWith({
     String? uniqueId,
+    String? email,
     String? avatarUrl,
     String? fullName,
     String? displayName,
@@ -75,10 +88,24 @@ class UserProfileRecord {
     String? address,
     String? mobileNumber,
     String? role,
+    bool? isAgeVerified,
+    bool? termsAccepted,
+    bool? privacyAccepted,
+    String? subscriptionTier,
+    String? subscriptionStatus,
+    bool? onboardingCompleted,
+    String? languageCode,
+    List<String>? sleepGoals,
+    int? bedtimeMinutes,
+    int? wakeTimeMinutes,
+    String? dietaryPreference,
+    List<String>? relaxationPreferences,
+    String? ageGroup,
   }) {
     return UserProfileRecord(
       id: id,
       uniqueId: uniqueId ?? this.uniqueId,
+      email: email ?? this.email,
       avatarUrl: avatarUrl ?? this.avatarUrl,
       fullName: fullName ?? this.fullName,
       displayName: displayName ?? this.displayName,
@@ -86,16 +113,22 @@ class UserProfileRecord {
       address: address ?? this.address,
       mobileNumber: mobileNumber ?? this.mobileNumber,
       role: role ?? this.role,
-      ageGroup: ageGroup,
+      isAgeVerified: isAgeVerified ?? this.isAgeVerified,
+      termsAccepted: termsAccepted ?? this.termsAccepted,
+      privacyAccepted: privacyAccepted ?? this.privacyAccepted,
+      subscriptionTier: subscriptionTier ?? this.subscriptionTier,
+      subscriptionStatus: subscriptionStatus ?? this.subscriptionStatus,
+      ageGroup: ageGroup ?? this.ageGroup,
       locale: locale,
       timezone: timezone,
-      onboardingCompleted: onboardingCompleted,
-      languageCode: languageCode,
-      sleepGoals: sleepGoals,
-      bedtimeMinutes: bedtimeMinutes,
-      wakeTimeMinutes: wakeTimeMinutes,
-      dietaryPreference: dietaryPreference,
-      relaxationPreferences: relaxationPreferences,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      languageCode: languageCode ?? this.languageCode,
+      sleepGoals: sleepGoals ?? this.sleepGoals,
+      bedtimeMinutes: bedtimeMinutes ?? this.bedtimeMinutes,
+      wakeTimeMinutes: wakeTimeMinutes ?? this.wakeTimeMinutes,
+      dietaryPreference: dietaryPreference ?? this.dietaryPreference,
+      relaxationPreferences:
+          relaxationPreferences ?? this.relaxationPreferences,
       onboardingAnswers: onboardingAnswers,
     );
   }
@@ -110,6 +143,7 @@ class UserProfileRecord {
     return UserProfileRecord(
       id: map['id'] as String,
       uniqueId: (map['unique_id'] as String?) ?? '',
+      email: (map['email'] as String?) ?? '',
       avatarUrl: map['avatar_url'] as String?,
       fullName: fullName.isNotEmpty ? fullName : displayName,
       displayName: displayName.isNotEmpty ? displayName : fullName,
@@ -119,6 +153,11 @@ class UserProfileRecord {
       address: (map['address'] as String?) ?? '',
       mobileNumber: (map['mobile_number'] as String?) ?? '',
       role: (map['role'] as String?) ?? 'user',
+      isAgeVerified: (map['is_age_verified'] as bool?) ?? false,
+      termsAccepted: (map['terms_accepted'] as bool?) ?? false,
+      privacyAccepted: (map['privacy_accepted'] as bool?) ?? false,
+      subscriptionTier: (map['subscription_tier'] as String?) ?? 'free',
+      subscriptionStatus: (map['subscription_status'] as String?) ?? 'active',
       ageGroup: map['age_group'] as String?,
       locale: (map['locale'] as String?) ?? 'en',
       timezone: (map['timezone'] as String?) ?? 'UTC',
@@ -166,6 +205,8 @@ abstract class ProfileRepository {
 
   Future<void> deleteMyAccount();
 
+  Future<void> updateMyProfileFields(Map<String, dynamic> fields);
+
   Future<void> upsertMyPreferences(OnboardingPreferences prefs);
 }
 
@@ -192,11 +233,12 @@ class SupabaseProfileRepository implements ProfileRepository {
   }
 
   static const String _profileSelectColumns =
-      'id, unique_id, avatar_url, full_name, display_name, date_of_birth, '
-      'address, mobile_number, role, age_group, locale, timezone, '
-      'onboarding_completed, language_code, sleep_goals, bedtime_minutes, '
-      'wake_time_minutes, dietary_preference, relaxation_preferences, '
-      'onboarding_answers';
+      'id, unique_id, email, avatar_url, full_name, display_name, date_of_birth, '
+      'address, mobile_number, role, is_age_verified, terms_accepted, '
+      'privacy_accepted, subscription_tier, subscription_status, age_group, '
+      'locale, timezone, onboarding_completed, language_code, sleep_goals, '
+      'bedtime_minutes, wake_time_minutes, dietary_preference, '
+      'relaxation_preferences, onboarding_answers';
 
   @override
   Future<UserProfileRecord?> fetchMyProfile() async {
@@ -268,6 +310,13 @@ class SupabaseProfileRepository implements ProfileRepository {
     final active = _requireClient();
     _requireUserId(active);
     await active.rpc('delete_own_account');
+  }
+
+  @override
+  Future<void> updateMyProfileFields(Map<String, dynamic> fields) async {
+    final active = _requireClient();
+    final userId = _requireUserId(active);
+    await active.from(SupabaseTables.profiles).update(fields).eq('id', userId);
   }
 
   @override
