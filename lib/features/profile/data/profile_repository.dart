@@ -29,6 +29,7 @@ class UserProfileRecord {
     this.subscriptionTier = 'free',
     this.subscriptionStatus = 'active',
     this.subscriptionStepCompleted = false,
+    this.introVideoCompleted = false,
     this.trialStartedAt,
     this.ageGroup,
     this.locale = 'en',
@@ -59,6 +60,7 @@ class UserProfileRecord {
   final String subscriptionTier;
   final String subscriptionStatus;
   final bool subscriptionStepCompleted;
+  final bool introVideoCompleted;
   final DateTime? trialStartedAt;
   final String? ageGroup;
   final String locale;
@@ -130,6 +132,7 @@ class UserProfileRecord {
     String? subscriptionTier,
     String? subscriptionStatus,
     bool? subscriptionStepCompleted,
+    bool? introVideoCompleted,
     DateTime? trialStartedAt,
     bool? onboardingCompleted,
     String? languageCode,
@@ -158,6 +161,7 @@ class UserProfileRecord {
       subscriptionStatus: subscriptionStatus ?? this.subscriptionStatus,
       subscriptionStepCompleted:
           subscriptionStepCompleted ?? this.subscriptionStepCompleted,
+      introVideoCompleted: introVideoCompleted ?? this.introVideoCompleted,
       trialStartedAt: trialStartedAt ?? this.trialStartedAt,
       ageGroup: ageGroup ?? this.ageGroup,
       locale: locale,
@@ -202,6 +206,7 @@ class UserProfileRecord {
       subscriptionStatus: (map['subscription_status'] as String?) ?? 'active',
       subscriptionStepCompleted:
           (map['subscription_step_completed'] as bool?) ?? false,
+      introVideoCompleted: (map['intro_video_completed'] as bool?) ?? false,
       trialStartedAt: rawTrialStart != null && rawTrialStart.isNotEmpty
           ? DateTime.tryParse(rawTrialStart)
           : null,
@@ -283,7 +288,7 @@ class SupabaseProfileRepository implements ProfileRepository {
       'id, unique_id, email, avatar_url, full_name, display_name, date_of_birth, '
       'address, mobile_number, role, is_age_verified, terms_accepted, '
       'privacy_accepted, subscription_tier, subscription_status, '
-      'subscription_step_completed, trial_started_at, age_group, '
+      'subscription_step_completed, intro_video_completed, trial_started_at, age_group, '
       'locale, timezone, onboarding_completed, language_code, sleep_goals, '
       'bedtime_minutes, wake_time_minutes, dietary_preference, '
       'relaxation_preferences, onboarding_answers';

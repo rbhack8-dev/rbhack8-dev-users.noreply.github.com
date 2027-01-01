@@ -26,12 +26,20 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('NIDRAQUELL'), findsOneWidget);
+    expect(find.text('NidraQuell'), findsOneWidget);
     expect(find.text('Restorative Sleep Wellness'), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Start Your Journey'), findsOneWidget);
+    expect(find.text('Sleep Diary'), findsOneWidget);
+    expect(find.text('Nutrition Summary'), findsOneWidget);
+    expect(find.text('Sleeping Sounds'), findsOneWidget);
+    expect(find.text('Daily Relaxation Video'), findsOneWidget);
+    expect(find.text('Book Appointment with Psychiatrist'), findsOneWidget);
+    expect(find.text('Wearable Sleeping Tracking Devices'), findsOneWidget);
+    expect(find.text('Sleeping Medicines'), findsOneWidget);
+    expect(find.text('Coming Soon'), findsNWidgets(3));
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Journey'), findsOneWidget);
-    expect(find.text('Sounds'), findsOneWidget);
+    expect(find.text('Progress Report'), findsOneWidget);
     expect(find.text('AI Coach'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
 
@@ -60,11 +68,11 @@ void main() {
 
     await tester.tap(find.text('Journey'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('90-Day Sleep Course'), findsWidgets);
+    expect(find.text('90-Day Journey'), findsWidgets);
 
-    await tester.tap(find.text('Sounds'));
+    await tester.tap(find.text('Progress Report'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Sleep Sounds'), findsWidgets);
+    expect(find.text('Progress Report'), findsWidgets);
 
     await tester.tap(find.text('AI Coach'));
     await tester.pump(const Duration(milliseconds: 300));

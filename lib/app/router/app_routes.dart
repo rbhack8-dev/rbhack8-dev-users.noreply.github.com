@@ -29,6 +29,11 @@ abstract final class AppRoutes {
   static const String traditionDetail = '/course/tradition/:traditionId';
   static const String lessonDetail = '/course/lesson/:lessonId';
   static const String courseCompleted = '/course/completed';
+  static const String journeyDay = '/journey/day/:dayNumber';
+  static String journeyDayPath(int dayNumber) => '/journey/day/$dayNumber';
+  static const String dailyRelaxationVideos = '/daily-relaxation-videos';
+  static const String sleepingSounds = '/sleeping-sounds';
+  static const String nutritionSummary = '/nutrition-summary';
 
   static String traditionDetailPath(String id) => '/course/tradition/$id';
   static String lessonDetailPath(String id) => '/course/lesson/$id';

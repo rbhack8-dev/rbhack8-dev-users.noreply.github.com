@@ -12,10 +12,14 @@ import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/course/presentation/course_completion_screen.dart';
-import '../../features/course/presentation/course_screen.dart';
 import '../../features/course/presentation/lesson_detail_screen.dart';
 import '../../features/course/presentation/tradition_detail_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/journey/presentation/daily_relaxation_videos_screen.dart';
+import '../../features/journey/presentation/journey_day_detail_screen.dart';
+import '../../features/journey/presentation/journey_screen.dart';
+import '../../features/journey/presentation/nutrition_summary_screen.dart';
+import '../../features/journey/presentation/sleeping_sounds_screen.dart';
 import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/lessons/presentation/technique_detail_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
@@ -179,16 +183,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.course,
                 name: 'course',
-                builder: (context, state) => const CourseScreen(),
+                builder: (context, state) => const JourneyScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.audio,
-                name: 'audio',
-                builder: (context, state) => const AudioScreen(),
+                path: AppRoutes.progress,
+                name: 'progressTab',
+                builder: (context, state) => const ProgressScreen(),
               ),
             ],
           ),
@@ -502,13 +506,57 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: AppRoutes.progress,
-        name: 'progress',
+        path: AppRoutes.audio,
+        name: 'audio',
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => _buildAdaptivePage(
           context: context,
           state: state,
-          child: const ProgressScreen(),
+          child: const AudioScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.journeyDay,
+        name: 'journeyDay',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final day =
+              int.tryParse(state.pathParameters['dayNumber'] ?? '') ?? 1;
+          return _buildAdaptivePage(
+            context: context,
+            state: state,
+            child: JourneyDayDetailScreen(dayNumber: day),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.dailyRelaxationVideos,
+        name: 'dailyRelaxationVideos',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const DailyRelaxationVideosScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.sleepingSounds,
+        name: 'sleepingSounds',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const SleepingSoundsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.nutritionSummary,
+        name: 'nutritionSummary',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _buildAdaptivePage(
+          context: context,
+          state: state,
+          child: const NutritionSummaryScreen(),
         ),
       ),
       GoRoute(

@@ -9,6 +9,7 @@ import 'package:nidraquell/app/nidraquell_app.dart';
 import 'package:nidraquell/core/storage/preferences_provider.dart';
 import 'package:nidraquell/features/course/data/course_models.dart';
 import 'package:nidraquell/features/course/data/course_repository.dart';
+import 'package:nidraquell/features/course/presentation/course_screen.dart';
 
 /// Test-only in-memory [CourseRepository]. Production code always reads
 /// live Supabase tables.
@@ -252,11 +253,25 @@ void main() {
     testWidgets(
       'Course overview displays all 6 tradition sections and ranges',
       (tester) async {
-        await _pumpAt(
-          tester,
-          route: AppRoutes.course,
-          repo: _TestCourseRepository(_sampleOverview()),
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        SharedPreferences.setMockInitialValues(const {});
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+              courseRepositoryProvider.overrideWithValue(
+                _TestCourseRepository(_sampleOverview()),
+              ),
+            ],
+            child: const MaterialApp(home: CourseScreen()),
+          ),
         );
+        await tester.pumpAndSettle();
 
         expect(find.text('Resume Course'), findsOneWidget);
         expect(find.text('Days 1–15'), findsOneWidget);

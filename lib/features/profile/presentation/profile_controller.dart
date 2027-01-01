@@ -259,6 +259,20 @@ class ProfileController extends Notifier<ProfileState> {
     }
   }
 
+  Future<bool> completeIntroVideo() async {
+    try {
+      await _repo.updateMyProfileFields({'intro_video_completed': true});
+      state = state.copyWith(
+        profile: state.profile?.copyWith(introVideoCompleted: true),
+        clearError: true,
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return false;
+    }
+  }
+
   Future<bool> deleteAccount() async {
     state = state.copyWith(
       isDeleting: true,
